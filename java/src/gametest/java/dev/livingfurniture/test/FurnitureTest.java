@@ -15,6 +15,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -436,6 +437,17 @@ public class FurnitureTest {
 			t.check(Math.abs(left - want) < 5, "food keeps " + e.getValue() + " times as long: " + e.getKey(), left / (double) DAY + " days left");
 			sweep(level, at);
 		}
+		t.done(helper);
+	}
+
+	/** Without Living Seasons nothing is held back. */
+	@GameTest
+	public void everythingIsInTheCreativeMenu(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(LivingFurniture.id("furniture"));
+		tab.buildContents(new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), true, level.registryAccess()));
+		t.check(tab.getDisplayItems().size() == ModBlocks.ALL.size(), "all are in the creative menu", tab.getDisplayItems().size() + " of " + ModBlocks.ALL.size());
 		t.done(helper);
 	}
 }

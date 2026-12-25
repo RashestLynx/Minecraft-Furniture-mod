@@ -5,6 +5,7 @@ import * as Lights from "./lights.js";
 import * as Glow from "./glow.js";
 import * as Storage from "./storage.js";
 import * as Cooling from "./cooling.js";
+import * as Overlap from "./overlap.js";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
   for (const part of [Seats, Joins, Lights, Glow, Storage]) part.register(blockComponentRegistry);
@@ -27,6 +28,8 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Seats.tick);
 });
 
+world.afterEvents.playerInventoryItemChange.subscribe(({ player, slot, itemStack }) => Overlap.got(player, slot, itemStack));
+world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => initialSpawn && Overlap.joined(player));
 world.afterEvents.playerPlaceBlock.subscribe(({ block }) => Storage.placed(block));
 world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation }) => {
   Storage.broken(player, block, brokenBlockPermutation);

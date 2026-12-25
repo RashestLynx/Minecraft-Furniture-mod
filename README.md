@@ -11,8 +11,9 @@ lamps, chandeliers, a fridge and a freezer. For Java and Bedrock.
 
 | | For | File |
 |---|---|---|
-| **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | [living-furniture-1.2.0+mc1.21.11.jar](download/living-furniture-1.2.0+mc1.21.11.jar) |
-| **Bedrock** | Bedrock 1.26.30 or newer | [living-furniture-1.2.0-bedrock.mcaddon](download/living-furniture-1.2.0-bedrock.mcaddon) |
+| **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | [living-furniture-1.3.0+mc1.21.11.jar](download/living-furniture-1.3.0+mc1.21.11.jar) |
+| **Bedrock** | Bedrock 1.26.30 or newer | [living-furniture-1.3.0-bedrock.mcaddon](download/living-furniture-1.3.0-bedrock.mcaddon) |
+| **Bedrock, together with Living Seasons** | The same, without a second fridge and freezer | [living-furniture-1.3.0-bedrock-with-living-seasons.mcaddon](download/living-furniture-1.3.0-bedrock-with-living-seasons.mcaddon) |
 
 **Java:** put the jar and Fabric API in your `mods` folder. On a server, both the server and every player need it.
 
@@ -57,8 +58,16 @@ The fridge and freezer come from [Living Seasons](https://github.com/RashestLynx
 which food spoils, food keeps 12 times longer in the fridge and 30 times longer in the freezer. Without it they are
 storage.
 
-If Living Seasons has its own fridge, on Java that recipe wins and this mod's fridge is only in the creative menu. On
-Bedrock both have the same recipe and the game picks one.
+Living Seasons can have its own fridge and freezer, with the same recipes. Then only those can be crafted, and only those
+are in the creative menu:
+
+- **Java** does this by itself.
+- **Bedrock** needs the download "with Living Seasons", because packs there cannot see each other. Get only one of the two
+  Bedrock files. To change to the other one, first delete Living Furniture and its resources in the game's storage settings.
+  With the normal file both are in the creative menu, but any fridge or freezer of this mod that you pick up turns into the
+  one from Living Seasons.
+
+Fridges and freezers of this mod that already stand in your world keep working.
 
 ## Good to know on Bedrock
 

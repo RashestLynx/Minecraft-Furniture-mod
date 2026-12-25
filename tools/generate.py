@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ID = 'living_furniture'
 RES = ROOT/'java/src/main/resources'; A = RES/'assets'/ID; D = RES/'data'/ID; MC = RES/'data/minecraft'
 B = ROOT/'bedrock/behavior'; R = ROOT/'bedrock/resource'
-VERSION = [1, 2, 0]
+VERSION = [1, 3, 0]
 
 WOODS = {'oak': 'planks_oak', 'spruce': 'planks_spruce', 'birch': 'planks_birch', 'jungle': 'planks_jungle', 'acacia': 'planks_acacia', 'dark_oak': 'planks_big_oak',
          'mangrove': 'mangrove_planks', 'cherry': 'cherry_planks', 'pale_oak': 'pale_oak_planks', 'bamboo': 'bamboo_planks', 'crimson': 'huge_fungus/crimson_planks', 'warped': 'huge_fungus/warped_planks'}
