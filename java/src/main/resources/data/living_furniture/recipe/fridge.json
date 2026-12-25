@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:registry_contains",
+        "registry": "minecraft:block",
+        "values": [
+          "living_seasons:fridge"
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:chest",
+    "P": "minecraft:packed_ice"
+  },
+  "pattern": [
+    "III",
+    "ICI",
+    "IPI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:fridge"
+  }
+}

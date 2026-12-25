@@ -1,0 +1,358 @@
+package dev.livingfurniture.test;
+
+import dev.livingfurniture.LivingFurniture;
+import dev.livingfurniture.block.*;
+import dev.livingseasons.world.Spoilage;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.*;
+
+/** Plays through everything the mod adds: craft it, put it down, use it, take it away. */
+public class FurnitureTest {
+	private static final long DAY = Spoilage.DAY;
+
+	/** What went wrong in one test. */
+	private static class Claims {
+		final List<String> wrong = new ArrayList<>();
+
+		void check(boolean ok, String claim, Object seen) {
+			if (!ok) wrong.add(claim + " (" + seen + ")");
+			System.out.println((ok ? "[claim ok]   " : "[claim FAIL] ") + claim + "  (" + seen + ")");
+		}
+
+		void done(GameTestHelper helper) {
+			if (wrong.isEmpty()) helper.succeed();
+			else helper.fail(Component.literal(wrong.toString()));
+		}
+	}
+
+	private static Block block(String name) {
+		return BuiltInRegistries.BLOCK.getValue(LivingFurniture.id(name));
+	}
+
+	private static Item item(String name) {
+		return BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(name));
+	}
+
+	/** Lays out a pattern in the crafting grid and takes what comes out. */
+	private static ItemStack craft(ServerLevel level, String pattern, Map<Character, Item> key) {
+		String[] rows = pattern.split("/");
+		List<ItemStack> grid = new ArrayList<>();
+		for (String row : rows) for (char c : row.toCharArray()) grid.add(c == ' ' ? ItemStack.EMPTY : new ItemStack(key.get(c)));
+		CraftingInput in = CraftingInput.of(rows[0].length(), rows.length, grid);
+		return level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, in, level).map(r -> r.value().assemble(in, level.registryAccess())).orElse(ItemStack.EMPTY);
+	}
+
+	/** Puts a block down the way a player does who looks the other way than it will face. */
+	private static BlockState place(ServerLevel level, Player player, Block b, BlockPos pos, Direction facing) {
+		player.setYRot(facing.getOpposite().toYRot());
+		player.setXRot(0);
+		ItemStack one = new ItemStack(b);
+		player.setItemInHand(InteractionHand.MAIN_HAND, one);
+		one.useOn(new UseOnContext(level, player, InteractionHand.MAIN_HAND, one, new BlockHitResult(Vec3.atCenterOf(pos.below()).add(0, 0.5, 0), Direction.UP, pos.below(), false)));
+		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		return level.getBlockState(pos);
+	}
+
+	private static void click(ServerLevel level, Player player, BlockPos pos) {
+		level.getBlockState(pos).useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+	}
+
+	/** An empty floor, five by five, and its middle. */
+	private static BlockPos room(GameTestHelper helper) {
+		BlockPos mid = helper.absolutePos(new BlockPos(3, 2, 3));
+		ServerLevel level = helper.getLevel();
+		for (BlockPos p : BlockPos.betweenClosed(mid.offset(-3, 0, -3), mid.offset(3, 3, 3))) level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+		for (BlockPos p : BlockPos.betweenClosed(mid.offset(-3, -1, -3), mid.offset(3, -1, 3))) level.setBlock(p, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+		sweep(level, mid);
+		return mid;
+	}
+
+	private static void sweep(ServerLevel level, BlockPos mid) {
+		level.getEntitiesOfClass(ItemEntity.class, new AABB(mid).inflate(4)).forEach(e -> e.discard());
+	}
+
+	private static Map<Item, Integer> fallen(ServerLevel level, BlockPos mid) {
+		Map<Item, Integer> all = new HashMap<>();
+		for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, new AABB(mid).inflate(2.5))) all.merge(e.getItem().getItem(), e.getItem().getCount(), Integer::sum);
+		return all;
+	}
+
+	@GameTest
+	public void everythingCanBeCrafted(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Set<Block> made = new HashSet<>();
+		for (Block b : ModBlocks.ALL) {
+			String n = BuiltInRegistries.BLOCK.getKey(b).getPath(), kind = n.replaceFirst("^.*_(couch|chair|coffee_table|table|nightstand|chandelier)$", "$1");
+			if (n.endsWith("_coffee_table")) kind = "coffee_table";
+			String of = n.length() > kind.length() ? n.substring(0, n.length() - kind.length() - 1) : "";
+			Item planks = item(of + "_planks"), stick = Items.STICK;
+			ItemStack out = switch (kind) {
+				case "couch" -> craft(level, "W W/WWW/P P", Map.of('W', item(of + "_wool"), 'P', Items.OAK_PLANKS));
+				case "chair" -> craft(level, "P  /PPP/S S", Map.of('P', planks, 'S', stick));
+				case "table" -> craft(level, "PPP/S S/S S", Map.of('P', planks, 'S', stick));
+				case "coffee_table" -> craft(level, "PPP/S S", Map.of('P', planks, 'S', stick));
+				case "nightstand" -> craft(level, "PPP/PCP/S S", Map.of('P', planks, 'C', Items.CHEST, 'S', stick));
+				case "lamp" -> craft(level, "WWW/WTW/ S ", Map.of('W', Items.RED_WOOL, 'T', Items.TORCH, 'S', stick));
+				case "chandelier" -> craft(level, " I /TIT/III", Map.of('I', item((of.equals("golden") ? "gold" : of) + "_ingot"), 'T', Items.TORCH));
+				case "fridge" -> craft(level, "III/ICI/IPI", Map.of('I', Items.IRON_INGOT, 'C', Items.CHEST, 'P', Items.PACKED_ICE));
+				case "freezer" -> craft(level, "IBI/BCB/III", Map.of('I', Items.IRON_INGOT, 'C', Items.CHEST, 'B', Items.BLUE_ICE));
+				default -> ItemStack.EMPTY;
+			};
+			if (out.is(b.asItem())) made.add(b);
+			else t.check(false, n + " can be crafted", out);
+		}
+		t.check(made.size() == 70, "all 70 can be crafted", made.size());
+		ItemStack dyed = craft(level, "CD", Map.of('C', block("red_couch").asItem(), 'D', Items.LIME_DYE));
+		t.check(dyed.is(block("lime_couch").asItem()), "a red couch can be dyed lime", dyed);
+		t.done(helper);
+	}
+
+	@GameTest
+	public void everythingDropsItself(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos at = room(helper);
+		int ok = 0;
+		for (Block b : ModBlocks.ALL) {
+			level.setBlockAndUpdate(at.above(b == ModBlocks.FRIDGE ? 3 : 1), Blocks.STONE.defaultBlockState());
+			if (b == ModBlocks.FRIDGE) level.setBlockAndUpdate(at.above(), Blocks.AIR.defaultBlockState());
+			boolean there = place(level, player, b, at, Direction.NORTH).is(b);
+			level.destroyBlock(at, true);
+			Map<Item, Integer> got = fallen(level, at);
+			if (there && got.equals(Map.of(b.asItem(), 1))) ok++;
+			else t.check(false, b + " can be placed and drops itself", there + " " + got);
+			sweep(level, at);
+		}
+		t.check(ok == 70, "all 70 can be placed and drop themselves", ok);
+		t.done(helper);
+	}
+
+	@GameTest
+	public void couchesJoin(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		Block red = block("red_couch"), blue = block("blue_couch");
+		for (Direction f : Direction.Plane.HORIZONTAL) {
+			BlockPos mid = room(helper), left = mid.relative(f.getCounterClockWise()), right = mid.relative(f.getClockWise());
+			place(level, player, red, mid, f);
+			t.check(ends(level, mid).equals("ARM ARM"), "alone it has two arms, facing " + f, ends(level, mid));
+			place(level, player, red, left, f);
+			place(level, player, blue, right, f);
+			t.check((ends(level, left) + ", " + ends(level, mid) + ", " + ends(level, right)).equals("ARM OPEN, OPEN OPEN, OPEN ARM"), "three make one long couch", ends(level, left) + ", " + ends(level, mid) + ", " + ends(level, right));
+			level.destroyBlock(left, false);
+			// Comes forward from the middle, looking to the right: the middle is the corner now.
+			BlockPos front = mid.relative(f);
+			place(level, player, red, front, f.getClockWise());
+			t.check(ends(level, mid).equals("BACK OPEN") && ends(level, right).equals("OPEN ARM") && ends(level, front).equals("ARM OPEN"), "a corner to the left", ends(level, front) + ", " + ends(level, mid) + ", " + ends(level, right));
+			level.destroyBlock(front, false);
+			level.destroyBlock(right, false);
+			t.check(ends(level, mid).equals("ARM ARM"), "and back to two arms", ends(level, mid));
+			place(level, player, red, left, f);
+			place(level, player, red, front, f.getCounterClockWise());
+			t.check(ends(level, mid).equals("OPEN BACK") && ends(level, left).equals("ARM OPEN") && ends(level, front).equals("OPEN ARM"), "a corner to the right", ends(level, left) + ", " + ends(level, mid) + ", " + ends(level, front));
+		}
+		t.done(helper);
+	}
+
+	@GameTest
+	public void dyeColorsACouch(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos mid = room(helper);
+		place(level, player, block("white_couch"), mid, Direction.WEST);
+		place(level, player, block("white_couch"), mid.north(), Direction.WEST);
+		String was = ends(level, mid);
+		ItemStack dye = new ItemStack(Items.CYAN_DYE, 2);
+		player.setItemInHand(InteractionHand.MAIN_HAND, dye);
+		for (int i = 0; i < 2; i++) level.getBlockState(mid).useItemOn(dye, level, player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(mid), Direction.UP, mid, false));
+		t.check(level.getBlockState(mid).is(block("cyan_couch")) && ends(level, mid).equals(was) && level.getBlockState(mid).getValue(CouchBlock.FACING) == Direction.WEST && level.getBlockState(mid.north()).is(block("white_couch")), "one half turns cyan and stays joined", level.getBlockState(mid));
+		t.check(dye.getCount() == 1 && !player.isPassenger(), "that takes one dye, and none the second time", dye);
+		t.done(helper);
+	}
+
+	private static String ends(ServerLevel level, BlockPos p) {
+		BlockState s = level.getBlockState(p);
+		return s.getBlock() instanceof CouchBlock ? s.getValue(CouchBlock.LEFT).name() + " " + s.getValue(CouchBlock.RIGHT).name() : s.toString();
+	}
+
+	@GameTest
+	public void tablesJoin(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos mid = room(helper);
+		place(level, player, block("oak_table"), mid, Direction.NORTH);
+		place(level, player, block("oak_table"), mid.east(), Direction.NORTH);
+		place(level, player, block("birch_table"), mid.west(), Direction.NORTH);
+		BlockState s = level.getBlockState(mid);
+		t.check(s.getValue(PipeBlock.EAST) && !s.getValue(PipeBlock.WEST) && level.getBlockState(mid.east()).getValue(PipeBlock.WEST), "joins its own kind only", s);
+		level.destroyBlock(mid.east(), false);
+		t.check(!level.getBlockState(mid).getValue(PipeBlock.EAST), "and gets its legs back", level.getBlockState(mid));
+		t.done(helper);
+	}
+
+	@GameTest
+	public void peopleSit(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		BlockPos at = room(helper);
+		for (String n : List.of("oak_chair", "red_couch")) {
+			Player player = helper.makeMockPlayer(GameType.SURVIVAL), other = helper.makeMockPlayer(GameType.SURVIVAL);
+			place(level, player, block(n), at, Direction.EAST);
+			player.setPos(at.getX() + 1.5, at.getY(), at.getZ() + 0.5);
+			click(level, player, at);
+			t.check(player.getVehicle() instanceof SeatEntity, "a click sits down on the " + n, player.getVehicle());
+			click(level, other, at);
+			t.check(!other.isPassenger(), "it is taken", other.getVehicle());
+			var seat = player.getVehicle();
+			if (seat == null) continue;
+			Vec3 to = seat.getDismountLocationForPassenger(player);
+			t.check(BlockPos.containing(to).equals(at.east()), "gets up in front of it", to.subtract(Vec3.atLowerCornerOf(at)));
+			seat.tick();
+			t.check(!seat.isRemoved(), "the seat stays while somebody sits", "");
+			level.destroyBlock(at, false);
+			seat.tick();
+			t.check(seat.isRemoved() && !player.isPassenger(), "it goes with the " + n, player.getVehicle());
+		}
+		t.done(helper);
+	}
+
+	@GameTest
+	public void lightsSwitch(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos at = room(helper);
+		Block gold = block("golden_chandelier");
+		t.check(level.getBlockState(at).isAir() && !place(level, player, gold, at, Direction.NORTH).is(gold), "a chandelier needs a ceiling", level.getBlockState(at));
+		level.setBlockAndUpdate(at.above(), Blocks.STONE.defaultBlockState());
+		for (Block b : List.of(ModBlocks.LAMP, gold)) {
+			BlockState s = place(level, player, b, at, Direction.NORTH);
+			t.check(s.is(b) && s.getLightEmission() == 15, "shines: " + b, s);
+			click(level, player, at);
+			t.check(level.getBlockState(at).getLightEmission() == 0, "off", level.getBlockState(at));
+			click(level, player, at);
+			t.check(level.getBlockState(at).getLightEmission() == 15, "on", level.getBlockState(at));
+			if (b == ModBlocks.LAMP) level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+		}
+		level.setBlockAndUpdate(at.above(), Blocks.AIR.defaultBlockState());
+		t.check(level.getBlockState(at).isAir() && fallen(level, at).equals(Map.of(gold.asItem(), 1)), "falls down with the ceiling", fallen(level, at));
+		t.done(helper);
+	}
+
+	@GameTest
+	public void storageOpensAndKeeps(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos at = room(helper);
+		for (Block b : List.of(block("oak_nightstand"), ModBlocks.FRIDGE, ModBlocks.FREEZER)) {
+			boolean tall = b == ModBlocks.FRIDGE;
+			BlockState s = place(level, player, b, at, Direction.NORTH);
+			t.check(s.is(b) && s.getValue(StorageBlock.FACING) == Direction.NORTH && level.getBlockState(at.above()).is(b) == tall, "placed: " + b, s);
+			if (!(level.getBlockEntity(at) instanceof StorageEntity c)) {
+				t.check(false, "holds things: " + b, "nothing");
+				continue;
+			}
+			c.setItem(26, new ItemStack(Items.BREAD, 5));
+			var menu = ChestMenu.threeRows(1, player.getInventory(), c);
+			t.check(level.getBlockState(at).getValue(StorageBlock.OPEN) && (!tall || level.getBlockState(at.above()).getValue(StorageBlock.OPEN)), "it opens", level.getBlockState(at));
+			menu.removed(player);
+			t.check(!level.getBlockState(at).getValue(StorageBlock.OPEN) && (!tall || !level.getBlockState(at.above()).getValue(StorageBlock.OPEN)), "and shuts", level.getBlockState(at));
+			// Taking the top off a fridge takes all of it down.
+			level.destroyBlock(tall ? at.above() : at, true);
+			t.check(level.getBlockState(at).isAir() && level.getBlockState(at.above()).isAir() && fallen(level, at).equals(Map.of(b.asItem(), 1, Items.BREAD, 5)), "drops itself once and what was inside", fallen(level, at));
+			sweep(level, at);
+		}
+		level.setBlockAndUpdate(at.above(), Blocks.STONE.defaultBlockState());
+		t.check(place(level, player, ModBlocks.FRIDGE, at, Direction.NORTH).isAir(), "a fridge needs two blocks of room", level.getBlockState(at));
+		t.done(helper);
+	}
+
+	@GameTest
+	public void freezersJoin(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		for (Direction f : Direction.Plane.HORIZONTAL) for (boolean second : new boolean[]{true, false}) {
+			BlockPos a = room(helper), b = a.relative(second ? f.getClockWise() : f.getCounterClockWise());
+			place(level, player, ModBlocks.FREEZER, a, f);
+			place(level, player, ModBlocks.FREEZER, b, f);
+			BlockState sa = level.getBlockState(a), sb = level.getBlockState(b);
+			t.check(sa.getValue(FreezerBlock.TYPE) == (second ? ChestType.LEFT : ChestType.RIGHT) && sb.getValue(FreezerBlock.TYPE) == sa.getValue(FreezerBlock.TYPE).getOpposite(), "they join, facing " + f, sa.getValue(FreezerBlock.TYPE));
+			var menu = ((FreezerBlock) ModBlocks.FREEZER).menu(sa, level, a, (StorageEntity) level.getBlockEntity(a)).createMenu(1, player.getInventory(), player);
+			Container all = menu.slots.getFirst().container;
+			t.check(all.getContainerSize() == 54 && level.getBlockState(a).getValue(StorageBlock.OPEN) && level.getBlockState(b).getValue(StorageBlock.OPEN), "54 slots under one lid", all.getContainerSize());
+			all.setItem(0, new ItemStack(Items.BREAD, 5));
+			all.setItem(53, new ItemStack(Items.BREAD, 7));
+			menu.removed(player);
+			int kept = ((Container) level.getBlockEntity(a)).countItem(Items.BREAD);
+			level.destroyBlock(b, true);
+			t.check(level.getBlockState(a).getValue(FreezerBlock.TYPE) == ChestType.SINGLE && ((Container) level.getBlockEntity(a)).countItem(Items.BREAD) == kept && kept > 0
+				&& fallen(level, b).equals(Map.of(ModBlocks.FREEZER.asItem(), 1, Items.BREAD, 12 - kept)), "one half goes, the other keeps its food", kept + ", " + fallen(level, b));
+		}
+		t.done(helper);
+	}
+
+	@GameTest
+	public void coldKeepsLivingSeasonsFood(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos at = room(helper);
+		Map<Block, Integer> slower = new LinkedHashMap<>();
+		slower.put(block("oak_nightstand"), 1);
+		slower.put(ModBlocks.FRIDGE, 12);
+		slower.put(ModBlocks.FREEZER, 30);
+		for (var e : slower.entrySet()) {
+			Spoilage.now = 5000;
+			place(level, player, e.getKey(), at, Direction.NORTH);
+			StorageEntity c = (StorageEntity) level.getBlockEntity(at);
+			ChestMenu.threeRows(1, player.getInventory(), c).removed(player);
+			ItemStack bread = new ItemStack(Items.BREAD, 5);
+			bread.set(Spoilage.SPOILS, Spoilage.now + 10 * DAY);
+			c.setItem(0, bread);
+			// 60 days pass, somebody looks, 60 more pass, then it is taken down.
+			long want = 10 * DAY - 120 * DAY / e.getValue();
+			Spoilage.now += 60 * DAY;
+			ChestMenu.threeRows(1, player.getInventory(), c).removed(player);
+			Spoilage.now += 60 * DAY;
+			level.destroyBlock(at, true);
+			long left = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(2)).stream().map(ItemEntity::getItem).filter(s -> s.is(Items.BREAD)).findFirst().map(s -> s.get(Spoilage.SPOILS) - Spoilage.now).orElse(Long.MIN_VALUE);
+			t.check(Math.abs(left - want) < 5, "food keeps " + e.getValue() + " times as long: " + e.getKey(), left / (double) DAY + " days left");
+			sweep(level, at);
+		}
+		t.done(helper);
+	}
+}

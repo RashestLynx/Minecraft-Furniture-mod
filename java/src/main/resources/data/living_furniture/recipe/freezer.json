@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:registry_contains",
+        "registry": "minecraft:block",
+        "values": [
+          "living_seasons:freezer"
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:chest",
+    "B": "minecraft:blue_ice"
+  },
+  "pattern": [
+    "IBI",
+    "BCB",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:freezer"
+  }
+}

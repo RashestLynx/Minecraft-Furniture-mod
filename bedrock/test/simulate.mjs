@@ -1,0 +1,169 @@
+// Plays the add-on's scripts against a small pretend world: node bedrock/test/simulate.mjs
+// It checks our own logic. It cannot tell whether Minecraft itself agrees.
+import { cpSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const pack = fileURLToPath(new URL("../behavior/", import.meta.url));
+const dir = mkdtempSync(join(tmpdir(), "lf-"));
+process.on("exit", () => rmSync(dir, { recursive: true, force: true }));
+cpSync(join(pack, "scripts"), join(dir, "scripts"), { recursive: true });
+writeFileSync(join(dir, "package.json"), '{"type":"module"}');
+mkdirSync(join(dir, "node_modules/@minecraft/server"), { recursive: true });
+writeFileSync(join(dir, "node_modules/@minecraft/server/package.json"), '{"type":"module","exports":"./index.js"}');
+writeFileSync(join(dir, "node_modules/@minecraft/server/index.js"), "export const { world, system, ItemStack, BlockPermutation } = globalThis.mc;");
+
+// ---------------------------------------------------------------- the pretend world
+const blocks = Object.fromEntries(readdirSync(join(pack, "blocks")).map((f) => JSON.parse(readFileSync(join(pack, "blocks", f)))["minecraft:block"]).map((b) => [b.description.identifier, b]));
+const entities = Object.fromEntries(readdirSync(join(pack, "entities")).map((f) => JSON.parse(readFileSync(join(pack, "entities", f)))["minecraft:entity"]).map((e) => [e.description.identifier, e.components]));
+const signal = () => { const all = []; return { subscribe: (f) => all.push(f), fire: (e) => all.forEach((f) => f(e)) }; };
+const signals = () => new Proxy({}, { get: (t, k) => (t[k] ??= signal()) });
+const components = {}, props = new Map(), intervals = [], timeouts = [];
+class ItemStack {
+  constructor(typeId, amount = 1) { Object.assign(this, { typeId, amount, lore: [] }); }
+  getLore() { return [...this.lore]; }
+  setLore(l) { this.lore = [...l]; }
+  clone() { const s = new ItemStack(this.typeId, this.amount); s.lore = [...this.lore]; return s; }
+}
+class Perm {
+  constructor(id, states) { this.type = { id }; this.states = states; }
+  getAllStates() { return { ...this.states }; }
+  getState(k) { return this.states[k]; }
+  withState(k, v) {
+    const ok = blocks[this.type.id].description.states?.[k];
+    if (!ok?.includes(v)) throw new Error(`${this.type.id} has no ${k} = ${v}`);
+    return new Perm(this.type.id, { ...this.states, [k]: v });
+  }
+}
+const grid = new Map(), key = (p) => `${p.x},${p.y},${p.z}`, AIR = new Perm("minecraft:air", {});
+const parts = (id) => Object.entries(blocks[id]?.components ?? {}).filter(([k]) => components[k]).map(([k, v]) => [components[k], { params: v }]);
+class Block {
+  constructor(p) { Object.assign(this, { x: Math.floor(p.x), y: Math.floor(p.y), z: Math.floor(p.z), dimension: dim }); }
+  get permutation() { return grid.get(key(this)) ?? AIR; }
+  get typeId() { return this.permutation.type.id; }
+  get isAir() { return this.typeId === "minecraft:air"; }
+  center() { return { x: this.x + 0.5, y: this.y + 0.5, z: this.z + 0.5 }; }
+  offset(d) { return new Block({ x: this.x + d.x, y: this.y + d.y, z: this.z + d.z }); }
+  setPermutation(p) {
+    const was = this.permutation; grid.set(key(this), p);
+    if (was.type.id === p.type.id) return;
+    for (const [c, a] of parts(was.type.id)) c.onBreak?.({ block: this, dimension: dim, brokenBlockPermutation: was }, a);
+    for (const [c, a] of parts(p.type.id)) c.onPlace?.({ block: this, dimension: dim, previousBlock: was }, a);
+  }
+  setType(id) { this.setPermutation(id === "minecraft:air" ? AIR : new Perm(id, {})); }
+}
+class Box {
+  constructor(size) { this.size = size; this.s = Array(size); }
+  getItem(i) { return this.s[i]?.clone(); }
+  setItem(i, s) { if (i < 0 || i >= this.size) throw new Error("slot " + i); this.s[i] = s?.clone(); }
+}
+let live = [], serial = 0, dropped = [], sounds = [];
+class Entity {
+  constructor(typeId, location) {
+    Object.assign(this, { typeId, location: { ...location }, id: String(++serial), dimension: dim, isValid: true, props: {}, riders: [] });
+    const c = entities[typeId]; if (!c) throw new Error("no entity " + typeId);
+    if (c["minecraft:inventory"]) this.box = new Box(c["minecraft:inventory"].inventory_size);
+  }
+  getComponent(n) { return n === "minecraft:inventory" && this.box ? { container: this.box } : n === "minecraft:rideable" ? { getRiders: () => this.riders, addRider: (r) => { this.riders.push(r); r.riding = this; return true; } } : undefined; }
+  getDynamicProperty(k) { return this.props[k]; }
+  setDynamicProperty(k, v) { this.props[k] = v; }
+  setRotation(r) { this.rotation = r; }
+  remove() { this.isValid = false; live = live.filter((e) => e !== this); for (const r of this.riders) r.riding = undefined; }
+}
+const dim = {
+  id: "minecraft:overworld", getBlock: (p) => new Block(p), playSound: (s) => sounds.push(s),
+  spawnEntity: (t, l) => { const e = new Entity(t, l); live.push(e); return e; },
+  spawnItem: (s, l) => dropped.push([s.clone(), l]),
+  getEntities: ({ type, location: l, maxDistance: d = 1e9 }) => live.filter((e) => e.typeId === type && (!l || Math.hypot(e.location.x - l.x, e.location.y - l.y, e.location.z - l.z) <= d)),
+};
+const player = { id: "p", typeId: "minecraft:player", isValid: true, dimension: dim, location: { x: 0.5, y: 0, z: -2 }, rot: { x: 0, y: 0 }, mode: "Survival",
+  getRotation() { return this.rot; }, getGameMode() { return this.mode; }, getBlockFromViewDirection() { return this.aim && { block: new Block(this.aim) }; }, hand: undefined,
+  getComponent(n) { return n === "minecraft:riding" ? this.riding : n === "minecraft:equippable" ? { getEquipment: () => this.hand, getEquipmentSlot: () => ({ get amount() { return player.hand.amount; }, set amount(v) { player.hand.amount = v; }, setItem: (i) => (player.hand = i) }) } : undefined; } };
+const world = { beforeEvents: signals(), afterEvents: signals(), getAllPlayers: () => [player], getDimension: () => dim, getDynamicProperty: (k) => props.get(k), setDynamicProperty: (k, v) => props.set(k, v) };
+const system = { currentTick: 0, beforeEvents: signals(), runInterval: (f) => intervals.push(f), runTimeout: (f, t = 1) => timeouts.push([system.currentTick + Math.max(t, 1), f]) };
+globalThis.mc = { world, system, ItemStack, BlockPermutation: { resolve: (id, st) => new Perm(id, { ...st }) } };
+let failed = 0, warned = 0;
+console.warn = (m) => { warned++; console.log("WARN " + m); };
+const ok = (yes, claim, seen = "") => { if (!yes) failed++; console.log(`${yes ? "ok  " : "FAIL"} ${claim}  (${typeof seen === "string" ? seen : JSON.stringify(seen)})`); };
+function go(n = 1) {
+  for (; n > 0; n--) {
+    system.currentTick++;
+    for (const f of intervals) f();
+    for (const t of timeouts.splice(0)) t[0] <= system.currentTick ? t[1]() : timeouts.push(t);
+    if (system.currentTick % 20 === 0) for (const [k, p] of [...grid]) if (p.states["lf:open"]) { const [x, y, z] = k.split(",").map(Number); for (const [c, a] of parts(p.type.id)) c.onTick?.({ block: new Block({ x, y, z }), dimension: dim }, a); }
+  }
+}
+function place(id, p, facing = "north") {
+  const d = blocks[id].description, perm = new Perm(id, { ...(d.traits ? { "minecraft:cardinal_direction": facing } : {}), ...Object.fromEntries(Object.entries(d.states ?? {}).map(([k, v]) => [k, v[0]])) }), block = new Block(p), e = { block, permutationToPlace: perm, cancel: false };
+  for (const [c, a] of parts(id)) c.beforeOnPlayerPlace?.(e, a);
+  if (e.cancel) return false;
+  block.setPermutation(perm); world.afterEvents.playerPlaceBlock.fire({ player, block }); return true;
+}
+const click = (p) => { const block = new Block(p); for (const [c, a] of parts(block.typeId)) c.onPlayerInteract?.({ block, dimension: dim, player }, a); };
+let inside;
+const touch = (e) => { inside = e; world.afterEvents.entityContainerOpened.fire({ entity: e, openSource: { entity: player } }); go(2); };
+const leave = () => { world.afterEvents.entityContainerClosed.fire({ entity: inside, closeSource: { entity: player } }); go(5); };
+const hit = (e) => world.afterEvents.entityHitEntity.fire({ damagingEntity: player, hitEntity: e });
+const state = (p, k) => new Block(p).permutation.getState("lf:" + k), type = (p) => new Block(p).typeId;
+const clear = () => { grid.clear(); live = []; dropped = []; };
+const got = () => Object.fromEntries(dropped.map(([s]) => [s.typeId, s.amount]));
+
+await import(pathToFileURL(join(dir, "scripts/main.js")));
+system.beforeEvents.startup.fire({ blockComponentRegistry: { registerCustomComponent: (n, c) => (components[n] = c) } });
+world.afterEvents.worldLoad.fire({});
+
+const O = { x: 0, y: 0, z: 0 }, S = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] }, R = Object.keys(S), turn = (f, n) => R[(R.indexOf(f) + n + 4) % 4], step = (f) => ({ x: S[f][0], y: 0, z: S[f][1] });
+for (const b of Object.values(blocks)) for (const k of Object.keys(b.components)) if (k.startsWith("lf:") && !components[k]) ok(false, "every custom component exists", k);
+
+// ---------------------------------------------------------------- couches and tables
+const ends = (p) => `${state(p, "left")}${state(p, "right")}`;
+for (const f of R) {
+  clear(); const l = step(turn(f, -1)), r = step(turn(f, 1)), front = step(f);
+  place("lf:red_couch", O, f); const one = ends(O);
+  place("lf:blue_couch", l, f); place("lf:red_couch", r, f);
+  ok(one === "00" && ends(l) + ends(O) + ends(r) === "011110", "three couches make a long one, facing " + f, `${ends(l)} ${ends(O)} ${ends(r)}`);
+  new Block(l).setType("minecraft:air"); place("lf:red_couch", front, turn(f, 1));
+  ok(ends(front) + ends(O) + ends(r) === "012110", "and a corner to the left", `${ends(front)} ${ends(O)} ${ends(r)}`);
+  new Block(front).setType("minecraft:air"); new Block(r).setType("minecraft:air"); ok(ends(O) === "00", "and end in arms again", ends(O));
+  place("lf:red_couch", l, f); place("lf:red_couch", front, turn(f, -1));
+  ok(ends(l) + ends(O) + ends(front) === "011210", "and a corner to the right", `${ends(l)} ${ends(O)} ${ends(front)}`);
+}
+clear(); place("lf:white_couch", O, "west"); place("lf:white_couch", step("north"), "west"); { const was = ends(O); player.hand = new ItemStack("minecraft:cyan_dye", 2); click(O); click(O);
+  ok(type(O) === "lf:cyan_couch" && ends(O) === was && was !== "00" && player.hand.amount === 1 && !player.riding, "a dye colors one couch, once, and it stays joined", player.hand.amount + " left"); click(step("north")); ok(!player.hand, "the last dye is used up"); }
+clear(); place("lf:oak_table", O); place("lf:oak_table", step("east")); place("lf:birch_table", step("west"));
+ok(state(O, "east") && !state(O, "west") && state(step("east"), "west"), "tables join their own kind");
+new Block(step("east")).setType("minecraft:air"); ok(!state(O, "east"), "and get their legs back");
+
+// ---------------------------------------------------------------- sitting and lights
+for (const id of ["lf:oak_chair", "lf:red_couch"]) {
+  clear(); place(id, O, "east"); click(O);
+  ok(player.riding?.typeId === "lf:seat" && player.riding.rotation.y === -90, "sits on " + id, player.riding?.location);
+  go(30); ok(player.riding, "and stays"); player.riding.riders = []; player.riding = undefined; go(11); ok(!live.length, "the seat goes when they get up");
+  click(O); new Block(O).setType("minecraft:air"); go(11); ok(!live.length && !player.riding, "or when it is taken away");
+}
+clear(); place("lf:lamp", O); click(O); const off = state(O, "lit"); click(O); ok(off === false && state(O, "lit") === true, "a lamp turns off and on");
+
+// ---------------------------------------------------------------- storage
+const mark = (d) => "\u00a7r\u00a77Spoils in 10 days" + [...d.toString(16)].map((c) => "\u00a7" + c).join(""), date = (s) => parseInt(s.lore[0].match(/(?:\u00a7[0-9a-f])+$/)[0].replaceAll("\u00a7", ""), 16);
+const bread = (n = 5) => { const s = new ItemStack("minecraft:bread", n); s.setLore([mark(500000)]); return s; };
+for (const [id, slower] of [["lf:oak_nightstand", 1], ["lf:fridge", 12], ["lf:freezer", 30]]) {
+  clear(); const up = { x: 0, y: 1, z: 0 }; place(id, O); const e = live[0];
+  ok(live.length === 1 && type(up) === (id === "lf:fridge" ? id : "minecraft:air"), "placed " + id, e.typeId);
+  touch(e); ok(state(O, "open"), "it opens"); go(60); ok(state(O, "open"), "and stays open while somebody looks inside"); e.box.setItem(0, bread()); const began = system.currentTick - 60; leave(); ok(!state(O, "open"), "and shuts");
+  go(24000); const spent = system.currentTick - began; hit(e); hit(e); ok(e.isValid, "two hits do nothing"); hit(e);
+  const s = dropped.find(([i]) => i.typeId === "minecraft:bread")?.[0], moved = date(s) - 500000, want = spent * (1 - 1 / slower);
+  ok(type(O) === "minecraft:air" && type(up) === "minecraft:air" && !live.length && got()[id] === 1 && s.amount === 5 && dropped.length === 2, "the third takes it down, with what was inside", got());
+  ok(Math.abs(moved - want) < 5, `a day inside counts as 1/${slower}`, `${moved} of ${spent} ticks saved`);
+}
+clear(); grid.set("0,1,0", new Perm("minecraft:stone", {})); ok(!place("lf:fridge", O), "a fridge needs two blocks of room");
+for (const f of R) for (const side of [-1, 1]) for (const gone of [0, 1]) {
+  clear(); const b = step(turn(f, side)); place("lf:freezer", O, f); live[0].box.setItem(3, new ItemStack("minecraft:apple", 9)); place("lf:freezer", b, f);
+  const big = live[0]; ok(live.length === 1 && big.box.size === 54 && big.box.s.filter(Boolean).length === 1, `two freezers join, facing ${f}`, big.typeId);
+  const mine = big.box.s.findIndex(Boolean) < 27 ? 0 : 27; big.box.setItem((27 - mine) + 5, new ItemStack("minecraft:carrot", 4));
+  touch(big); const both = state(O, "open") && state(b, "open"); leave(); player.aim = gone ? b : O; for (let i = 0; i < 3; i++) hit(big);
+  const stays = gone ? O : b, food = gone ? "minecraft:apple" : "minecraft:carrot", fell = gone ? "minecraft:carrot" : "minecraft:apple";
+  ok(both && type(player.aim) === "minecraft:air" && type(stays) === "lf:freezer" && state(stays, "side") === 0 && live.length === 1 && live[0].box.s.filter(Boolean)[0]?.typeId === food && got()[fell] && got()["lf:freezer"] === 1 && dropped.length === 2, "one half goes, the other keeps its food", got());
+}
+ok(!warned, "no warnings");
+console.log(failed ? `${failed} FAILED` : "all ok"); process.exitCode = failed ? 1 : 0;

@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Living Furniture",
+    "description": "Couches, chairs, tables, lamps, chandeliers, a fridge and a freezer.",
+    "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0001",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      30
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0002",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0003",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0004",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.8.0"
+    }
+  ]
+}
