@@ -64,8 +64,30 @@ const find = (dim, id, all) => {
 };
 const summon = (dim, id, all) => {
   const { type, location } = post(id, all);
-  return dim.spawnEntity(type, location);
+  const e = dim.spawnEntity(type, location);
+  pose(e, at(dim, all[0])?.permutation, false);
+  return e;
 };
+/** The helper draws the door of a cold one, so it has to know which way it faces. While it is shut, the door of the block hides that one. */
+const WAYS = ["south", "west", "north", "east"], SWING = 11;
+const closing = new Map();
+const spot = (dim, all) => `${dim.id},${all[0].x},${all[0].y},${all[0].z}`;
+
+function pose(e, perm, open) {
+  if (!e || !(SLOWER[perm?.type.id] > 1)) return;
+  e.setProperty("lf:facing", Math.max(0, WAYS.indexOf(perm.getState(FACING))));
+  e.setProperty("lf:open", open);
+}
+
+/** One from before doors could swing, or one that was left open. */
+export function loaded(entity) {
+  if (!(entity.typeId in HELPER)) return;
+  system.runTimeout(() => {
+    if (!entity.isValid) return;
+    const perm = at(entity.dimension, footOf(entity))?.permutation;
+    if (perm) pose(entity, perm, perm.getState(OPEN) === true);
+  }, 1);
+}
 const inside = (e) => e?.getComponent("minecraft:inventory")?.container;
 
 /** A block this helper stands in. */
@@ -137,17 +159,36 @@ function move(from, start, to, first) {
   }
 }
 
+/** Opening: the block loses its door at once and the helper swings it. Shutting: the block gets it back when it has swung to. */
 function door(dim, all, open) {
-  let moved;
+  const low = at(dim, all[0]), id = low?.typeId, key = spot(dim, all), was = closing.has(key), cold = SLOWER[id] > 1;
+  if (!SLOWER[id] || (!open && (was || low.permutation.getState(OPEN) !== true))) return;
+  if (open) closing.delete(key);
+  pose(find(dim, id, all), low.permutation, open);
+  if (open || !cold) {
+    if (!setOpen(dim, all, open) && !was) return;
+  } else {
+    const mine = {};
+    closing.set(key, mine);
+    system.runTimeout(() => {
+      if (closing.get(key) !== mine) return;
+      closing.delete(key);
+      setOpen(dim, all, false);
+    }, SWING);
+  }
+  const word = open ? "open" : "close";
+  dim.playSound(cold ? `${word}.iron_door` : `block.barrel.${word}`, middle(all[0]), { volume: 0.35, pitch: 1.4 });
+}
+
+function setOpen(dim, all, open) {
+  let moved = false;
   for (const p of all) {
     const b = at(dim, p);
     if (!SLOWER[b?.typeId] || b.permutation.getState(OPEN) === open) continue;
     b.setPermutation(b.permutation.withState(OPEN, open));
-    moved = b.typeId;
+    moved = true;
   }
-  if (!moved) return;
-  const word = open ? "open" : "close";
-  dim.playSound(SLOWER[moved] > 1 ? `${word}.iron_door` : `block.barrel.${word}`, middle(all[0]), { volume: 0.35, pitch: 1.4 });
+  return moved;
 }
 
 /** Somebody opened the helper: the door opens. */

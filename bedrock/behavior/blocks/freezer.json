@@ -175,10 +175,6 @@
               "texture": "lf_fridge_frost",
               "render_method": "opaque"
             },
-            "fridge_handle": {
-              "texture": "lf_fridge_handle",
-              "render_method": "opaque"
-            },
             "fridge_inside": {
               "texture": "lf_fridge_inside",
               "render_method": "opaque"
@@ -212,10 +208,6 @@
               "texture": "lf_fridge_frost",
               "render_method": "opaque"
             },
-            "fridge_handle": {
-              "texture": "lf_fridge_handle",
-              "render_method": "opaque"
-            },
             "fridge_inside": {
               "texture": "lf_fridge_inside",
               "render_method": "opaque"
@@ -247,10 +239,6 @@
             },
             "fridge_frost": {
               "texture": "lf_fridge_frost",
-              "render_method": "opaque"
-            },
-            "fridge_handle": {
-              "texture": "lf_fridge_handle",
               "render_method": "opaque"
             },
             "fridge_inside": {

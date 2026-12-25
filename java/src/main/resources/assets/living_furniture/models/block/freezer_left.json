@@ -106,15 +106,6 @@
           ],
           "texture": "#fridge_blue"
         },
-        "east": {
-          "uv": [
-            0,
-            4,
-            15,
-            15
-          ],
-          "texture": "#fridge_blue"
-        },
         "up": {
           "uv": [
             0,

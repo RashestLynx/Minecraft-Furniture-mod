@@ -43,6 +43,11 @@ public class FridgeBlock extends StorageBlock {
 	}
 
 	@Override
+	protected Direction partner(BlockState s) {
+		return top(s) ? Direction.DOWN : Direction.UP;
+	}
+
+	@Override
 	protected BlockPos store(BlockState s, BlockPos pos) {
 		return top(s) ? pos.below() : pos;
 	}

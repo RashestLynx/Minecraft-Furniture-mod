@@ -48,6 +48,11 @@ public class FreezerBlock extends StorageBlock {
 		return s.getValue(TYPE) == ChestType.LEFT ? f.getClockWise() : f.getCounterClockWise();
 	}
 
+	@Override
+	protected Direction partner(BlockState s) {
+		return s.getValue(TYPE) == ChestType.SINGLE ? null : toward(s);
+	}
+
 	private static StorageEntity otherHalf(BlockState s, Level level, BlockPos pos) {
 		if (s.getValue(TYPE) == ChestType.SINGLE) return null;
 		return level.getBlockEntity(pos.relative(toward(s))) instanceof StorageEntity b && b.getBlockState().is(s.getBlock()) ? b : null;

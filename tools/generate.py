@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ID = 'living_furniture'
 RES = ROOT/'java/src/main/resources'; A = RES/'assets'/ID; D = RES/'data'/ID; MC = RES/'data/minecraft'
 B = ROOT/'bedrock/behavior'; R = ROOT/'bedrock/resource'
-VERSION = [1, 1, 0]
+VERSION = [1, 2, 0]
 
 WOODS = {'oak': 'planks_oak', 'spruce': 'planks_spruce', 'birch': 'planks_birch', 'jungle': 'planks_jungle', 'acacia': 'planks_acacia', 'dark_oak': 'planks_big_oak',
          'mangrove': 'mangrove_planks', 'cherry': 'cherry_planks', 'pale_oak': 'pale_oak_planks', 'bamboo': 'bamboo_planks', 'crimson': 'huge_fungus/crimson_planks', 'warped': 'huge_fungus/warped_planks'}
@@ -141,7 +141,7 @@ for m, ingot in METALS.items():
 # The unseen light around a chandelier. Nothing to draw, but the game wants a model.
 w(A/'models/block/glow.json', {'textures': {'particle': own('flame')}, 'elements': []}); w(A/'blockstates/glow.json', {'variants': {'': turned('glow')}}); names['glow'] = 'Chandelier Light'
 
-for n, bs in COLD.items():
+for n, bs in {**COLD, **DOORS}.items():
     w(A/f'models/block/{n}.json', {'parent': 'minecraft:block/block', 'textures': {'particle': own('fridge_blue' if 'freezer' in n else 'fridge_white'), **{x: own(x) for x in used(bs)}}, 'elements': java(bs)})
 disp = lambda s, y: {'gui': {'rotation': [30, 225, 0], 'translation': [0, y, 0], 'scale': [s]*3}, 'ground': {'translation': [0, 2, 0], 'scale': [.25]*3}, 'fixed': {'translation': [0, y, 0], 'scale': [s*.8]*3}, 'head': {'scale': [1]*3},
     'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 1.5, 0], 'scale': [.3]*3}, 'firstperson_righthand': {'rotation': [0, 135, 0], 'translation': [0, -1, 0], 'scale': [.35]*3}, 'firstperson_lefthand': {'rotation': [0, 135, 0], 'translation': [0, -1, 0], 'scale': [.35]*3}}
@@ -263,7 +263,7 @@ for n in ('fridge', 'freezer'):
 HIT = lambda width, h, at: {'width': width, 'height': h + .02, 'pivot': at}
 for n, slots, h, hits, label in (('fridge_store', 27, 2, [HIT(1.02, 2, [0, 1, 0])], 'Fridge'), ('freezer_store', 27, 1, [HIT(1.02, 1, [0, .5, 0])], 'Freezer'), ('nightstand_store', 27, 1, [HIT(1.02, 1, [0, .5, 0])], 'Nightstand'),
         *((f'large_freezer_store_{ax}', 54, 1, [HIT(1.02, 1, [q if ax == 'x' else 0, .5, q if ax == 'z' else 0]) for q in (-.5, .5)], 'Large Freezer') for ax in 'xz')):
-    w(B/f'entities/{n}.json', {'format_version': '1.21.100', 'minecraft:entity': {'description': {'identifier': 'lf:' + n, 'is_spawnable': False, 'is_summonable': True}, 'components': {
+    w(B/f'entities/{n}.json', {'format_version': '1.21.100', 'minecraft:entity': {'description': {'identifier': 'lf:' + n, 'is_spawnable': False, 'is_summonable': True, **({} if n == 'nightstand_store' else {'properties': {'lf:open': {'type': 'bool', 'default': False, 'client_sync': True}, 'lf:facing': {'type': 'int', 'range': [0, 3], 'default': 2, 'client_sync': True}}})}, 'components': {
         'minecraft:type_family': {'family': ['inanimate', 'lf_store']}, 'minecraft:health': {'value': 20, 'max': 20}, 'minecraft:inventory': {'container_type': 'container', 'inventory_size': slots, 'can_be_siphoned_from': True},
         'minecraft:collision_box': {'width': .8, 'height': h - .1}, 'minecraft:custom_hit_test': {'hitboxes': hits}, 'minecraft:damage_sensor': {'triggers': [{'cause': 'all', 'deals_damage': 'no'}]}, 'minecraft:knockback_resistance': {'value': 1},
         'minecraft:pushable': {'is_pushable': False, 'is_pushable_by_piston': False}, 'minecraft:fire_immune': {}, 'minecraft:persistent': {}, 'minecraft:breathable': {'breathes_water': True}}}})
@@ -275,8 +275,35 @@ w(B/'entities/seat.json', {'format_version': '1.21.100', 'minecraft:entity': {'d
     'minecraft:rideable': {'seat_count': 1, 'family_types': ['player'], 'interact_text': 'action.interact.sit', 'seats': {'position': [0, -.25, 0]}}}}})
 lang += ['entity.lf:seat.name=Seat', 'action.interact.sit=Sit']
 w(R/'models/entity/lf_unseen.geo.json', {'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': 'geometry.lf.unseen', 'texture_width': 16, 'texture_height': 16, 'visible_bounds_width': 1, 'visible_bounds_height': 1, 'visible_bounds_offset': [0, 0, 0]}, 'bones': [{'name': 'box', 'pivot': [0, 0, 0]}]}]})
-for n in ('seat', 'fridge_store', 'freezer_store', 'nightstand_store', 'large_freezer_store_x', 'large_freezer_store_z'):
+for n in ('seat', 'nightstand_store'):
     w(R/f'entity/{n}.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': {'identifier': 'lf:' + n, 'materials': {'default': 'entity_alphatest'}, 'textures': {'default': 'textures/blocks/lf_fridge_white'}, 'geometry': {'default': 'geometry.lf.unseen'}, 'render_controllers': ['controller.render.default']}}})
+# The helper of a fridge or a freezer also draws the door, which swings like the lid of a chest. An entity has one picture: the tiles side by side.
+tiles = ['fridge_' + t for t in ('door', 'badge', 'inside', 'shelf', 'handle', 'blue')]; sheet = Image.new('RGBA', (128, 16))
+for i, t in enumerate(tiles): sheet.paste(OWN[t].convert('RGBA'), (i*16, 0))
+png(sheet, R/'textures/entity/lf_cold_doors.png')
+
+
+def door(name, boxes, wide, pivot):
+    cubes = []
+    for a, b, t, k in boxes:
+        fs = {}
+        for f in FACES:
+            u, v, ww, h = uv(a, b, f); fs[f] = {'uv': [u + 16*tiles.index(k.get(f, t)), v], 'uv_size': [ww, h]}
+        # A little smaller than the door of the block, which hides it while it is shut.
+        cubes.append({'origin': [wide/2 - b[0], a[1], a[2] - 8], 'size': [b[i] - a[i] for i in range(3)], 'inflate': -.04, 'uv': fs})
+    return {'description': {'identifier': 'geometry.lf.' + name, 'texture_width': 128, 'texture_height': 16, 'visible_bounds_width': 5, 'visible_bounds_height': 4, 'visible_bounds_offset': [0, 1, 0]},
+            'bones': [{'name': 'box', 'pivot': [0, 0, 0]}, {'name': 'door', 'parent': 'box', 'pivot': pivot, 'cubes': cubes}]}
+
+
+w(R/'models/entity/lf_cold_doors.geo.json', {'format_version': '1.12.0', 'minecraft:geometry': [door('fridge_door', fridge_door, 16, [7, 0, -6]), door('freezer_lid', freezer_lid, 16, [0, 14.5, 6.5]), door('large_freezer_lid', big_lid, 32, [0, 14.5, 6.5])]})
+way = {'rotation': [0, "q.property('lf:facing') * 90 - q.body_y_rotation", 0]}
+w(R/'animations/lf_cold_doors.animation.json', {'format_version': '1.8.0', 'animations': {'animation.lf.fridge_door': {'loop': True, 'bones': {'box': way, 'door': {'rotation': [0, '-90 * v.swing', 0]}}},
+    'animation.lf.freezer_lid': {'loop': True, 'bones': {'box': way, 'door': {'rotation': ['-90 * v.swing', 0, 0]}}}}})
+for n, g, an in (('fridge_store', 'fridge_door', 'fridge_door'), ('freezer_store', 'freezer_lid', 'freezer_lid'), ('large_freezer_store_x', 'large_freezer_lid', 'freezer_lid'), ('large_freezer_store_z', 'large_freezer_lid', 'freezer_lid')):
+    # Half a second, like a chest: quick at first and then slowing down.
+    w(R/f'entity/{n}.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': {'identifier': 'lf:' + n, 'materials': {'default': 'entity_alphatest'}, 'textures': {'default': 'textures/entity/lf_cold_doors'}, 'geometry': {'default': 'geometry.lf.' + g},
+        'animations': {'swing': 'animation.lf.' + an}, 'scripts': {'initialize': ['v.moved = 0;', 'v.swing = 0;'], 'pre_animation': ["v.moved = math.clamp(v.moved + (q.property('lf:open') ? 2 : -2) * q.delta_time, 0, 1);", 'v.swing = 1 - math.pow(1 - v.moved, 3);'], 'animate': ['swing']},
+        'render_controllers': ['controller.render.default']}}})
 w(R/'blocks.json', {'format_version': [1, 1, 0], **sounds})
 w(R/'texts/en_US.lang', '\n'.join(lang) + '\n'); w(R/'texts/languages.json', ['en_US'])
 

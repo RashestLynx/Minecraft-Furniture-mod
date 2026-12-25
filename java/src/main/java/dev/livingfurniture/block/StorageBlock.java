@@ -10,20 +10,37 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 /** What the fridge, the freezer and the nightstand share: 27 slots behind a door that opens. */
 public abstract class StorageBlock extends BaseEntityBlock {
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
+
+	private static final Map<Direction, VoxelShape> WHOLE = new EnumMap<>(Direction.class);
+
+	static {
+		for (Direction d : Direction.values()) WHOLE.put(d, Shapes.create(new AABB(0, 0, 0, 1, 1, 1).expandTowards(d.getStepX(), d.getStepY(), d.getStepZ())));
+	}
 
 	public StorageBlock(Properties props) {
 		super(props);
@@ -49,6 +66,24 @@ public abstract class StorageBlock extends BaseEntityBlock {
 		return InteractionResult.SUCCESS;
 	}
 
+	/** Which way the block is that belongs to this one, if there is one. */
+	protected Direction partner(BlockState s) {
+		return null;
+	}
+
+	/** Looking at one block outlines both. Walking into it is still a matter of single blocks. */
+	@Override
+	protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) {
+		Direction d = partner(s);
+		if (d == null || !(c instanceof EntityCollisionContext e) || e.getEntity() == null || !level.getBlockState(pos.relative(d)).is(this)) return Shapes.block();
+		return WHOLE.get(d);
+	}
+
+	@Override
+	protected VoxelShape getCollisionShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) {
+		return Shapes.block();
+	}
+
 	/** The door as people see it. */
 	void setOpen(Level level, BlockPos pos, BlockState s, boolean open) {
 		level.setBlock(pos, s.setValue(OPEN, open), UPDATE_ALL);
@@ -57,6 +92,11 @@ public abstract class StorageBlock extends BaseEntityBlock {
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState s) {
 		return new StorageEntity(pos, s);
+	}
+
+	@Override
+	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState s, BlockEntityType<T> type) {
+		return level.isClientSide() && slower() > 1 ? createTickerHelper(type, ModBlocks.STORAGE, StorageEntity::swing) : null;
 	}
 
 	@Override

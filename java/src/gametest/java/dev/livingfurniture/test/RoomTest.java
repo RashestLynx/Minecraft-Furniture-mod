@@ -118,10 +118,16 @@ public class RoomTest implements FabricClientGameTest {
 				for (int x = 0; x < 11; x++) for (int y = 1; y < 3; y++) {
 					BlockPos p = new BlockPos(x, Y + y, 7);
 					BlockState b = l.getBlockState(p);
-					if (b.getBlock() instanceof StorageBlock) l.setBlock(p, b.setValue(StorageBlock.OPEN, true), Block.UPDATE_CLIENTS);
+					if (!(b.getBlock() instanceof StorageBlock)) continue;
+					l.setBlock(p, b.setValue(StorageBlock.OPEN, true), Block.UPDATE_CLIENTS);
+					l.blockEvent(p, b.getBlock(), 1, 1);
 				}
 				stand(l, 6.5, 1.4, 5.9 - 4, -12, 20);
 			});
+			for (int i = 0; i < 4; i++) {
+				context.waitTicks(3);
+				context.takeScreenshot("swing" + i);
+			}
 			context.waitTicks(20);
 			context.takeScreenshot("cold");
 			// Sit down with a real click handler, and look from outside.
@@ -157,6 +163,29 @@ public class RoomTest implements FabricClientGameTest {
 			context.runOnClient(mc -> mc.options.hideGui = false);
 			context.waitTicks(20);
 			context.takeScreenshot("items");
+			context.runOnClient(mc -> mc.player.closeContainer());
+			// However long somebody looks inside, the door shuts behind them.
+			server.accept(l -> {
+				stand(l, 8, 1, 5, 0, 30);
+				// Those were opened by hand for the pictures.
+				for (BlockPos p : BlockPos.betweenClosed(0, Y + 1, 7, 10, Y + 2, 7)) if (l.getBlockState(p).getBlock() instanceof StorageBlock) l.setBlock(p, l.getBlockState(p).setValue(StorageBlock.OPEN, false), Block.UPDATE_CLIENTS);
+			});
+			context.waitTicks(20);
+			for (int x : new int[]{9, 6, 7}) for (int look = 1; look < 9; look++) {
+				BlockPos at = new BlockPos(x, Y + 1, 7);
+				server.accept(l -> l.getBlockState(at).useWithoutItem(l, l.players().getFirst(), new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)));
+				context.waitTicks(look);
+				server.accept(l -> {
+					if (!l.getBlockState(at).getValue(StorageBlock.OPEN)) throw new AssertionError("not open: " + at);
+				});
+				context.runOnClient(mc -> mc.player.closeContainer());
+				context.waitTicks(18);
+				int ticks = look;
+				server.accept(l -> {
+					for (int i = 6; i < 10; i++) if (i != 8 && l.getBlockState(new BlockPos(i, Y + 1, 7)).getValue(StorageBlock.OPEN)) throw new AssertionError("stays open after " + ticks + " ticks: " + i);
+				});
+			}
+			System.out.println("[claim] doors shut every time");
 		}
 	}
 }
