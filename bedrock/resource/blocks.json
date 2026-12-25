@@ -172,6 +172,9 @@
   "lf:copper_chandelier": {
     "sound": "iron"
   },
+  "lf:glow": {
+    "sound": "cloth"
+  },
   "lf:oak_nightstand": {
     "sound": "wood"
   },

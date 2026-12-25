@@ -54,6 +54,10 @@ public class ModBlocks {
 			register(m + "_chandelier", p -> new LightBlock(p, true), Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6).sound(SoundType.CHAIN).noOcclusion().lightLevel(LightBlock::light).pushReaction(PushReaction.DESTROY));
 	}
 
+	/** Not in ALL: it has no item. */
+	public static final Block GLOW = Blocks.register(ResourceKey.create(Registries.BLOCK, LivingFurniture.id("glow")), GlowBlock::new,
+		Properties.of().replaceable().strength(-1, 3600000).noLootTable().noCollision().noOcclusion().lightLevel(s -> 15).pushReaction(PushReaction.DESTROY));
+
 	public static final Block FRIDGE = register("fridge", FridgeBlock::new, COLD);
 	public static final Block FREEZER = register("freezer", FreezerBlock::new, COLD);
 

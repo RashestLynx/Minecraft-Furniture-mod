@@ -72,7 +72,7 @@ class Entity {
   remove() { this.isValid = false; live = live.filter((e) => e !== this); for (const r of this.riders) r.riding = undefined; }
 }
 const dim = {
-  id: "minecraft:overworld", getBlock: (p) => new Block(p), playSound: (s) => sounds.push(s),
+  id: "minecraft:overworld", heightRange: { min: -64, max: 320 }, getBlock: (p) => new Block(p), playSound: (s) => sounds.push(s),
   spawnEntity: (t, l) => { const e = new Entity(t, l); live.push(e); return e; },
   spawnItem: (s, l) => dropped.push([s.clone(), l]),
   getEntities: ({ type, location: l, maxDistance: d = 1e9 }) => live.filter((e) => e.typeId === type && (!l || Math.hypot(e.location.x - l.x, e.location.y - l.y, e.location.z - l.z) <= d)),
@@ -143,6 +143,22 @@ for (const id of ["lf:oak_chair", "lf:red_couch"]) {
   click(O); new Block(O).setType("minecraft:air"); go(11); ok(!live.length && !player.riding, "or when it is taken away");
 }
 clear(); place("lf:lamp", O); click(O); const off = state(O, "lit"); click(O); ok(off === false && state(O, "lit") === true, "a lamp turns off and on");
+{
+  const stone = new Perm("minecraft:stone", {}), glows = () => [...grid].filter(([, p]) => p.type.id === "lf:glow").map(([k]) => k.split(",").map(Number));
+  const ticks = () => { for (const [x, y, z] of [...grid.keys()].map((k) => k.split(",").map(Number))) { const block = new Block({ x, y, z }); for (const [c, a] of parts(block.typeId)) c.onTick?.({ block, dimension: dim }, a); } };
+  const room = (r, high) => { clear(); for (let x = -r - 1; x <= r + 1; x++) for (let z = -r - 1; z <= r + 1; z++) for (let y = -high; y <= 1; y++) if (Math.max(Math.abs(x), Math.abs(z)) > r || y === 1 || y === -high) grid.set(`${x},${y},${z}`, stone); };
+  // How bright the floor is: light loses one with every step.
+  const floor = (r, high) => { const from = [[0, 0, 0], ...glows()]; let least = 15; for (let x = -r; x <= r; x++) for (let z = -r; z <= r; z++) least = Math.min(least, Math.max(...from.map(([a, b, c]) => 15 - Math.abs(a - x) - Math.abs(b + high - 1) - Math.abs(c - z)))); return least; };
+  for (const [r, high] of [[3, 4], [7, 4], [7, 9]]) {
+    room(r, high); place("lf:iron_chandelier", O); const all = glows();
+    ok(floor(r, high) >= (high > 4 ? 7 : 8) && all.every(([x, , z]) => Math.max(Math.abs(x), Math.abs(z)) <= r), `a chandelier lights a room ${2 * r + 1} wide and ${high} high, and nothing outside`, `darkest floor ${floor(r, high)}, ${all.length} lights`);
+    ticks(); ok(glows().length === all.length, "and goes on");
+  }
+  click(O); ok(!glows().length, "off is off"); click(O); ok(glows().length === 16, "and on again", glows().length);
+  for (let z = -7; z <= 7; z++) for (let y = -8; y <= 0; y++) grid.set(`4,${y},${z}`, stone);
+  ticks(); ticks(); ok(glows().every(([x]) => x < 4), "a new wall keeps the light in");
+  new Block(O).setType("minecraft:air"); ticks(); ok(!glows().length, "no chandelier, no light", glows().length);
+}
 
 // ---------------------------------------------------------------- storage
 const mark = (d) => "\u00a7r\u00a77Spoils in 10 days" + [...d.toString(16)].map((c) => "\u00a7" + c).join(""), date = (s) => parseInt(s.lore[0].match(/(?:\u00a7[0-9a-f])+$/)[0].replaceAll("\u00a7", ""), 16);

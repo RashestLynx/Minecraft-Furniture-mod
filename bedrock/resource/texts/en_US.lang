@@ -54,6 +54,7 @@ tile.lf:lamp.name=Lamp
 tile.lf:iron_chandelier.name=Iron Chandelier
 tile.lf:golden_chandelier.name=Golden Chandelier
 tile.lf:copper_chandelier.name=Copper Chandelier
+tile.lf:glow.name=Chandelier Light
 tile.lf:oak_nightstand.name=Oak Nightstand
 tile.lf:spruce_nightstand.name=Spruce Nightstand
 tile.lf:birch_nightstand.name=Birch Nightstand

@@ -2,11 +2,12 @@ import { world, system } from "@minecraft/server";
 import * as Seats from "./seats.js";
 import * as Joins from "./joins.js";
 import * as Lights from "./lights.js";
+import * as Glow from "./glow.js";
 import * as Storage from "./storage.js";
 import * as Cooling from "./cooling.js";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  for (const part of [Seats, Joins, Lights, Storage]) part.register(blockComponentRegistry);
+  for (const part of [Seats, Joins, Lights, Glow, Storage]) part.register(blockComponentRegistry);
 });
 
 function every(run) {
