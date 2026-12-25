@@ -11,8 +11,8 @@ lamps, chandeliers, a fridge and a freezer. For Java and Bedrock.
 
 | | For | File |
 |---|---|---|
-| **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | [living-furniture-1.1.0+mc1.21.11.jar](download/living-furniture-1.1.0+mc1.21.11.jar) |
-| **Bedrock** | Bedrock 1.26.30 or newer | [living-furniture-1.1.0-bedrock.mcaddon](download/living-furniture-1.1.0-bedrock.mcaddon) |
+| **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | [living-furniture-1.2.0+mc1.21.11.jar](download/living-furniture-1.2.0+mc1.21.11.jar) |
+| **Bedrock** | Bedrock 1.26.30 or newer | [living-furniture-1.2.0-bedrock.mcaddon](download/living-furniture-1.2.0-bedrock.mcaddon) |
 
 **Java:** put the jar and Fabric API in your `mods` folder. On a server, both the server and every player need it.
 
@@ -28,7 +28,10 @@ Resources** under Resource Packs. No experiments needed. Back up your world firs
 - **Nightstands** have a drawer with 27 slots.
 - **Lamps and chandeliers** turn on and off with a click. Chandeliers are iron, gold or copper and hang from the ceiling.
   A chandelier lights a whole room, about 17 blocks across, but not past its walls.
-- **Fridge**, two blocks tall, and **freezer**, 27 slots each. Two freezers side by side make a large one with 54.
+
+  ![A room at night, lit by its chandeliers](docs/night.jpg)
+
+- **Fridge**, two blocks tall, and **freezer**, 27 slots each. Their doors swing open and shut. Two freezers side by side make a large one with 54.
 
 ## Recipes
 

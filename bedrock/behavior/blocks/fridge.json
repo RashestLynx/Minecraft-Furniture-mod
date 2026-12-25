@@ -130,16 +130,8 @@
               "texture": "lf_fridge_white",
               "render_method": "opaque"
             },
-            "fridge_door": {
-              "texture": "lf_fridge_door",
-              "render_method": "opaque"
-            },
             "fridge_foot": {
               "texture": "lf_fridge_foot",
-              "render_method": "opaque"
-            },
-            "fridge_handle": {
-              "texture": "lf_fridge_handle",
               "render_method": "opaque"
             },
             "fridge_inside": {
@@ -165,18 +157,6 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "lf_fridge_white",
-              "render_method": "opaque"
-            },
-            "fridge_badge": {
-              "texture": "lf_fridge_badge",
-              "render_method": "opaque"
-            },
-            "fridge_door": {
-              "texture": "lf_fridge_door",
-              "render_method": "opaque"
-            },
-            "fridge_handle": {
-              "texture": "lf_fridge_handle",
               "render_method": "opaque"
             },
             "fridge_inside": {

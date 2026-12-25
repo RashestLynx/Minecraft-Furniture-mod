@@ -35,4 +35,5 @@ world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermut
 world.afterEvents.playerInteractWithBlock.subscribe(({ block }) => Storage.usedBlock(block));
 world.afterEvents.entityContainerOpened.subscribe(({ entity, openSource }) => Storage.opened(openSource.entity, entity));
 world.afterEvents.entityContainerClosed.subscribe(({ entity, closeSource }) => Storage.closed(closeSource.entity, entity));
+world.afterEvents.entityLoad.subscribe(({ entity }) => entity.isValid && Storage.loaded(entity));
 world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => Storage.struck(damagingEntity, hitEntity));

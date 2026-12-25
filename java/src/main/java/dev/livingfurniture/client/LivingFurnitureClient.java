@@ -9,5 +9,6 @@ public class LivingFurnitureClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		EntityRendererRegistry.register(ModBlocks.SEAT, NoopRenderer::new);
+		ColdDoors.register();
 	}
 }

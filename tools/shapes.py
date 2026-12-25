@@ -69,10 +69,24 @@ freezer_open = _f([F((1,0,2),(15,1,15),'foot'),F((0,1,1),(16,13,2),'blue',north=
 big_shut = _f([F((1,0,2),(31,1,15),'foot'),F((0,1,1),(16,12,16),'blue',north='blue_left'),F((16,1,1),(32,12,16),'blue',north='blue_right'),F((0,12,1),(32,13,16),'handle'),F((0,13,1),(32,16,16),'blue'),F((11,13,0),(21,14,1),'handle')])
 big_open = _f([F((1,0,2),(31,1,15),'foot'),F((0,1,1),(16,13,2),'blue',north='blue_left',south='inside'),F((16,1,1),(32,13,2),'blue',north='blue_right',south='inside'),F((0,1,15),(32,13,16),'blue',north='inside'),F((0,1,2),(1,13,15),'blue',east='inside'),F((31,1,2),(32,13,15),'blue',west='inside'),F((1,1,2),(31,8,15),'frost'),
   F((0,13,13),(32,28,16),'blue',north='inside'),F((11,27,12),(21,28,13),'handle')])
-COLD = {'fridge_lower': split(fridge_shut, 1, 0), 'fridge_upper': split(fridge_shut, 1, 16), 'fridge_lower_open': split(fridge_open, 1, 0), 'fridge_upper_open': split(fridge_open, 1, 16),
-        'freezer': whole(freezer_shut), 'freezer_open': whole(freezer_open)}
-for n, bs in (('', big_shut), ('_open', big_open)):
-    COLD['freezer_left' + n] = split(bs, 0, 0); COLD['freezer_right' + n] = split(bs, 0, 16)
+# The doors on their own, shut, so that they can swing. Fridge: hinge at x 1, z 2. Freezer lid: hinge at y 14.5, z 14.5.
+fridge_door = _f([F((0,1,1),(16,20,3),'door',south='inside'),F((0,21,1),(16,32,3),'door',north='badge',south='inside'),F((0,20,2),(16,21,3),'handle'),
+  F((1,4,3),(15,6,5),'shelf'),F((1,12,3),(15,14,5),'shelf'),F((1,24,3),(15,26,5),'shelf'),F((13,11,0),(14,19,1),'handle'),F((13,22,0),(14,28,1),'handle')])
+freezer_lid = _f([F((0,13,1),(16,16,16),'blue',down='inside'),F((5,13,0),(11,14,1),'handle')])
+big_lid = _f([F((0,13,1),(32,16,16),'blue',down='inside'),F((11,13,0),(21,14,1),'handle')])
+
+
+def half(boxes, side):
+    """One block of a large freezer, without the faces nobody sees where the halves touch."""
+    return [(a, b, t, k, {**cut, **({'east': True} if side == 0 and b[0] == 16 else {}), **({'west': True} if side and a[0] == 0 else {})}) for a, b, t, k, cut in split(boxes, 0, side)]
+
+
+# An open one has no door: that is drawn on its own.
+COLD = {'fridge_lower': split(fridge_shut, 1, 0), 'fridge_upper': split(fridge_shut, 1, 16), 'fridge_lower_open': split(fridge_open[:10], 1, 0), 'fridge_upper_open': split(fridge_open[:10], 1, 16),
+        'freezer': whole(freezer_shut), 'freezer_open': whole(freezer_open[:-2])}
+for n, bs in (('', big_shut), ('_open', big_open[:-2])):
+    COLD['freezer_left' + n] = half(bs, 0); COLD['freezer_right' + n] = half(bs, 16)
+DOORS = {'fridge_door': whole(fridge_door), 'freezer_lid': whole(freezer_lid), 'freezer_left_lid': half(big_lid, 0), 'freezer_right_lid': half(big_lid, 16)}
 
 # ---------------------------------------------------------------- furniture. Parts that come and go are kept apart.
 # Left and right are those of somebody sitting on it, so left is the low end of x.

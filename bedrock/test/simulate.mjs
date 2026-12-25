@@ -17,6 +17,7 @@ writeFileSync(join(dir, "node_modules/@minecraft/server/index.js"), "export cons
 // ---------------------------------------------------------------- the pretend world
 const blocks = Object.fromEntries(readdirSync(join(pack, "blocks")).map((f) => JSON.parse(readFileSync(join(pack, "blocks", f)))["minecraft:block"]).map((b) => [b.description.identifier, b]));
 const entities = Object.fromEntries(readdirSync(join(pack, "entities")).map((f) => JSON.parse(readFileSync(join(pack, "entities", f)))["minecraft:entity"]).map((e) => [e.description.identifier, e.components]));
+const entityProps = Object.fromEntries(readdirSync(join(pack, "entities")).map((f) => JSON.parse(readFileSync(join(pack, "entities", f)))["minecraft:entity"].description).map((d) => [d.identifier, d.properties]));
 const signal = () => { const all = []; return { subscribe: (f) => all.push(f), fire: (e) => all.forEach((f) => f(e)) }; };
 const signals = () => new Proxy({}, { get: (t, k) => (t[k] ??= signal()) });
 const components = {}, props = new Map(), intervals = [], timeouts = [];
@@ -68,6 +69,7 @@ class Entity {
   getComponent(n) { return n === "minecraft:inventory" && this.box ? { container: this.box } : n === "minecraft:rideable" ? { getRiders: () => this.riders, addRider: (r) => { this.riders.push(r); r.riding = this; return true; } } : undefined; }
   getDynamicProperty(k) { return this.props[k]; }
   setDynamicProperty(k, v) { this.props[k] = v; }
+  setProperty(k, v) { const p = entityProps[this.typeId]?.[k]; if (!p || (p.range ? v < p.range[0] || v > p.range[1] : typeof v !== "boolean")) throw new Error(`${this.typeId} has no ${k} = ${v}`); (this.look ??= {})[k] = v; }
   setRotation(r) { this.rotation = r; }
   remove() { this.isValid = false; live = live.filter((e) => e !== this); for (const r of this.riders) r.riding = undefined; }
 }
@@ -103,7 +105,7 @@ function place(id, p, facing = "north") {
 const click = (p) => { const block = new Block(p); for (const [c, a] of parts(block.typeId)) c.onPlayerInteract?.({ block, dimension: dim, player }, a); };
 let inside;
 const touch = (e) => { inside = e; world.afterEvents.entityContainerOpened.fire({ entity: e, openSource: { entity: player } }); go(2); };
-const leave = () => { world.afterEvents.entityContainerClosed.fire({ entity: inside, closeSource: { entity: player } }); go(5); };
+const leave = () => { world.afterEvents.entityContainerClosed.fire({ entity: inside, closeSource: { entity: player } }); go(15); };
 const hit = (e) => world.afterEvents.entityHitEntity.fire({ damagingEntity: player, hitEntity: e });
 const state = (p, k) => new Block(p).permutation.getState("lf:" + k), type = (p) => new Block(p).typeId;
 const clear = () => { grid.clear(); live = []; dropped = []; };
@@ -166,7 +168,12 @@ const bread = (n = 5) => { const s = new ItemStack("minecraft:bread", n); s.setL
 for (const [id, slower] of [["lf:oak_nightstand", 1], ["lf:fridge", 12], ["lf:freezer", 30]]) {
   clear(); const up = { x: 0, y: 1, z: 0 }; place(id, O); const e = live[0];
   ok(live.length === 1 && type(up) === (id === "lf:fridge" ? id : "minecraft:air"), "placed " + id, e.typeId);
-  touch(e); ok(state(O, "open"), "it opens"); go(60); ok(state(O, "open"), "and stays open while somebody looks inside"); e.box.setItem(0, bread()); const began = system.currentTick - 60; leave(); ok(!state(O, "open"), "and shuts");
+  touch(e); ok(state(O, "open"), "it opens"); go(60); ok(state(O, "open"), "and stays open while somebody looks inside"); e.box.setItem(0, bread()); const began = system.currentTick - 60; if (slower > 1) {
+    ok(e.look["lf:open"] && e.look["lf:facing"] === 2, "the door swings open", e.look);
+    world.afterEvents.entityContainerClosed.fire({ entity: e, closeSource: { entity: player } }); go(5); ok(!e.look["lf:open"] && state(O, "open"), "it swings before it is shut");
+    touch(e); go(20); ok(e.look["lf:open"] && state(O, "open"), "opened again meanwhile, it stays open");
+  }
+  leave(); ok(!state(O, "open"), "and shuts");
   go(24000); const spent = system.currentTick - began; hit(e); hit(e); ok(e.isValid, "two hits do nothing"); hit(e);
   const s = dropped.find(([i]) => i.typeId === "minecraft:bread")?.[0], moved = date(s) - 500000, want = spent * (1 - 1 / slower);
   ok(type(O) === "minecraft:air" && type(up) === "minecraft:air" && !live.length && got()[id] === 1 && s.amount === 5 && dropped.length === 2, "the third takes it down, with what was inside", got());

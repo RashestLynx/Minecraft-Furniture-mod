@@ -4,7 +4,23 @@
     "description": {
       "identifier": "lf:freezer_store",
       "is_spawnable": false,
-      "is_summonable": true
+      "is_summonable": true,
+      "properties": {
+        "lf:open": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "lf:facing": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 2,
+          "client_sync": true
+        }
+      }
     },
     "components": {
       "minecraft:type_family": {

@@ -325,6 +325,34 @@ public class FurnitureTest {
 		});
 	}
 
+	/** The door swings for half a second before the block is shut. Somebody opening it meanwhile keeps it open. */
+	@GameTest(maxTicks = 100)
+	public void doorsSwing(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos at = room(helper), up = at.above();
+		place(level, player, ModBlocks.FRIDGE, at, Direction.NORTH);
+		StorageEntity box = (StorageEntity) level.getBlockEntity(at);
+		java.util.function.BooleanSupplier open = () -> level.getBlockState(at).getValue(StorageBlock.OPEN) && level.getBlockState(up).getValue(StorageBlock.OPEN);
+		var looking = net.minecraft.world.phys.shapes.CollisionContext.of(player);
+		t.check(level.getBlockState(at).getShape(level, at, looking).bounds().equals(new AABB(0, 0, 0, 1, 2, 1)) && level.getBlockState(up).getShape(level, up, looking).bounds().equals(new AABB(0, -1, 0, 1, 1, 1)), "one outline around all of it", level.getBlockState(up).getShape(level, up, looking).bounds());
+		t.check(level.getBlockState(at).getCollisionShape(level, at, looking).bounds().equals(new AABB(0, 0, 0, 1, 1, 1)), "but no more to bump into", "");
+		box.startOpen(player);
+		t.check(open.getAsBoolean(), "opens at once", "");
+		box.stopOpen(player);
+		helper.runAfterDelay(5, () -> {
+			t.check(open.getAsBoolean(), "still swinging", "");
+			box.startOpen(player);
+		});
+		// The mock player has no window open, so the game itself soon finds that nobody is there.
+		helper.runAfterDelay(9, () -> t.check(open.getAsBoolean(), "opened again", ""));
+		helper.runAfterDelay(50, () -> {
+			t.check(!level.getBlockState(at).getValue(StorageBlock.OPEN) && !level.getBlockState(up).getValue(StorageBlock.OPEN), "and shut", level.getBlockState(at));
+			t.done(helper);
+		});
+	}
+
 	@GameTest
 	public void storageOpensAndKeeps(GameTestHelper helper) {
 		Claims t = new Claims();
@@ -343,7 +371,8 @@ public class FurnitureTest {
 			var menu = ChestMenu.threeRows(1, player.getInventory(), c);
 			t.check(level.getBlockState(at).getValue(StorageBlock.OPEN) && (!tall || level.getBlockState(at.above()).getValue(StorageBlock.OPEN)), "it opens", level.getBlockState(at));
 			menu.removed(player);
-			t.check(!level.getBlockState(at).getValue(StorageBlock.OPEN) && (!tall || !level.getBlockState(at.above()).getValue(StorageBlock.OPEN)), "and shuts", level.getBlockState(at));
+			// A cold door takes half a second, see doorsSwing.
+			if (b == block("oak_nightstand")) t.check(!level.getBlockState(at).getValue(StorageBlock.OPEN), "and shuts", level.getBlockState(at));
 			// Taking the top off a fridge takes all of it down.
 			level.destroyBlock(tall ? at.above() : at, true);
 			t.check(level.getBlockState(at).isAir() && level.getBlockState(at.above()).isAir() && fallen(level, at).equals(Map.of(b.asItem(), 1, Items.BREAD, 5)), "drops itself once and what was inside", fallen(level, at));
