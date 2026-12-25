@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ID = 'living_furniture'
 RES = ROOT/'java/src/main/resources'; A = RES/'assets'/ID; D = RES/'data'/ID; MC = RES/'data/minecraft'
 B = ROOT/'bedrock/behavior'; R = ROOT/'bedrock/resource'
-VERSION = [1, 0, 0]
+VERSION = [1, 1, 0]
 
 WOODS = {'oak': 'planks_oak', 'spruce': 'planks_spruce', 'birch': 'planks_birch', 'jungle': 'planks_jungle', 'acacia': 'planks_acacia', 'dark_oak': 'planks_big_oak',
          'mangrove': 'mangrove_planks', 'cherry': 'cherry_planks', 'pale_oak': 'pale_oak_planks', 'bamboo': 'bamboo_planks', 'crimson': 'huge_fungus/crimson_planks', 'warped': 'huge_fungus/warped_planks'}
@@ -138,6 +138,9 @@ for m, ingot in METALS.items():
     w(A/f'blockstates/{n}.json', {'variants': {'lit=false': turned(n), 'lit=true': turned(n + '_lit')}})
     shaped(n, [' I ', 'TIT', 'III'], {'I': f'minecraft:{ingot}', 'T': 'minecraft:torch'}, f'minecraft:{ingot}', 1, 'chandelier')
 
+# The unseen light around a chandelier. Nothing to draw, but the game wants a model.
+w(A/'models/block/glow.json', {'textures': {'particle': own('flame')}, 'elements': []}); w(A/'blockstates/glow.json', {'variants': {'': turned('glow')}}); names['glow'] = 'Chandelier Light'
+
 for n, bs in COLD.items():
     w(A/f'models/block/{n}.json', {'parent': 'minecraft:block/block', 'textures': {'particle': own('fridge_blue' if 'freezer' in n else 'fridge_white'), **{x: own(x) for x in used(bs)}}, 'elements': java(bs)})
 disp = lambda s, y: {'gui': {'rotation': [30, 225, 0], 'translation': [0, y, 0], 'scale': [s]*3}, 'ground': {'translation': [0, 2, 0], 'scale': [.25]*3}, 'fixed': {'translation': [0, y, 0], 'scale': [s*.8]*3}, 'head': {'scale': [1]*3},
@@ -155,7 +158,7 @@ for tool, bs in mineable.items(): w(MC/f'tags/block/mineable/{tool}.json', {'rep
 w(A/'lang/en_us.json', {**{f'block.{ID}.{n}': v for n, v in names.items()}, f'entity.{ID}.seat': 'Seat', f'container.{ID}.large_freezer': 'Large Freezer', f'itemGroup.{ID}': 'Living Furniture'})
 
 # ================================================================ Bedrock
-tex = {f'lf_{n}': f'lf_{n}' for n in OWN}
+tex = {'lf_clear': 'lf_clear', **{f'lf_{n}': f'lf_{n}' for n in OWN}}
 for n, im in OWN.items(): png(im, R/f'textures/blocks/lf_{n}.png')
 tex.update({f'lf_wood_{k}': v for k, v in WOODS.items()}); tex.update({f'lf_drawer_{k}': STRIPPED[k][1] for k in WOODS})
 tex.update({f'lf_wool_{c}': 'wool_colored_' + ('silver' if c == 'light_gray' else c) for c in COLORS}); tex.update({f'lf_metal_{m}': b for m, b in METAL_BLOCK.items()})
@@ -163,6 +166,8 @@ w(R/'textures/terrain_texture.json', {'resource_pack_name': ID, 'texture_name': 
 
 geo = [bedrock('couch', COUCH_PARTS), bedrock('chair', {'box': whole(CHAIR)}), bedrock('nightstand', {'box': whole(NIGHTSTAND)}), bedrock('nightstand_open', {'box': whole(NIGHTSTAND_OPEN)}), bedrock('lamp', {'box': whole(LAMP)}),
        bedrock('chandelier', {'box': whole(CHANDELIER), 'flames': whole(FLAMES)})]
+geo.append({'description': {'identifier': 'geometry.lf.glow', 'texture_width': 16, 'texture_height': 16, 'visible_bounds_width': 1, 'visible_bounds_height': 1, 'visible_bounds_offset': [0, 0.5, 0]},
+            'bones': [{'name': 'box', 'pivot': [0, 0, 0], 'cubes': [{'origin': [-.5, 7.5, -.5], 'size': [1, 1, 1], 'uv': {f: {'uv': [0, 0], 'uv_size': [1, 1], 'material_instance': 'clear'} for f in ('north', 'south', 'east', 'west', 'up', 'down')}}]}]})
 for t, s in (('table', TABLE), ('coffee_table', COFFEE_TABLE)): geo.append(bedrock(t, {'top': whole(s['top']), **{f'leg_{c}': whole([l]) for c, l in zip(('nw', 'ne', 'sw', 'se'), s['legs'])}}))
 geo += [bedrock(n, {'box': b}) for n, b in COLD.items()]
 w(R/'models/blocks/lf.geo.json', {'format_version': '1.21.0', 'minecraft:geometry': geo})
@@ -218,13 +223,23 @@ block('lamp', 'geometry.lf.lamp', {'metal': 'lf_fridge_handle', 'shade': 'lf_sha
 for m in METALS:
     block(m + '_chandelier', 'geometry.lf.chandelier', {'metal': f'lf_metal_{m}', 'candle': 'lf_candle', 'flame': 'lf_flame'}, 'metal', 'iron',
           {'minecraft:collision_box': False, 'minecraft:selection_box': {'origin': [-7, 4, -7], 'size': [14, 12, 14]}, 'minecraft:destructible_by_mining': {'seconds_to_destroy': 1}, 'minecraft:destructible_by_explosion': {'explosion_resistance': 6},
-           'minecraft:placement_filter': {'conditions': [{'allowed_faces': ['down']}]}, 'lf:switch': {}}, {'lf:lit': [True, False]},
+           'minecraft:placement_filter': {'conditions': [{'allowed_faces': ['down']}]}, 'lf:switch': {}, 'lf:lights_room': {}, 'minecraft:tick': {'interval_range': [100, 100], 'looping': True}}, {'lf:lit': [True, False]},
           SHINE + [{'condition': f'{st("lit")} == false', 'components': {'minecraft:geometry': {'identifier': 'geometry.lf.chandelier', 'bone_visibility': {'flames': False}}}}], facing=False)
 
 # Things that hold things: the block is only the look, an unseen entity keeps what is inside (see scripts/storage.js).
 STORE = {'minecraft:destructible_by_mining': {'seconds_to_destroy': 1.5}, 'minecraft:destructible_by_explosion': False, 'minecraft:loot': 'loot_tables/blocks/lf_none.json', 'lf:storage': {},
          'minecraft:tick': {'interval_range': [20, 20], 'looping': True}}  # The game only takes it here, not in a permutation.
 w(B/'loot_tables/blocks/lf_none.json', {'pools': []})
+
+# The unseen light around a chandelier (see scripts/glow.js): a speck with a clear texture.
+png(Image.new('RGBA', (16, 16)), R/'textures/blocks/lf_clear.png')
+block('glow', 'geometry.lf.glow', {'clear': 'lf_clear'}, 'clear', 'cloth', {'minecraft:collision_box': False, 'minecraft:selection_box': False, 'minecraft:light_emission': 15, 'minecraft:replaceable': {},
+      'minecraft:destructible_by_mining': False, 'minecraft:destructible_by_explosion': False, 'minecraft:loot': 'loot_tables/blocks/lf_none.json', 'minecraft:movable': {'movement_type': 'popped'},
+      'minecraft:liquid_detection': {'detection_rules': [{'liquid_type': 'water', 'can_contain_liquid': False, 'on_liquid_touches': 'broken'}]}, 'lf:glow': {}, 'minecraft:tick': {'interval_range': [100, 100], 'looping': True}},
+      {'lf:way': [*range(8)], 'lf:far': [*range(2, 9)], 'lf:drop': [*range(9)]}, facing=False, category='none')
+p = B/'blocks/glow.json'; j = json.loads(p.read_text())
+for m in j['minecraft:block']['components']['minecraft:material_instances'].values(): m['render_method'] = 'alpha_test'
+w(p, j)
 
 
 def store_item(name):
@@ -285,4 +300,4 @@ head = lambda name, text, n: {'name': name, 'description': text, 'uuid': U(n), '
 w(B/'manifest.json', {'format_version': 2, 'header': head('Living Furniture', 'Couches, chairs, tables, lamps, chandeliers, a fridge and a freezer.', 1), 'modules': [{'type': 'data', 'uuid': U(2), 'version': VERSION},
     {'type': 'script', 'language': 'javascript', 'entry': 'scripts/main.js', 'uuid': U(3), 'version': VERSION}], 'dependencies': [{'uuid': U(4), 'version': VERSION}, {'module_name': '@minecraft/server', 'version': '2.8.0'}]})
 w(R/'manifest.json', {'format_version': 2, 'header': head('Living Furniture Resources', 'Looks for Living Furniture.', 4), 'modules': [{'type': 'resources', 'uuid': U(5), 'version': VERSION}], 'dependencies': [{'uuid': U(1), 'version': VERSION}]})
-print(len(names), 'pieces of furniture')
+print(len(names) - 1, 'pieces of furniture')

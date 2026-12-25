@@ -62,7 +62,15 @@
           }
         ]
       },
-      "lf:switch": {}
+      "lf:switch": {},
+      "lf:lights_room": {},
+      "minecraft:tick": {
+        "interval_range": [
+          100,
+          100
+        ],
+        "looping": true
+      }
     },
     "permutations": [
       {

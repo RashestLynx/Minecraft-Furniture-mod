@@ -67,6 +67,7 @@
   "block.living_furniture.iron_chandelier": "Iron Chandelier",
   "block.living_furniture.golden_chandelier": "Golden Chandelier",
   "block.living_furniture.copper_chandelier": "Copper Chandelier",
+  "block.living_furniture.glow": "Chandelier Light",
   "block.living_furniture.fridge": "Fridge",
   "block.living_furniture.freezer": "Freezer",
   "entity.living_furniture.seat": "Seat",

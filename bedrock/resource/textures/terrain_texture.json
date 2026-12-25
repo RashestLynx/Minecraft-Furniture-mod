@@ -4,6 +4,9 @@
   "padding": 8,
   "num_mip_levels": 4,
   "texture_data": {
+    "lf_clear": {
+      "textures": "textures/blocks/lf_clear"
+    },
     "lf_fridge_white": {
       "textures": "textures/blocks/lf_fridge_white"
     },

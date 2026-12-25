@@ -271,6 +271,60 @@ public class FurnitureTest {
 		t.done(helper);
 	}
 
+	/** Far above the other tests: fifteen wide, four high. */
+	@GameTest(maxTicks = 400)
+	public void chandelierLightsTheRoom(GameTestHelper helper) {
+		Claims t = new Claims();
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos lamp = helper.absolutePos(new BlockPos(3, 60, 3));
+		int r = 7;
+		BlockPos low = lamp.offset(-r, -3, -r), high = lamp.offset(r, 0, r);
+		Runnable tidy = () -> BlockPos.betweenClosed(low.offset(-1, -1, -1), high.offset(1, 1, 1)).forEach(p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
+		tidy.run();
+		for (BlockPos p : BlockPos.betweenClosed(low.offset(-1, -1, -1), high.offset(1, 1, 1)))
+			if (p.getX() < low.getX() || p.getY() < low.getY() || p.getZ() < low.getZ() || p.getX() > high.getX() || p.getY() > high.getY() || p.getZ() > high.getZ()) level.setBlock(p, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+		java.util.function.Supplier<List<BlockPos>> glows = () -> BlockPos.betweenClosedStream(low.offset(-9, -9, -9), high.offset(9, 9, 9)).filter(p -> level.getBlockState(p).is(ModBlocks.GLOW)).map(BlockPos::immutable).toList();
+		// Light is worked out on another thread, and test ticks fly by: give it a moment before each look.
+		for (int i = 10; i < 75; i++) helper.runAfterDelay(i, () -> {
+			try {
+				level.getChunkSource().getLightEngine().tryScheduleUpdate();
+				Thread.sleep(20);
+			} catch (InterruptedException e) {
+				throw new AssertionError(e);
+			}
+		});
+		java.util.function.IntSupplier darkest = () -> BlockPos.betweenClosedStream(low, new BlockPos(high.getX(), low.getY(), high.getZ())).mapToInt(p -> level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, p)).min().orElse(-1);
+		level.setBlockAndUpdate(lamp, block("iron_chandelier").defaultBlockState());
+		helper.runAfterDelay(40, () -> {
+			t.check(glows.get().size() == 16 && darkest.getAsInt() >= 8, "the whole floor is lit", "darkest " + darkest.getAsInt() + ", lights " + glows.get().size());
+			int leak = BlockPos.betweenClosedStream(low.offset(-3, -3, -3), high.offset(3, 3, 3)).filter(p -> level.getBlockState(p).isAir() && (p.getX() < low.getX() || p.getY() < low.getY() || p.getZ() < low.getZ() || p.getX() > high.getX() || p.getY() > high.getY() || p.getZ() > high.getZ()))
+				.mapToInt(p -> level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, p)).max().orElse(-1);
+			t.check(leak == 0, "no light gets out through the walls", leak);
+			BlockPos spot = glows.get().getFirst();
+			level.setBlockAndUpdate(spot.below(), Blocks.STONE.defaultBlockState());
+			t.check(place(level, player, block("oak_table"), spot, Direction.NORTH).is(block("oak_table")), "one can build where a light is", level.getBlockState(spot));
+			level.setBlockAndUpdate(spot, Blocks.AIR.defaultBlockState());
+			level.setBlockAndUpdate(spot.below(), Blocks.AIR.defaultBlockState());
+			click(level, player, lamp);
+			t.check(glows.get().isEmpty(), "off is off", glows.get());
+		});
+		helper.runAfterDelay(80, () -> {
+			t.check(darkest.getAsInt() == 0, "and dark", darkest.getAsInt());
+			click(level, player, lamp);
+			t.check(glows.get().size() == 16, "on again", glows.get().size());
+			// A wall through the room.
+			for (BlockPos p : BlockPos.betweenClosed(lamp.offset(4, -3, -r), lamp.offset(4, 0, r))) level.setBlockAndUpdate(p, Blocks.STONE.defaultBlockState());
+		});
+		helper.runAfterDelay(300, () -> {
+			t.check(!glows.get().isEmpty() && glows.get().stream().allMatch(p -> p.getX() < lamp.getX() + 4), "a new wall keeps the light in", glows.get());
+			level.setBlockAndUpdate(lamp, Blocks.AIR.defaultBlockState());
+			t.check(glows.get().isEmpty(), "no chandelier, no light", glows.get());
+			tidy.run();
+			t.done(helper);
+		});
+	}
+
 	@GameTest
 	public void storageOpensAndKeeps(GameTestHelper helper) {
 		Claims t = new Claims();

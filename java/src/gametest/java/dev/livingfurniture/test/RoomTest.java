@@ -88,6 +88,29 @@ public class RoomTest implements FabricClientGameTest {
 			});
 			context.waitTicks(80);
 			context.takeScreenshot("room");
+			server.accept(l -> {
+				l.setDayTime(18000);
+				for (BlockPos q : BlockPos.betweenClosed(0, Y + 2, 7, 10, Y + 2, 7)) if (l.getBlockState(q).is(ModBlocks.LAMP)) l.setBlock(q, l.getBlockState(q).setValue(dev.livingfurniture.block.LightBlock.LIT, false), Block.UPDATE_CLIENTS);
+			});
+			context.waitTicks(40);
+			context.takeScreenshot("night");
+			BlockPos corner = new BlockPos(10, Y + 1, 6);
+			server.accept(l -> {
+				int lit = l.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, corner);
+				if (lit < 8) throw new AssertionError("the corner is dark: " + lit);
+				for (int[] c : new int[][]{{2, 5}, {5, 4}, {9, 5}}) {
+					BlockPos at = new BlockPos(c[0], Y + 4, c[1]);
+					l.getBlockState(at).useWithoutItem(l, l.players().getFirst(), new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+				}
+			});
+			context.waitTicks(40);
+			context.takeScreenshot("off");
+			server.accept(l -> {
+				int left = l.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, corner);
+				System.out.println("[claim] corner after switching off: " + left);
+				if (left != 0) throw new AssertionError("light stays behind: " + left);
+				l.setDayTime(1000);
+			});
 			server.accept(l -> stand(l, 3, 1.4, 3.2, 40, 25));
 			context.waitTicks(20);
 			context.takeScreenshot("couch");

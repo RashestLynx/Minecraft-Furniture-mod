@@ -3,6 +3,7 @@ package dev.livingfurniture.block;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -23,7 +24,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A lamp or a chandelier. A click turns it on or off. */
+/** A lamp or a chandelier. A click turns it on or off. A chandelier also lights the room around it, see GlowBlock. */
 public class LightBlock extends Block {
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 	private static final VoxelShape LAMP = Shapes.or(Block.box(5, 0, 5, 11, 1, 11), Block.box(7, 1, 7, 9, 8, 9), Block.box(3, 8, 3, 13, 16, 13));
@@ -42,6 +43,10 @@ public class LightBlock extends Block {
 		return simpleCodec(p -> new LightBlock(p, hangs));
 	}
 
+	boolean hangs() {
+		return hangs;
+	}
+
 	static int light(BlockState s) {
 		return s.getValue(LIT) ? 15 : 0;
 	}
@@ -52,8 +57,39 @@ public class LightBlock extends Block {
 		boolean on = !s.getValue(LIT);
 		level.setBlock(pos, s.setValue(LIT, on), UPDATE_ALL);
 		if (hangs) level.playSound(null, pos, on ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.CANDLE_EXTINGUISH, SoundSource.BLOCKS, 0.7F, 1);
+		if (hangs && on) GlowBlock.spread((ServerLevel) level, pos);
+		else if (hangs) GlowBlock.clear((ServerLevel) level, pos);
 		else level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3F, on ? 0.6F : 0.5F);
 		return InteractionResult.SUCCESS;
+	}
+
+	@Override
+	protected void onPlace(BlockState s, Level level, BlockPos pos, BlockState old, boolean moved) {
+		if (hangs && s.getValue(LIT)) level.scheduleTick(pos, this, 1);
+	}
+
+	/** Looks at the room again now and then: walls come and go. */
+	@Override
+	protected void tick(BlockState s, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (!hangs || !s.getValue(LIT)) return;
+		GlowBlock.spread(level, pos);
+		level.scheduleTick(pos, this, GlowBlock.EVERY);
+	}
+
+	/** Gets chandeliers going that were hung before they could light a room. */
+	@Override
+	protected boolean isRandomlyTicking(BlockState s) {
+		return hangs && s.getValue(LIT);
+	}
+
+	@Override
+	protected void randomTick(BlockState s, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (!level.getBlockTicks().hasScheduledTick(pos, this)) level.scheduleTick(pos, this, 1);
+	}
+
+	@Override
+	protected void affectNeighborsAfterRemoval(BlockState s, ServerLevel level, BlockPos pos, boolean moved) {
+		if (hangs) GlowBlock.clear(level, pos);
 	}
 
 	@Override

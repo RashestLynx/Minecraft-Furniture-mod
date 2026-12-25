@@ -89,7 +89,8 @@ export function register(registry) {
     beforeOnPlayerPlace(e) {
       if (e.permutationToPlace.type.id !== FRIDGE) return;
       const { x, y, z, dimension } = e.block;
-      if (!at(dimension, { x, y: y + 1, z })?.isAir) e.cancel = true;
+      const above = at(dimension, { x, y: y + 1, z });
+      if (!above?.isAir && above?.typeId !== "lf:glow") e.cancel = true;
     },
     onTick({ block }) {
       // Left open with nobody at it: it falls shut.
