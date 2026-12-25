@@ -7,6 +7,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -94,6 +95,11 @@ public class ModBlocks {
 	public static void init() {
 		ALL.forEach(Items::registerBlock);
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, LivingFurniture.id("furniture"), FabricItemGroup.builder().title(Component.translatable("itemGroup.living_furniture"))
-			.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(LivingFurniture.id("red_couch")))).displayItems((params, out) -> ALL.forEach(out::accept)).build());
+			.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(LivingFurniture.id("red_couch")))).displayItems((params, out) -> ALL.stream().filter(b -> !inLivingSeasons(b)).forEach(out::accept)).build());
+	}
+
+	/** Living Seasons can have a fridge and a freezer of its own. Then ours are not offered, but those already in the world stay. */
+	public static boolean inLivingSeasons(Block b) {
+		return BuiltInRegistries.BLOCK.containsKey(Identifier.fromNamespaceAndPath("living_seasons", BuiltInRegistries.BLOCK.getKey(b).getPath()));
 	}
 }
