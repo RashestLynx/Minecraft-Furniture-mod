@@ -54,7 +54,7 @@ A couch and a dye together also make a couch of that color. Chandelier ingots ar
 
 ## With Living Seasons
 
-The fridge and freezer come from [Living Seasons](https://github.com/RashestLynx/Living-Season). With a version of it in
+The fridge and freezer come from [Living Seasons](../living-seasons/). With a version of it in
 which food spoils, food keeps 12 times longer in the fridge and 30 times longer in the freezer. Without it they are
 storage.
 
