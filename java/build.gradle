@@ -1,0 +1,34 @@
+plugins {
+	id 'fabric-loom' version '1.14.10'
+	id 'java'
+}
+version = "${project.mod_version}+mc${project.minecraft_version}"
+group = 'dev.livingfurniture'
+base { archivesName = 'living-furniture' }
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'living_furniture_test'
+		eula = true
+		enableClientGameTests = true
+	}
+}
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+java { sourceCompatibility = targetCompatibility = JavaVersion.VERSION_21; withSourcesJar() }
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+
+// Every run starts in a fresh world.
+tasks.named('runGameTest') { doFirst { delete layout.buildDirectory.dir('run/gameTest/world') } }
+
+// The picture test runs under slow software rendering, where the test harness's packet bookkeeping gives up.
+loom.runs.named('clientGameTest') { property 'fabric.client.gametest.disableNetworkSynchronizer', 'true' }

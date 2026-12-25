@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "living_furniture_test",
+  "version": "1.0.0",
+  "name": "Living Furniture tests",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.livingseasons.world.Spoilage"],
+    "fabric-gametest": ["dev.livingfurniture.test.FurnitureTest"],
+    "fabric-client-gametest": ["dev.livingfurniture.test.RoomTest"]
+  },
+  "depends": { "living_furniture": "*" }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "living_furniture",
+  "version": "${version}",
+  "name": "Living Furniture",
+  "description": "Craftable couches, chairs, tables, nightstands, lamps, chandeliers, a fridge and a freezer.",
+  "authors": ["RashestLynx"],
+  "license": "MIT",
+  "icon": "assets/living_furniture/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.livingfurniture.LivingFurniture"],
+    "client": ["dev.livingfurniture.client.LivingFurnitureClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
