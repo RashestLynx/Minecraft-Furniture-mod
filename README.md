@@ -3,6 +3,10 @@
 A Minecraft mod with furniture you can craft and use: couches that join up, chairs to sit on, tables, nightstands,
 lamps, chandeliers, a fridge and a freezer. For Java and Bedrock.
 
+[![Watch the Living Furniture video](https://i.ytimg.com/vi/pxiUlsjg5RQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=pxiUlsjg5RQ)
+
+**[Watch the video on YouTube](https://www.youtube.com/watch?v=pxiUlsjg5RQ)** (0:52) · [Short](https://www.youtube.com/shorts/ZrZeYzReztI) (0:21)
+
 ![All the furniture](docs/furniture.png)
 
 ![A furnished room in the Java game](docs/room.jpg)
