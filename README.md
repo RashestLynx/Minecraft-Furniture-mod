@@ -13,11 +13,13 @@ lamps, chandeliers, a fridge and a freezer. For Java and Bedrock.
 
 ## Download
 
-| | For | File |
+| | For | Direct download |
 |---|---|---|
-| **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | [living-furniture-1.3.0+mc1.21.11.jar](download/living-furniture-1.3.0+mc1.21.11.jar) |
-| **Bedrock** | Bedrock 1.26.30 or newer | [living-furniture-1.3.0-bedrock.mcaddon](download/living-furniture-1.3.0-bedrock.mcaddon) |
-| **Bedrock, together with Living Seasons** | The same, without a second fridge and freezer | [living-furniture-1.3.0-bedrock-with-living-seasons.mcaddon](download/living-furniture-1.3.0-bedrock-with-living-seasons.mcaddon) |
+| **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | [living-furniture-1.3.0+mc1.21.11.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0+mc1.21.11.jar) |
+| **Bedrock** | Bedrock 1.26.30 or newer | [living-furniture-1.3.0-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0-bedrock.mcaddon) |
+| **Bedrock, with an old Living Seasons** (before 1.14.0) | The same, without a second fridge and freezer | [living-furniture-1.3.0-bedrock-with-living-seasons.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0-bedrock-with-living-seasons.mcaddon) |
+
+**Playing with [Living Seasons](../living-seasons/)?** All of this furniture, and more, is already in it, so don't install both.
 
 **Java:** put the jar and Fabric API in your `mods` folder. On a server, both the server and every player need it.
 
