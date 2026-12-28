@@ -1,9 +1,81 @@
 {
-  "resource_pack_name": "living_furniture",
+  "resource_pack_name": "furniture",
   "texture_name": "atlas.terrain",
   "padding": 8,
   "num_mip_levels": 4,
   "texture_data": {
+    "ls_fridge_badge": {
+      "textures": "textures/blocks/ls_fridge_badge"
+    },
+    "ls_fridge_blue": {
+      "textures": "textures/blocks/ls_fridge_blue"
+    },
+    "ls_fridge_blue_door": {
+      "textures": "textures/blocks/ls_fridge_blue_door"
+    },
+    "ls_fridge_door": {
+      "textures": "textures/blocks/ls_fridge_door"
+    },
+    "ls_fridge_foot": {
+      "textures": "textures/blocks/ls_fridge_foot"
+    },
+    "ls_fridge_frost": {
+      "textures": "textures/blocks/ls_fridge_frost"
+    },
+    "ls_fridge_handle": {
+      "textures": "textures/blocks/ls_fridge_handle"
+    },
+    "ls_fridge_inside": {
+      "textures": "textures/blocks/ls_fridge_inside"
+    },
+    "ls_fridge_shelf": {
+      "textures": "textures/blocks/ls_fridge_shelf"
+    },
+    "ls_fridge_white": {
+      "textures": "textures/blocks/ls_fridge_white"
+    },
+    "ls_fridge_blue_left": {
+      "textures": "textures/blocks/ls_fridge_blue_left"
+    },
+    "ls_fridge_blue_right": {
+      "textures": "textures/blocks/ls_fridge_blue_right"
+    },
+    "ls_heater_side": {
+      "textures": "textures/blocks/ls_heater_side"
+    },
+    "ls_heater_top": {
+      "textures": "textures/blocks/ls_heater_top"
+    },
+    "ls_heater_foot": {
+      "textures": "textures/blocks/ls_heater_foot"
+    },
+    "ls_heater_knob": {
+      "textures": "textures/blocks/ls_heater_knob"
+    },
+    "ls_heater_front": {
+      "textures": "textures/blocks/ls_heater_front"
+    },
+    "ls_heater_front_lit": {
+      "textures": "textures/blocks/ls_heater_front_lit"
+    },
+    "ls_heater_front_right": {
+      "textures": "textures/blocks/ls_heater_front_right"
+    },
+    "ls_heater_front_left": {
+      "textures": "textures/blocks/ls_heater_front_left"
+    },
+    "ls_heater_front_right_lit": {
+      "textures": "textures/blocks/ls_heater_front_right_lit"
+    },
+    "ls_heater_front_left_lit": {
+      "textures": "textures/blocks/ls_heater_front_left_lit"
+    },
+    "ls_heater_top_left": {
+      "textures": "textures/blocks/ls_heater_top_left"
+    },
+    "ls_heater_top_right": {
+      "textures": "textures/blocks/ls_heater_top_right"
+    },
     "lf_clear": {
       "textures": "textures/blocks/lf_clear"
     },
@@ -183,6 +255,48 @@
     },
     "lf_metal_copper": {
       "textures": "textures/blocks/copper_block"
+    },
+    "lf_room_white": {
+      "textures": "textures/blocks/lf_room_white"
+    },
+    "lf_room_black": {
+      "textures": "textures/blocks/lf_room_black"
+    },
+    "lf_room_steel": {
+      "textures": "textures/blocks/lf_room_steel"
+    },
+    "lf_room_grill": {
+      "textures": "textures/blocks/lf_room_grill"
+    },
+    "lf_room_hot": {
+      "textures": "textures/blocks/lf_room_hot"
+    },
+    "lf_room_water": {
+      "textures": "textures/blocks/lf_room_water"
+    },
+    "lf_room_screen": {
+      "textures": "textures/blocks/lf_room_screen"
+    },
+    "lf_room_screen_off": {
+      "textures": "textures/blocks/lf_room_screen_off"
+    },
+    "lf_room_b_red": {
+      "textures": "textures/blocks/lf_room_b_red"
+    },
+    "lf_room_b_blue": {
+      "textures": "textures/blocks/lf_room_b_blue"
+    },
+    "lf_room_b_green": {
+      "textures": "textures/blocks/lf_room_b_green"
+    },
+    "lf_room_b_yellow": {
+      "textures": "textures/blocks/lf_room_b_yellow"
+    },
+    "lf_room_b_purple": {
+      "textures": "textures/blocks/lf_room_b_purple"
+    },
+    "lf_polished_andesite": {
+      "textures": "textures/blocks/stone_andesite_smooth"
     }
   }
 }

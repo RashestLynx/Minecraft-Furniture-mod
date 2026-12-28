@@ -2,16 +2,16 @@
   "format_version": "1.21.100",
   "minecraft:entity": {
     "description": {
-      "identifier": "lf:freezer_store",
+      "identifier": "ls:freezer_store",
       "is_spawnable": false,
       "is_summonable": true,
       "properties": {
-        "lf:open": {
+        "ls:open": {
           "type": "bool",
           "default": false,
           "client_sync": true
         },
-        "lf:facing": {
+        "ls:facing": {
           "type": "int",
           "range": [
             0,
@@ -26,7 +26,7 @@
       "minecraft:type_family": {
         "family": [
           "inanimate",
-          "lf_store"
+          "ls_store"
         ]
       },
       "minecraft:health": {

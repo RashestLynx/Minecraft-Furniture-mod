@@ -2,7 +2,7 @@
   "format_version": "1.21.120",
   "minecraft:block": {
     "description": {
-      "identifier": "lf:freezer",
+      "identifier": "ls:freezer",
       "menu_category": {
         "category": "none"
       },
@@ -15,11 +15,11 @@
         }
       },
       "states": {
-        "lf:open": [
+        "ls:open": [
           false,
           true
         ],
-        "lf:side": [
+        "ls:side": [
           0,
           1,
           2
@@ -27,26 +27,26 @@
       }
     },
     "components": {
-      "minecraft:geometry": "geometry.lf.freezer",
+      "minecraft:geometry": "geometry.ls.freezer",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lf_fridge_blue",
+          "texture": "ls_fridge_blue",
           "render_method": "opaque"
         },
-        "fridge_blue": {
-          "texture": "lf_fridge_blue",
+        "blue": {
+          "texture": "ls_fridge_blue",
           "render_method": "opaque"
         },
-        "fridge_blue_door": {
-          "texture": "lf_fridge_blue_door",
+        "blue_door": {
+          "texture": "ls_fridge_blue_door",
           "render_method": "opaque"
         },
-        "fridge_foot": {
-          "texture": "lf_fridge_foot",
+        "foot": {
+          "texture": "ls_fridge_foot",
           "render_method": "opaque"
         },
-        "fridge_handle": {
-          "texture": "lf_fridge_handle",
+        "handle": {
+          "texture": "ls_fridge_handle",
           "render_method": "opaque"
         }
       },
@@ -55,8 +55,9 @@
         "seconds_to_destroy": 1.5
       },
       "minecraft:destructible_by_explosion": false,
-      "minecraft:loot": "loot_tables/blocks/lf_none.json",
-      "lf:storage": {},
+      "minecraft:map_color": "#e4e8ea",
+      "minecraft:loot": "loot_tables/blocks/ls_none.json",
+      "lf:cold_box": {},
       "minecraft:tick": {
         "interval_range": [
           20,
@@ -67,116 +68,120 @@
     },
     "permutations": [
       {
-        "condition": "q.block_state('lf:open') == false && q.block_state('lf:side') == 0",
+        "condition": "q.block_state('ls:open') == false && q.block_state('ls:side') == 0",
         "components": {
-          "minecraft:geometry": "geometry.lf.freezer",
+          "minecraft:geometry": "geometry.ls.freezer",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lf_fridge_blue",
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue": {
-              "texture": "lf_fridge_blue",
+            "blue": {
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue_door": {
-              "texture": "lf_fridge_blue_door",
+            "blue_door": {
+              "texture": "ls_fridge_blue_door",
               "render_method": "opaque"
             },
-            "fridge_foot": {
-              "texture": "lf_fridge_foot",
+            "foot": {
+              "texture": "ls_fridge_foot",
               "render_method": "opaque"
             },
-            "fridge_handle": {
-              "texture": "lf_fridge_handle",
+            "handle": {
+              "texture": "ls_fridge_handle",
               "render_method": "opaque"
             }
           }
         }
       },
       {
-        "condition": "q.block_state('lf:open') == false && q.block_state('lf:side') == 1",
+        "condition": "q.block_state('ls:open') == false && q.block_state('ls:side') == 1",
         "components": {
-          "minecraft:geometry": "geometry.lf.freezer_left",
+          "minecraft:geometry": "geometry.ls.freezer_left",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lf_fridge_blue",
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue": {
-              "texture": "lf_fridge_blue",
+            "blue": {
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue_left": {
-              "texture": "lf_fridge_blue_left",
+            "blue_left": {
+              "texture": "ls_fridge_blue_left",
               "render_method": "opaque"
             },
-            "fridge_foot": {
-              "texture": "lf_fridge_foot",
+            "foot": {
+              "texture": "ls_fridge_foot",
               "render_method": "opaque"
             },
-            "fridge_handle": {
-              "texture": "lf_fridge_handle",
+            "handle": {
+              "texture": "ls_fridge_handle",
               "render_method": "opaque"
             }
           }
         }
       },
       {
-        "condition": "q.block_state('lf:open') == false && q.block_state('lf:side') == 2",
+        "condition": "q.block_state('ls:open') == false && q.block_state('ls:side') == 2",
         "components": {
-          "minecraft:geometry": "geometry.lf.freezer_right",
+          "minecraft:geometry": "geometry.ls.freezer_right",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lf_fridge_blue",
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue": {
-              "texture": "lf_fridge_blue",
+            "blue": {
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue_right": {
-              "texture": "lf_fridge_blue_right",
+            "blue_right": {
+              "texture": "ls_fridge_blue_right",
               "render_method": "opaque"
             },
-            "fridge_foot": {
-              "texture": "lf_fridge_foot",
+            "foot": {
+              "texture": "ls_fridge_foot",
               "render_method": "opaque"
             },
-            "fridge_handle": {
-              "texture": "lf_fridge_handle",
+            "handle": {
+              "texture": "ls_fridge_handle",
               "render_method": "opaque"
             }
           }
         }
       },
       {
-        "condition": "q.block_state('lf:open') == true && q.block_state('lf:side') == 0",
+        "condition": "q.block_state('ls:open') == true && q.block_state('ls:side') == 0",
         "components": {
-          "minecraft:geometry": "geometry.lf.freezer_open",
+          "minecraft:geometry": "geometry.ls.freezer_open",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lf_fridge_blue",
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue": {
-              "texture": "lf_fridge_blue",
+            "blue": {
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue_door": {
-              "texture": "lf_fridge_blue_door",
+            "blue_door": {
+              "texture": "ls_fridge_blue_door",
               "render_method": "opaque"
             },
-            "fridge_foot": {
-              "texture": "lf_fridge_foot",
+            "foot": {
+              "texture": "ls_fridge_foot",
               "render_method": "opaque"
             },
-            "fridge_frost": {
-              "texture": "lf_fridge_frost",
+            "frost": {
+              "texture": "ls_fridge_frost",
               "render_method": "opaque"
             },
-            "fridge_inside": {
-              "texture": "lf_fridge_inside",
+            "handle": {
+              "texture": "ls_fridge_handle",
+              "render_method": "opaque"
+            },
+            "inside": {
+              "texture": "ls_fridge_inside",
               "render_method": "opaque"
             }
           },
@@ -184,32 +189,36 @@
         }
       },
       {
-        "condition": "q.block_state('lf:open') == true && q.block_state('lf:side') == 1",
+        "condition": "q.block_state('ls:open') == true && q.block_state('ls:side') == 1",
         "components": {
-          "minecraft:geometry": "geometry.lf.freezer_left_open",
+          "minecraft:geometry": "geometry.ls.freezer_left_open",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lf_fridge_blue",
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue": {
-              "texture": "lf_fridge_blue",
+            "blue": {
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue_left": {
-              "texture": "lf_fridge_blue_left",
+            "blue_left": {
+              "texture": "ls_fridge_blue_left",
               "render_method": "opaque"
             },
-            "fridge_foot": {
-              "texture": "lf_fridge_foot",
+            "foot": {
+              "texture": "ls_fridge_foot",
               "render_method": "opaque"
             },
-            "fridge_frost": {
-              "texture": "lf_fridge_frost",
+            "frost": {
+              "texture": "ls_fridge_frost",
               "render_method": "opaque"
             },
-            "fridge_inside": {
-              "texture": "lf_fridge_inside",
+            "handle": {
+              "texture": "ls_fridge_handle",
+              "render_method": "opaque"
+            },
+            "inside": {
+              "texture": "ls_fridge_inside",
               "render_method": "opaque"
             }
           },
@@ -217,32 +226,36 @@
         }
       },
       {
-        "condition": "q.block_state('lf:open') == true && q.block_state('lf:side') == 2",
+        "condition": "q.block_state('ls:open') == true && q.block_state('ls:side') == 2",
         "components": {
-          "minecraft:geometry": "geometry.lf.freezer_right_open",
+          "minecraft:geometry": "geometry.ls.freezer_right_open",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lf_fridge_blue",
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue": {
-              "texture": "lf_fridge_blue",
+            "blue": {
+              "texture": "ls_fridge_blue",
               "render_method": "opaque"
             },
-            "fridge_blue_right": {
-              "texture": "lf_fridge_blue_right",
+            "blue_right": {
+              "texture": "ls_fridge_blue_right",
               "render_method": "opaque"
             },
-            "fridge_foot": {
-              "texture": "lf_fridge_foot",
+            "foot": {
+              "texture": "ls_fridge_foot",
               "render_method": "opaque"
             },
-            "fridge_frost": {
-              "texture": "lf_fridge_frost",
+            "frost": {
+              "texture": "ls_fridge_frost",
               "render_method": "opaque"
             },
-            "fridge_inside": {
-              "texture": "lf_fridge_inside",
+            "handle": {
+              "texture": "ls_fridge_handle",
+              "render_method": "opaque"
+            },
+            "inside": {
+              "texture": "ls_fridge_inside",
               "render_method": "opaque"
             }
           },

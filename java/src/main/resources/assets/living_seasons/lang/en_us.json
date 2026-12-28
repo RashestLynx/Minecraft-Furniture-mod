@@ -1,0 +1,10 @@
+{
+  "block.living_seasons.fridge": "Fridge",
+  "block.living_seasons.freezer": "Freezer",
+  "living_seasons.large_freezer": "Large Freezer",
+  "block.living_seasons.heater": "Heater",
+  "living_seasons.heater.on": "On. Fuel for about %s more minutes",
+  "living_seasons.heater.off": "Off. Fuel for about %s minutes",
+  "living_seasons.heater.empty": "Empty. Fill it with coal or charcoal",
+  "living_seasons.heater.full": "No more fits. Fuel for about %s minutes"
+}

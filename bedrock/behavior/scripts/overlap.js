@@ -1,9 +1,8 @@
 import { ItemStack } from "@minecraft/server";
 
 /**
- * Living Seasons can have a fridge and a freezer of its own, with the same recipes. Packs on Bedrock cannot switch a
- * recipe off for each other, so with both of them ours turn into those the moment somebody has one. What stands in the
- * world already stays as it is.
+ * Living Furniture was a pack of its own once, with its own fridge and freezer. They turn into those of the seasons the
+ * moment somebody has one. What stands in the world already stays as it is.
  */
 const TWINS = { "lf:fridge": "ls:fridge", "lf:freezer": "ls:freezer" };
 

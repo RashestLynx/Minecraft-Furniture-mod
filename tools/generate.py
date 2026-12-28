@@ -1,5 +1,6 @@
 """Writes every model, recipe, drop and name of both editions. Run it from anywhere: python3 tools/generate.py
 Needs Pillow and numpy. The Java code in java/src and the scripts in bedrock/behavior/scripts are written by hand."""
+raise SystemExit('This made the furniture of version 1.3.0. Running it now would delete everything newer. It is only kept to look things up in.')
 import json, os, shutil
 from pathlib import Path
 from PIL import Image

@@ -5,9 +5,18 @@
   "name": "Living Furniture tests",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.livingseasons.world.Spoilage"],
-    "fabric-gametest": ["dev.livingfurniture.test.FurnitureTest"],
-    "fabric-client-gametest": ["dev.livingfurniture.test.RoomTest"]
+    "main": [
+      "dev.livingseasons.world.Spoilage"
+    ],
+    "fabric-gametest": [
+      "dev.livingfurniture.test.FurnitureTest",
+      "dev.livingfurniture.test.ColdTest"
+    ],
+    "fabric-client-gametest": [
+      "dev.livingfurniture.test.RoomTest"
+    ]
   },
-  "depends": { "living_furniture": "*" }
+  "depends": {
+    "living_furniture": "*"
+  }
 }

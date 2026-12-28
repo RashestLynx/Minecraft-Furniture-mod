@@ -2,7 +2,7 @@
   "format_version": "1.21.120",
   "minecraft:block": {
     "description": {
-      "identifier": "lf:fridge",
+      "identifier": "ls:fridge",
       "menu_category": {
         "category": "none"
       },
@@ -15,37 +15,37 @@
         }
       },
       "states": {
-        "lf:open": [
+        "ls:open": [
           false,
           true
         ],
-        "lf:top": [
+        "ls:top": [
           false,
           true
         ]
       }
     },
     "components": {
-      "minecraft:geometry": "geometry.lf.fridge_lower",
+      "minecraft:geometry": "geometry.ls.fridge_lower",
       "minecraft:material_instances": {
         "*": {
-          "texture": "lf_fridge_white",
+          "texture": "ls_fridge_white",
           "render_method": "opaque"
         },
-        "fridge_door": {
-          "texture": "lf_fridge_door",
+        "white": {
+          "texture": "ls_fridge_white",
           "render_method": "opaque"
         },
-        "fridge_foot": {
-          "texture": "lf_fridge_foot",
+        "door": {
+          "texture": "ls_fridge_door",
           "render_method": "opaque"
         },
-        "fridge_handle": {
-          "texture": "lf_fridge_handle",
+        "foot": {
+          "texture": "ls_fridge_foot",
           "render_method": "opaque"
         },
-        "fridge_white": {
-          "texture": "lf_fridge_white",
+        "handle": {
+          "texture": "ls_fridge_handle",
           "render_method": "opaque"
         }
       },
@@ -54,8 +54,9 @@
         "seconds_to_destroy": 1.5
       },
       "minecraft:destructible_by_explosion": false,
-      "minecraft:loot": "loot_tables/blocks/lf_none.json",
-      "lf:storage": {},
+      "minecraft:map_color": "#e4e8ea",
+      "minecraft:loot": "loot_tables/blocks/ls_none.json",
+      "lf:cold_box": {},
       "minecraft:tick": {
         "interval_range": [
           20,
@@ -66,84 +67,92 @@
     },
     "permutations": [
       {
-        "condition": "q.block_state('lf:open') == false && q.block_state('lf:top') == false",
+        "condition": "q.block_state('ls:open') == false && q.block_state('ls:top') == false",
         "components": {
-          "minecraft:geometry": "geometry.lf.fridge_lower",
+          "minecraft:geometry": "geometry.ls.fridge_lower",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lf_fridge_white",
+              "texture": "ls_fridge_white",
               "render_method": "opaque"
             },
-            "fridge_door": {
-              "texture": "lf_fridge_door",
+            "white": {
+              "texture": "ls_fridge_white",
               "render_method": "opaque"
             },
-            "fridge_foot": {
-              "texture": "lf_fridge_foot",
+            "door": {
+              "texture": "ls_fridge_door",
               "render_method": "opaque"
             },
-            "fridge_handle": {
-              "texture": "lf_fridge_handle",
+            "foot": {
+              "texture": "ls_fridge_foot",
               "render_method": "opaque"
             },
-            "fridge_white": {
-              "texture": "lf_fridge_white",
+            "handle": {
+              "texture": "ls_fridge_handle",
               "render_method": "opaque"
             }
           }
         }
       },
       {
-        "condition": "q.block_state('lf:open') == false && q.block_state('lf:top') == true",
+        "condition": "q.block_state('ls:open') == false && q.block_state('ls:top') == true",
         "components": {
-          "minecraft:geometry": "geometry.lf.fridge_upper",
+          "minecraft:geometry": "geometry.ls.fridge_upper",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lf_fridge_white",
+              "texture": "ls_fridge_white",
               "render_method": "opaque"
             },
-            "fridge_badge": {
-              "texture": "lf_fridge_badge",
+            "white": {
+              "texture": "ls_fridge_white",
               "render_method": "opaque"
             },
-            "fridge_door": {
-              "texture": "lf_fridge_door",
+            "badge": {
+              "texture": "ls_fridge_badge",
               "render_method": "opaque"
             },
-            "fridge_handle": {
-              "texture": "lf_fridge_handle",
+            "door": {
+              "texture": "ls_fridge_door",
               "render_method": "opaque"
             },
-            "fridge_white": {
-              "texture": "lf_fridge_white",
+            "handle": {
+              "texture": "ls_fridge_handle",
               "render_method": "opaque"
             }
           }
         }
       },
       {
-        "condition": "q.block_state('lf:open') == true && q.block_state('lf:top') == false",
+        "condition": "q.block_state('ls:open') == true && q.block_state('ls:top') == false",
         "components": {
-          "minecraft:geometry": "geometry.lf.fridge_lower_open",
+          "minecraft:geometry": "geometry.ls.fridge_lower_open",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lf_fridge_white",
+              "texture": "ls_fridge_white",
               "render_method": "opaque"
             },
-            "fridge_foot": {
-              "texture": "lf_fridge_foot",
+            "white": {
+              "texture": "ls_fridge_white",
               "render_method": "opaque"
             },
-            "fridge_inside": {
-              "texture": "lf_fridge_inside",
+            "door": {
+              "texture": "ls_fridge_door",
               "render_method": "opaque"
             },
-            "fridge_shelf": {
-              "texture": "lf_fridge_shelf",
+            "foot": {
+              "texture": "ls_fridge_foot",
               "render_method": "opaque"
             },
-            "fridge_white": {
-              "texture": "lf_fridge_white",
+            "handle": {
+              "texture": "ls_fridge_handle",
+              "render_method": "opaque"
+            },
+            "inside": {
+              "texture": "ls_fridge_inside",
+              "render_method": "opaque"
+            },
+            "shelf": {
+              "texture": "ls_fridge_shelf",
               "render_method": "opaque"
             }
           },
@@ -151,24 +160,36 @@
         }
       },
       {
-        "condition": "q.block_state('lf:open') == true && q.block_state('lf:top') == true",
+        "condition": "q.block_state('ls:open') == true && q.block_state('ls:top') == true",
         "components": {
-          "minecraft:geometry": "geometry.lf.fridge_upper_open",
+          "minecraft:geometry": "geometry.ls.fridge_upper_open",
           "minecraft:material_instances": {
             "*": {
-              "texture": "lf_fridge_white",
+              "texture": "ls_fridge_white",
               "render_method": "opaque"
             },
-            "fridge_inside": {
-              "texture": "lf_fridge_inside",
+            "white": {
+              "texture": "ls_fridge_white",
               "render_method": "opaque"
             },
-            "fridge_shelf": {
-              "texture": "lf_fridge_shelf",
+            "badge": {
+              "texture": "ls_fridge_badge",
               "render_method": "opaque"
             },
-            "fridge_white": {
-              "texture": "lf_fridge_white",
+            "door": {
+              "texture": "ls_fridge_door",
+              "render_method": "opaque"
+            },
+            "handle": {
+              "texture": "ls_fridge_handle",
+              "render_method": "opaque"
+            },
+            "inside": {
+              "texture": "ls_fridge_inside",
+              "render_method": "opaque"
+            },
+            "shelf": {
+              "texture": "ls_fridge_shelf",
               "render_method": "opaque"
             }
           },

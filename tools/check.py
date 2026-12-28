@@ -3,7 +3,7 @@ import json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; ID = 'living_furniture'
 A = ROOT/f'java/src/main/resources/assets/{ID}'; B = ROOT/'bedrock/behavior'; R = ROOT/'bedrock/resource'; bad = []
-load = lambda p: json.loads(p.read_text())
+load = lambda p: json.loads(p.read_text(encoding='utf-8'))
 def want(ok, *what):
     if not ok: bad.append(' '.join(map(str, what)))
 for p in ROOT.rglob('*.json'):
@@ -17,7 +17,7 @@ def textures(m):
 for n, m in models.items():
     if '/template/' in n: continue
     t, els = textures(m)
-    for e in els:
+    for e in els or []:
         want(all(-16 <= v <= 32 for v in e['from'] + e['to']), n, 'too big')
         for f in e['faces'].values(): want(f['texture'][1:] in t, n, 'lacks', f['texture']); want(all(0 <= u <= 16 for u in f['uv']), n, f['uv'])
     for x in t.values(): want(x.startswith('minecraft:') or (A/f'textures/{x.split(":")[1]}.png').exists(), n, x)
@@ -28,15 +28,15 @@ def refs(o):
     elif isinstance(o, list):
         for v in o: yield from refs(v)
 for d in ('blockstates', 'items'):
-    for p in (A/d).glob('*.json'):
+    for p in (A/d).rglob('*.json'):
         for m in refs(load(p)): want(m.split(':')[1] in models, p.name, m)
 # Bedrock
-geo = {g['description']['identifier']: g for g in load(R/'models/blocks/lf.geo.json')['minecraft:geometry']}
-terrain = load(R/'textures/terrain_texture.json')['texture_data']; items = load(R/'textures/item_texture.json')['texture_data']; lang = (R/'texts/en_US.lang').read_text()
+geo = {g['description']['identifier']: g for p in (R/'models').rglob('*.json') for g in load(p)['minecraft:geometry']}
+terrain = load(R/'textures/terrain_texture.json')['texture_data']; items = load(R/'textures/item_texture.json')['texture_data']; lang = (R/'texts/en_US.lang').read_text(encoding='utf-8')
 for n, g in geo.items():
-    cs = [c for b in g['bones'] for c in b['cubes']]
+    cs = [c for b in g['bones'] for c in b.get('cubes', [])]
     for i in range(3): lo, hi = min(c['origin'][i] for c in cs), max(c['origin'][i] + c['size'][i] for c in cs); want(hi - lo <= 30 and lo >= (-30 if i != 1 else -14) and hi <= 30, n, 'out of bounds', i, lo, hi)
-for p in (B/'blocks').glob('*.json'):
+for p in (B/'blocks').rglob('*.json'):
     b = load(p)['minecraft:block']; states = {**b['description'].get('states', {})}; count = 4 if 'traits' in b['description'] else 1
     for s in states.values(): count *= len(s); want(len(s) <= 16, p.name)
     want(f"tile.{b['description']['identifier']}.name=" in lang, p.name, 'has no name')
@@ -47,10 +47,10 @@ for p in (B/'blocks').glob('*.json'):
     for x in [base] + [{**base, **x['components']} for x in b.get('permutations', []) if 'minecraft:geometry' in x['components'] and 'minecraft:material_instances' in x['components']]:
         g = x['minecraft:geometry']; g = g if isinstance(g, str) else g['identifier']
         for bone in geo[g]['bones']:
-            for c in bone['cubes']:
+            for c in bone.get('cubes', []):
                 for f in c['uv'].values(): want(f['material_instance'] in x['minecraft:material_instances'], p.name, g, f['material_instance'])
-for p in (B/'items').glob('*.json'): want(load(p)['minecraft:item']['components']['minecraft:icon'] in items, p.name)
+for p in (B/'items').rglob('*.json'): want(load(p)['minecraft:item']['components']['minecraft:icon'] in items, p.name)
 seen = {}
-for p in (B/'recipes').glob('*.json'):
+for p in (B/'recipes').rglob('*.json'):
     r = next(iter(v for k, v in load(p).items() if k != 'format_version')); k = json.dumps([r.get('pattern'), r.get('key'), r.get('ingredients')], sort_keys=True); want(k not in seen, p.name, 'clashes with', seen.get(k)); seen[k] = p.name
 print('\n'.join(bad) or f'all good: {len(models)} models, {len(geo)} geometries, {len(seen)} recipes'); sys.exit(bool(bad))

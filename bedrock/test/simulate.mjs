@@ -13,11 +13,15 @@ writeFileSync(join(dir, "package.json"), '{"type":"module"}');
 mkdirSync(join(dir, "node_modules/@minecraft/server"), { recursive: true });
 writeFileSync(join(dir, "node_modules/@minecraft/server/package.json"), '{"type":"module","exports":"./index.js"}');
 writeFileSync(join(dir, "node_modules/@minecraft/server/index.js"), "export const { world, system, ItemStack, BlockPermutation } = globalThis.mc;");
+mkdirSync(join(dir, "node_modules/@minecraft/server-ui"), { recursive: true });
+writeFileSync(join(dir, "node_modules/@minecraft/server-ui/package.json"), '{"type":"module","exports":"./index.js"}');
+writeFileSync(join(dir, "node_modules/@minecraft/server-ui/index.js"), "export class ActionFormData {}");
 
 // ---------------------------------------------------------------- the pretend world
-const blocks = Object.fromEntries(readdirSync(join(pack, "blocks")).map((f) => JSON.parse(readFileSync(join(pack, "blocks", f)))["minecraft:block"]).map((b) => [b.description.identifier, b]));
-const entities = Object.fromEntries(readdirSync(join(pack, "entities")).map((f) => JSON.parse(readFileSync(join(pack, "entities", f)))["minecraft:entity"]).map((e) => [e.description.identifier, e.components]));
-const entityProps = Object.fromEntries(readdirSync(join(pack, "entities")).map((f) => JSON.parse(readFileSync(join(pack, "entities", f)))["minecraft:entity"].description).map((d) => [d.identifier, d.properties]));
+const list = (d) => readdirSync(join(pack, d), { recursive: true }).filter((f) => f.endsWith(".json"));
+const blocks = Object.fromEntries(list("blocks").map((f) => JSON.parse(readFileSync(join(pack, "blocks", f)))["minecraft:block"]).map((b) => [b.description.identifier, b]));
+const entities = Object.fromEntries(list("entities").map((f) => JSON.parse(readFileSync(join(pack, "entities", f)))["minecraft:entity"]).map((e) => [e.description.identifier, e.components]));
+const entityProps = Object.fromEntries(list("entities").map((f) => JSON.parse(readFileSync(join(pack, "entities", f)))["minecraft:entity"].description).map((d) => [d.identifier, d.properties]));
 const signal = () => { const all = []; return { subscribe: (f) => all.push(f), fire: (e) => all.forEach((f) => f(e)) }; };
 const signals = () => new Proxy({}, { get: (t, k) => (t[k] ??= signal()) });
 const components = {}, props = new Map(), intervals = [], timeouts = [];
@@ -57,6 +61,7 @@ class Block {
 class Box {
   constructor(size) { this.size = size; this.s = Array(size); }
   getItem(i) { return this.s[i]?.clone(); }
+  clearAll() { this.s.fill(undefined); }
   setItem(i, s) { if (i < 0 || i >= this.size) throw new Error("slot " + i); this.s[i] = s?.clone(); }
 }
 let live = [], serial = 0, dropped = [], sounds = [];
@@ -83,7 +88,8 @@ const player = { id: "p", typeId: "minecraft:player", isValid: true, dimension: 
   getRotation() { return this.rot; }, getGameMode() { return this.mode; }, getBlockFromViewDirection() { return this.aim && { block: new Block(this.aim) }; }, hand: undefined,
   getComponent(n) { return n === "minecraft:riding" ? this.riding : n === "minecraft:equippable" ? { getEquipment: () => this.hand, getEquipmentSlot: () => ({ get amount() { return player.hand.amount; }, set amount(v) { player.hand.amount = v; }, setItem: (i) => (player.hand = i) }) } : undefined; } };
 const world = { beforeEvents: signals(), afterEvents: signals(), getAllPlayers: () => [player], getDimension: () => dim, getDynamicProperty: (k) => props.get(k), setDynamicProperty: (k, v) => props.set(k, v) };
-const system = { currentTick: 0, beforeEvents: signals(), runInterval: (f) => intervals.push(f), runTimeout: (f, t = 1) => timeouts.push([system.currentTick + Math.max(t, 1), f]) };
+const said = [];
+const system = { currentTick: 0, beforeEvents: signals(), afterEvents: { scriptEventReceive: signal() }, sendScriptEvent: (id, text) => said.push([id, text]), runInterval: (f) => intervals.push(f), runTimeout: (f, t = 1) => timeouts.push([system.currentTick + Math.max(t, 1), f]) };
 globalThis.mc = { world, system, ItemStack, BlockPermutation: { resolve: (id, st) => new Perm(id, { ...st }) } };
 let failed = 0, warned = 0;
 console.warn = (m) => { warned++; console.log("WARN " + m); };
@@ -93,7 +99,7 @@ function go(n = 1) {
     system.currentTick++;
     for (const f of intervals) f();
     for (const t of timeouts.splice(0)) t[0] <= system.currentTick ? t[1]() : timeouts.push(t);
-    if (system.currentTick % 20 === 0) for (const [k, p] of [...grid]) if (p.states["lf:open"]) { const [x, y, z] = k.split(",").map(Number); for (const [c, a] of parts(p.type.id)) c.onTick?.({ block: new Block({ x, y, z }), dimension: dim }, a); }
+    if (system.currentTick % 20 === 0) for (const [k, p] of [...grid]) if (/_stove$|:stove$|heater/.test(p.type.id) || p.states["lf:open"] || p.states["ls:open"]) { const [x, y, z] = k.split(",").map(Number); for (const [c, a] of parts(p.type.id)) c.onTick?.({ block: new Block({ x, y, z }), dimension: dim }, a); }
   }
 }
 function place(id, p, facing = "north") {
@@ -187,6 +193,38 @@ for (const f of R) for (const side of [-1, 1]) for (const gone of [0, 1]) {
   touch(big); const both = state(O, "open") && state(b, "open"); leave(); player.aim = gone ? b : O; for (let i = 0; i < 3; i++) hit(big);
   const stays = gone ? O : b, food = gone ? "minecraft:apple" : "minecraft:carrot", fell = gone ? "minecraft:carrot" : "minecraft:apple";
   ok(both && type(player.aim) === "minecraft:air" && type(stays) === "lf:freezer" && state(stays, "side") === 0 && live.length === 1 && live[0].box.s.filter(Boolean)[0]?.typeId === food && got()[fell] && got()["lf:freezer"] === 1 && dropped.length === 2, "one half goes, the other keeps its food", got());
+}
+// ---------------------------------------------------------------- the stove
+const { MEALS } = await import(pathToFileURL(join(dir, "scripts/meals.js")));
+for (const [dish, needs] of MEALS) {
+  clear(); place("lf:stove", O); const box = live[0].box; needs.forEach(([ids, n], i) => box.setItem(i, new ItemStack(ids[0], n))); box.setItem(20, new ItemStack("minecraft:charcoal"));
+  go(140); ok(box.s.filter(Boolean).length === 1 && box.s.find(Boolean).typeId === dish, "the stove makes " + dish, box.s.filter(Boolean).map((s) => s.typeId));
+}
+
+// ---------------------------------------------------------------- the newer fridge and freezer
+const own = (p, k) => new Block(p).permutation.getState("ls:" + k);
+for (const [id, slower] of [["ls:fridge", 12], ["ls:freezer", 30]]) {
+  clear(); place(id, O); const e = live[0]; touch(e); ok(own(O, "open"), id + " opens"); e.box.setItem(0, bread()); const began = system.currentTick; leave(); go(20); ok(!own(O, "open"), "and shuts");
+  go(24000); for (let i = 0; i < 3; i++) hit(e); const s = dropped.find(([i]) => i.typeId === "minecraft:bread")?.[0], spent = system.currentTick - began, moved = date(s) - 500000;
+  ok(!live.length && got()[id] === 1 && Math.abs(moved - spent * (1 - 1 / slower)) < 5, `it keeps food ${slower} times longer`, `${moved} of ${spent} ticks saved`);
+}
+clear(); place("ls:freezer", O, "north"); place("ls:freezer", { x: 1, y: 0, z: 0 }, "north"); ok(live.length === 1 && live[0].box.size === 54, "two freezers join", live.map((e) => e.typeId));
+
+// ---------------------------------------------------------------- heaters
+{
+  clear(); said.length = 0; const bag = new Box(36), get = player.getComponent; let bar = "";
+  Object.assign(player, { selectedSlotIndex: 0, onScreenDisplay: { setActionBar: (t) => (bar = t) }, getComponent(n) { return n === "minecraft:inventory" ? { container: bag } : get.call(this, n); } });
+  const tend = (p = O) => { const e = { player, block: new Block(p), itemStack: bag.getItem(0), isFirstEvent: true, cancel: false }; world.beforeEvents.playerInteractWithBlock.fire(e); go(2); return e.cancel; };
+  place("ls:heater", O); ok(tend() && !own(O, "lit"), "an empty heater stays off", bar);
+  bag.setItem(0, new ItemStack("minecraft:coal", 12)); for (let i = 0; i < 12; i++) tend(); ok(own(O, "lit") && bag.getItem(0).amount <= 3, "coal lights it, and it takes no more than fits", bar);
+  go(20); ok(said.some(([i, m]) => i === "ls:heat" && m === "[0,0,0,0]") && said.some(([i]) => i === "ls:land_changed"), "and it tells the seasons", said.at(-1));
+  const b = { x: 1, y: 0, z: 0 }; place("ls:heater", b); ok(own(O, "side") && own(b, "side") && own(b, "lit"), "a second one joins it and burns"); said.length = 0; go(20); ok(said.some(([i, m]) => i === "ls:heat" && m.endsWith(",1]")), "and it says that they are two", said.at(-1));
+  bag.setItem(0, undefined); tend(); ok(!own(O, "lit") && !own(b, "lit"), "one click turns both off", bar);
+  const was = new Block(O).permutation; new Block(O).setType("minecraft:air"); dropped = []; world.afterEvents.playerBreakBlock.fire({ player, block: new Block(O), brokenBlockPermutation: was });
+  ok(got()["minecraft:coal"] >= 3 && own(b, "side") === 0, "taken away, its coal falls out and the other stands alone", got());
+  clear(); place("ls:heater", { x: 9, y: 0, z: 0 }); system.afterEvents.scriptEventReceive.fire({ id: "ls:heaters", message: '[["19,0,0",48000]]' }); ok(said.at(-1)[0] === "ls:heaters_taken", "it takes over the coal of old heaters");
+  grid.set("19,0,0", new Perm("ls:heater", { "ls:lit": false, "ls:side": 0, "minecraft:cardinal_direction": "north" })); tend({ x: 19, y: 0, z: 0 }); ok(own({ x: 19, y: 0, z: 0 }, "lit") && /40 minutes/.test(bar), "and they burn on", bar);
+  system.afterEvents.scriptEventReceive.fire({ id: "ls:winter", message: "3" }); player.getComponent = get;
 }
 ok(!warned, "no warnings");
 console.log(failed ? `${failed} FAILED` : "all ok"); process.exitCode = failed ? 1 : 0;

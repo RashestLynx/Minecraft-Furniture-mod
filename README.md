@@ -1,32 +1,38 @@
 # Living Furniture
 
-A Minecraft mod with furniture you can craft and use: couches that join up, chairs to sit on, tables, nightstands,
-lamps, chandeliers, a fridge and a freezer. For Java and Bedrock.
+187 kinds of furniture, coal heaters, a fridge, a freezer and a stove that cooks 26 dishes. For Minecraft Java and Bedrock. It works by
+itself, or next to [Living Seasons](https://github.com/RashestLynx/Living-Season) and [Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod).
+
+**[Download](#download)** · [Install](#install) · [Furniture](#furniture) · [Heaters](#heaters) · [Fridge and freezer](#fridge-and-freezer) · [Cooking](#cooking) · [With Living Seasons](#with-living-seasons)
 
 [![Watch the Living Furniture video](https://i.ytimg.com/vi/pxiUlsjg5RQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=pxiUlsjg5RQ)
 
 **[Watch the video on YouTube](https://www.youtube.com/watch?v=pxiUlsjg5RQ)** (0:52) · [Short](https://www.youtube.com/shorts/ZrZeYzReztI) (0:21)
 
-![All the furniture](docs/furniture.png)
-
-![A furnished room in the Java game](docs/room.jpg)
-
 ## Download
 
 | | For | Direct download |
 |---|---|---|
-| **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | [living-furniture-1.3.0+mc1.21.11.jar](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0+mc1.21.11.jar) |
-| **Bedrock** | Bedrock 1.26.30 or newer | [living-furniture-1.3.0-bedrock.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0-bedrock.mcaddon) |
-| **Bedrock, with an old Living Seasons** (before 1.14.0) | The same, without a second fridge and freezer | [living-furniture-1.3.0-bedrock-with-living-seasons.mcaddon](https://github.com/RashestLynx/Minecraft-Mods/raw/main/living-furniture/download/living-furniture-1.3.0-bedrock-with-living-seasons.mcaddon) |
+| **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | **[⬇ living-furniture-java.jar](../../raw/main/download/living-furniture-java.jar)** |
+| **Bedrock** | Bedrock 1.26.30 (also written 26.30) or newer | **[⬇ living-furniture-bedrock.mcaddon](../../raw/main/download/living-furniture-bedrock.mcaddon)** |
 
-**Playing with [Living Seasons](../living-seasons/)?** All of this furniture, and more, is already in it, so don't install both.
+The old version 1.3.0 is still in [`download`](download).
 
-**Java:** put the jar and Fabric API in your `mods` folder. On a server, both the server and every player need it.
+## Install
 
-**Bedrock:** open the file, then turn on **Living Furniture** under your world's Behavior Packs and **Living Furniture
-Resources** under Resource Packs. No experiments needed. Back up your world first.
+**Java:** put the jar and Fabric API in your `mods` folder, and take out any older Living Furniture jar. On a server, both the server and every player need it.
 
-## What it does
+**Bedrock:** open the file, then turn on **Living Furniture** under your world's Behavior Packs and **Living Furniture Resources** under
+Resource Packs. No experiments needed.
+
+**Coming from Living Seasons 1?** The heaters, fridges and furniture in it are this mod now. Back up your world, then add this mod together with
+Living Seasons 2. Do not use it with a Living Seasons older than 2.0.0.
+
+## Furniture
+
+![Couches, chairs, tables, nightstands, lamps and chandeliers](docs/furniture.png)
+
+![The sixteen newer kinds](docs/furniture-new.png)
 
 - **Couches** in 16 colors. Side by side they become one long couch, of any colors. Put one in front of another, facing
   sideways, and you get a corner couch. Use a dye on a couch to recolor it.
@@ -35,14 +41,14 @@ Resources** under Resource Packs. No experiments needed. Back up your world firs
 - **Nightstands** have a drawer with 27 slots.
 - **Lamps and chandeliers** turn on and off with a click. Chandeliers are iron, gold or copper and hang from the ceiling.
   A chandelier lights a whole room, about 17 blocks across, but not past its walls.
-
-  ![A room at night, lit by its chandeliers](docs/night.jpg)
-
-- **Fridge**, two blocks tall, and **freezer**, 27 slots each. Their doors swing open and shut. Two freezers side by side make a large one with 54.
-
-## Recipes
-
-Everything is made at a crafting table.
+- **Stools, benches and armchairs** to sit on as well, and so are the toilet and the bathtub. Benches join into a long one.
+  Armchairs come in 16 colors and take a dye, like couches.
+- **Desks, dressers, bookcases, kitchen counters and wall cabinets** in all 12 kinds of wood. All of them hold things.
+- **Sinks:** click one with an empty bucket or glass bottle to fill it.
+- **TVs** side by side become one wide screen. One click turns all of it on or off.
+- **Bathtubs** side by side make a long one. **Floor lamps** turn on and off with a click.
+- **The trash can** destroys what is in it when you close it. There is no way back.
+- **The stove** [cooks](#cooking).
 
 | | Top row | Middle row | Bottom row | Makes |
 |---|---|---|---|---|
@@ -53,43 +59,120 @@ Everything is made at a crafting table.
 | Nightstand | planks, planks, planks | planks, chest, planks | stick, –, stick | 1 |
 | Lamp | wool, wool, wool | wool, torch, wool | –, stick, – | 1 |
 | Chandelier | –, ingot, – | torch, ingot, torch | ingot, ingot, ingot | 1 |
-| Fridge | iron, iron, iron | iron, chest, iron | iron, packed ice, iron | 1 |
-| Freezer | iron, blue ice, iron | blue ice, chest, blue ice | iron, iron, iron | 1 |
+| Stool | planks, planks | stick, stick | | 2 |
+| Bench | slab, slab, slab | stick, –, stick | | 2 |
+| Armchair | wool, – | wool, wool | planks, planks | 1 |
+| Desk | planks, planks, planks | planks, chest, stick | planks, –, stick | 1 |
+| Dresser | planks, planks, planks | chest, planks, chest | planks, planks, planks | 1 |
+| Bookcase | planks, book, planks | planks, –, planks | planks, book, planks | 1 |
+| Kitchen counter | polished andesite ×3 | planks, chest, planks | planks, planks, planks | 1 |
+| Wall cabinet | planks, planks, planks | planks, chest, planks | planks, planks, planks | 1 |
+| Kitchen sink | polished andesite, iron ingot, polished andesite | planks, bucket, planks | planks, planks, planks | 1 |
+| Stove | iron ingot ×3 | iron ingot, furnace, iron ingot | iron ingot ×3 | 1 |
+| Floor lamp | lamp | iron ingot | iron ingot | 1 |
+| TV | iron ingot ×3 | glass pane, redstone, glass pane | iron ingot ×3 | 1 |
+| Toilet | white concrete, –, – | white concrete, bucket, white concrete | –, white concrete, – | 1 |
+| Bathtub | iron ingot, –, – | white concrete, bucket, white concrete | white concrete ×3 | 1 |
+| Bathroom sink | –, iron ingot, – | white concrete, bucket, white concrete | –, white concrete, – | 1 |
+| Trash can | iron nugget ×3 | iron ingot, –, iron ingot | iron ingot ×3 | 1 |
 
-A couch and a dye together also make a couch of that color. Chandelier ingots are iron, gold or copper.
+A couch and a dye together also make a couch of that color. Chandelier ingots are iron, gold or copper. On Bedrock, hit
+furniture that holds things three times to take it down.
+
+Fridges and freezers from every older version of Living Furniture and Living Seasons keep working.
+
+![The same room at night](docs/furniture-night.jpg)
+
+![A bathroom with a toilet, a sink and a bathtub](docs/bathroom.jpg)
+
+## Heaters
+
+![A furnished room with a long heater burning](docs/furniture-room.jpg)
+
+A heater burns coal and warms far more of a house than a campfire does. It gives light, has no smoke and never burns you.
+
+| Iron | Iron | Iron |
+|---|---|---|
+| **Iron** | **Campfire** | **Iron** |
+| **Iron** | **Redstone** | **Iron** |
+
+- **Fill it** by clicking it with coal, charcoal or a block of coal. It lights by itself.
+- **Turn it off** with an empty hand to save fuel, and on again the same way. It tells you how many minutes are left.
+- **Two side by side**, facing the same way, join into one long heater. They share their coal and both burn it.
+
+| | Warms, indoors | Up and down | Out in the open | Holds | Burns, on normal |
+|---|---|---|---|---|---|
+| **Heater** | 8 blocks around it | 4 | 3 blocks | 9 coal | 3 hours |
+| **Long heater** | 14 blocks | 6 | 5 blocks | 18 coal | 3 hours |
+
+It needs a roof over it, and over you, to reach that far. On easy a coal lasts twice as long, on hard half as long. Take a heater
+down and the coal it has not burned yet drops out.
+
+## Fridge and freezer
+
+![A fridge with its door open, and two freezers joined into a large one with its lid up](docs/fridge.jpg)
+
+| | Size | Slots | Keeps food, with Living Seasons |
+|---|---|---|---|
+| **Fridge** | Two blocks tall | 27 | 12 times as long: bread lasts the whole winter |
+| **Freezer** | One block | 27 | 30 times as long |
+| **Large freezer** | Two freezers side by side, facing the same way | 54 | 30 times as long |
+
+They need no power and no ice around them. Without Living Seasons food does not spoil, and they are storage.
+
+| Fridge | | | | Freezer | | |
+|---|---|---|---|---|---|---|
+| Iron ingot | Iron ingot | Iron ingot | | Iron ingot | Blue ice | Iron ingot |
+| Iron ingot | Chest | Iron ingot | | Blue ice | Chest | Blue ice |
+| Iron ingot | Packed ice | Iron ingot | | Iron ingot | Iron ingot | Iron ingot |
+
+On Bedrock, hit a fridge or freezer three times to take it down, and place the second freezer by clicking the ground beside the first. Hoppers do not reach into it there.
+
+## Cooking
+
+![A kitchen with a stove, a sink, counters and cabinets](docs/kitchen.jpg)
+
+Open the stove, put in the ingredients and some fuel, and close it. It cooks one dish every 5 seconds, until something runs out. Two
+eggs and a raw porkchop make bacon and eggs.
+
+- **Fuel:** one log cooks 2 dishes, coal or charcoal 8, a blaze rod 12, a dried kelp block 20 and a block of coal 80.
+- Raw meat, fish and potatoes that fit no dish are cooked on their own, as in a furnace.
+- When the stove is full, it waits until you take something out.
+- Dishes fill you up more than their parts, and [keep](https://github.com/RashestLynx/Living-Season#food) for 8 days.
+- **The cookbook** lists every dish. Craft it from a book and wheat.
+
+![The 26 dishes](docs/dishes.png)
+
+| Dish | What goes in | Dish | What goes in |
+|---|---|---|---|
+| Apple Pie | 2 apples, 1 wheat, 1 sugar | French Toast | 1 bread, 1 egg, 1 sugar |
+| Bacon and Eggs | 2 eggs, 1 raw porkchop | Glow Berry Muffin | 1 glow berries, 1 wheat, 1 egg |
+| Berry Muffin | 1 sweet berries, 1 wheat, 1 egg | Ham Sandwich | 1 raw porkchop, 1 bread |
+| Berry Pie | 2 sweet berries, 1 wheat, 1 sugar | Meat Pie | 1 raw beef, 1 potato, 1 wheat |
+| Brownies | 2 cocoa beans, 1 egg, 1 sugar | Omelet | 2 eggs, 1 brown mushroom |
+| Burger | 1 raw beef, 1 bread | Pancakes | 2 wheat, 1 egg, 1 sugar |
+| Carrot Cake | 2 carrots, 1 wheat, 1 egg, 1 sugar | Pizza | 2 wheat, 1 beetroot, 1 raw porkchop |
+| Chicken Dinner | 1 raw chicken, 1 carrot, 1 potato | Pumpkin Bread | 1 pumpkin, 2 wheat |
+| Chicken Pot Pie | 1 raw chicken, 1 carrot, 1 wheat | Roasted Vegetables | 1 carrot, 1 potato, 1 beetroot |
+| Chicken Sandwich | 1 raw chicken, 1 bread | Salmon Rolls | 1 raw salmon, 1 kelp, 1 wheat |
+| Chocolate Cake | 2 cocoa beans, 2 wheat, 1 egg, 1 sugar | Shepherd's Pie | 1 raw mutton, 2 potatoes |
+| Chocolate Donut | 1 cocoa beans, 1 wheat, 1 sugar | Steak and Potatoes | 1 raw beef, 2 potatoes |
+| Fish and Chips | 1 raw cod, 2 potatoes | Venison Roast | 1 raw venison, 1 carrot, 1 sweet berries |
 
 ## With Living Seasons
 
-The fridge and freezer come from [Living Seasons](../living-seasons/). With a version of it in
-which food spoils, food keeps 12 times longer in the fridge and 30 times longer in the freezer. Without it they are
-storage.
-
-Living Seasons can have its own fridge and freezer, with the same recipes. Then only those can be crafted, and only those
-are in the creative menu:
-
-- **Java** does this by itself.
-- **Bedrock** needs the download "with Living Seasons", because packs there cannot see each other. Get only one of the two
-  Bedrock files. To change to the other one, first delete Living Furniture and its resources in the game's storage settings.
-  With the normal file both are in the creative menu, but any fridge or freezer of this mod that you pick up turns into the
-  one from Living Seasons.
-
-Fridges and freezers of this mod that already stand in your world keep working.
-
-## Good to know on Bedrock
-
-- Take a fridge, freezer or nightstand down by hitting it three times. What is inside drops.
-- Hoppers do not work with them.
+- **Heaters** keep you warm in a [harsh winter](https://github.com/RashestLynx/Living-Season#harsh-winter), and their coal burns faster or slower with how hard that winter is.
+- **Fridges and freezers** keep food from spoiling. There is only one Bedrock file for both cases now.
+- **A cook**, one of the [hired villagers](https://github.com/RashestLynx/Living-Season#hired-villagers), works at the stove.
 
 ## Build it yourself
 
 ```
 cd java
 ./gradlew build                 # the mod, tested in a real server: java/build/libs
-./gradlew runClientGameTest     # furnishes a room and takes pictures of it
 ```
 
-`python3 tools/generate.py` writes all models, recipes and names for both editions from [`tools/shapes.py`](tools/shapes.py).
-`python3 tools/check.py` looks for loose ends in them, `node bedrock/test/simulate.mjs` tries the Bedrock scripts, and
-`python3 tools/package.py` fills [`download`](download).
+`node bedrock/test/simulate.mjs` tries the Bedrock scripts, and `python3 tools/package.py` fills [`download`](download).
+`tools/generate.py` made the furniture of version 1.3.0. It is kept to look things up in, and does not run anymore, because it would delete everything newer.
 
 This is an unofficial fan mod, not made or approved by Mojang or Microsoft.

@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Living Furniture Resources",
-    "description": "Looks for Living Furniture.",
+    "description": "Textures, models and sounds for Living Furniture.",
     "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0004",
     "version": [
-      1,
-      3,
+      2,
+      0,
       0
     ],
     "min_engine_version": [
@@ -20,8 +20,8 @@
       "type": "resources",
       "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0005",
       "version": [
-        1,
-        3,
+        2,
+        0,
         0
       ]
     }
@@ -30,8 +30,8 @@
     {
       "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0001",
       "version": [
-        1,
-        3,
+        2,
+        0,
         0
       ]
     }
