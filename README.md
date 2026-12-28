@@ -1,7 +1,7 @@
 # Living Furniture
 
 187 kinds of furniture, coal heaters, a fridge, a freezer and a stove that cooks 26 dishes. For Minecraft Java and Bedrock. It works by
-itself, or next to [Living Seasons](https://github.com/RashestLynx/Living-Season) and [Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod).
+itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) and [Living Weapons](https://github.com/RashestLynx/Minecraft-Weapons-Mod).
 
 **[Download](#download)** · [Install](#install) · [Furniture](#furniture) · [Heaters](#heaters) · [Fridge and freezer](#fridge-and-freezer) · [Cooking](#cooking) · [With Living Seasons](#with-living-seasons)
 
@@ -138,7 +138,7 @@ eggs and a raw porkchop make bacon and eggs.
 - **Fuel:** one log cooks 2 dishes, coal or charcoal 8, a blaze rod 12, a dried kelp block 20 and a block of coal 80.
 - Raw meat, fish and potatoes that fit no dish are cooked on their own, as in a furnace.
 - When the stove is full, it waits until you take something out.
-- Dishes fill you up more than their parts, and [keep](https://github.com/RashestLynx/Living-Season#food) for 8 days.
+- Dishes fill you up more than their parts, and [keep](https://github.com/RashestLynx/Minecraft-Living-Season#food) for 8 days.
 - **The cookbook** lists every dish. Craft it from a book and wheat.
 
 ![The 26 dishes](docs/dishes.png)
@@ -161,9 +161,9 @@ eggs and a raw porkchop make bacon and eggs.
 
 ## With Living Seasons
 
-- **Heaters** keep you warm in a [harsh winter](https://github.com/RashestLynx/Living-Season#harsh-winter), and their coal burns faster or slower with how hard that winter is.
+- **Heaters** keep you warm in a [harsh winter](https://github.com/RashestLynx/Minecraft-Living-Season#harsh-winter), and their coal burns faster or slower with how hard that winter is.
 - **Fridges and freezers** keep food from spoiling. There is only one Bedrock file for both cases now.
-- **A cook**, one of the [hired villagers](https://github.com/RashestLynx/Living-Season#hired-villagers), works at the stove.
+- **A cook**, one of the [hired villagers](https://github.com/RashestLynx/Minecraft-Living-Season#hired-villagers), works at the stove.
 
 ## Build it yourself
 

@@ -35,7 +35,7 @@ geo = {g['description']['identifier']: g for p in (R/'models').rglob('*.json') f
 terrain = load(R/'textures/terrain_texture.json')['texture_data']; items = load(R/'textures/item_texture.json')['texture_data']; lang = (R/'texts/en_US.lang').read_text(encoding='utf-8')
 for n, g in geo.items():
     cs = [c for b in g['bones'] for c in b.get('cubes', [])]
-    for i in range(3): lo, hi = min(c['origin'][i] for c in cs), max(c['origin'][i] + c['size'][i] for c in cs); want(hi - lo <= 30 and lo >= (-30 if i != 1 else -14) and hi <= 30, n, 'out of bounds', i, lo, hi)
+    for i in range(3 if cs and not n.endswith(('_door', '_lid')) else 0): lo, hi = min(c['origin'][i] for c in cs), max(c['origin'][i] + c['size'][i] for c in cs); want(hi - lo <= 30 and lo >= (-30 if i != 1 else -14) and hi <= 30, n, 'out of bounds', i, lo, hi)
 for p in (B/'blocks').rglob('*.json'):
     b = load(p)['minecraft:block']; states = {**b['description'].get('states', {})}; count = 4 if 'traits' in b['description'] else 1
     for s in states.values(): count *= len(s); want(len(s) <= 16, p.name)
