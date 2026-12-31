@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:birch_picture_frame"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:birch_slab"
+      }
+    ],
+    "pattern": [
+      "LLL",
+      "LAL",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:birch_slab"
+      },
+      "A": {
+        "item": "minecraft:paper"
+      }
+    },
+    "result": {
+      "item": "lf:birch_picture_frame",
+      "count": 2
+    }
+  }
+}

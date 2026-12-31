@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:warped_shop_sign"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:warped_planks"
+      }
+    ],
+    "pattern": [
+      "PPP",
+      "PIP",
+      " S "
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:warped_planks"
+      },
+      "I": {
+        "item": "minecraft:ink_sac"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "lf:warped_shop_sign",
+      "count": 1
+    }
+  }
+}

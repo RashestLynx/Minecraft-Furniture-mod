@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/pool_table_1_5",
+  "textures": {
+    "particle": "minecraft:block/jungle_planks",
+    "b1": "minecraft:block/yellow_concrete",
+    "b3": "minecraft:block/red_concrete",
+    "b5": "minecraft:block/orange_concrete",
+    "b6": "minecraft:block/black_concrete"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bird_bath",
+  "key": {
+    "S": "minecraft:smooth_stone",
+    "W": "minecraft:water_bucket"
+  },
+  "pattern": [
+    "SWS",
+    " S ",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:bird_bath"
+  }
+}

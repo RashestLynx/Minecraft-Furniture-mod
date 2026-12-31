@@ -1,0 +1,598 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_0_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_0_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_0_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_0_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_0_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_1_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_1_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_1_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_1_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_2_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_2_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_2_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_2_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_3_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_3_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_3_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_3_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_4_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_4_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_4_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_4_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "4",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_5_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "4",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_5_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "4",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_5_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "4",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_5_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "5",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_6_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "5",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_6_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "5",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_6_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "5",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_6_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "6",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_7_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "6",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_7_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "6",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_7_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "6",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_7_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "7",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_8_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "7",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_8_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "7",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_8_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "7",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_8_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "8",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_9_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "8",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_9_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "8",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_9_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "8",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_9_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "9",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_10_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "9",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_10_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "9",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_10_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "9",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_10_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "10",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_11_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "10",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_11_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "10",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_11_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "10",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_11_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "11",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_12_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "11",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_12_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "11",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_12_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "11",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_grandfather_clock_12_1",
+        "y": 270
+      }
+    }
+  ]
+}

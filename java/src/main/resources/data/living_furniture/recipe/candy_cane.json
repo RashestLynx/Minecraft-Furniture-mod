@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "candy_cane",
+  "key": {
+    "S": "minecraft:sugar",
+    "R": "minecraft:red_dye"
+  },
+  "pattern": [
+    "SS",
+    "RS",
+    " S"
+  ],
+  "result": {
+    "count": 2,
+    "id": "living_furniture:candy_cane"
+  }
+}

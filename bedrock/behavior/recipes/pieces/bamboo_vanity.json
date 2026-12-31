@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:bamboo_vanity"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:bamboo_planks"
+      }
+    ],
+    "pattern": [
+      "PGP",
+      "PPP",
+      "S S"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:bamboo_planks"
+      },
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "lf:bamboo_vanity",
+      "count": 1
+    }
+  }
+}

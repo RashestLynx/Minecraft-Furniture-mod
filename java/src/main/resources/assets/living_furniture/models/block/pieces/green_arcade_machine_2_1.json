@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/arcade_machine_2_1",
+  "textures": {
+    "particle": "minecraft:block/green_concrete",
+    "lamp": "living_furniture:block/shade_lit",
+    "screen": "living_furniture:block/arcade_screen"
+  }
+}

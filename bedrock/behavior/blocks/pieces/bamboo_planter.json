@@ -1,0 +1,178 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:bamboo_planter",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "lf:left": [
+          false,
+          true
+        ],
+        "lf:right": [
+          false,
+          true
+        ],
+        "lf:pick": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.lf.planter_0",
+        "bone_visibility": {
+          "p1": "q.block_state('lf:left') == false",
+          "p2": "q.block_state('lf:right') == false",
+          "p3": "q.block_state('lf:pick') == 0",
+          "p4": "q.block_state('lf:pick') == 1",
+          "p5": "q.block_state('lf:pick') == 2",
+          "p6": "q.block_state('lf:pick') == 3"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_wood_bamboo",
+          "render_method": "alpha_test_single_sided"
+        },
+        "allium": {
+          "texture": "lfv_allium",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        },
+        "blue_orchid": {
+          "texture": "lfv_blue_orchid",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        },
+        "dandelion": {
+          "texture": "lfv_dandelion",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        },
+        "oxeye_daisy": {
+          "texture": "lfv_oxeye_daisy",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        },
+        "poppy": {
+          "texture": "lfv_poppy",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        },
+        "soil": {
+          "texture": "lfv_dirt",
+          "render_method": "alpha_test_single_sided"
+        },
+        "wood": {
+          "texture": "lf_wood_bamboo",
+          "render_method": "alpha_test_single_sided"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -5
+        ],
+        "size": [
+          16,
+          10,
+          10
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -5
+        ],
+        "size": [
+          16,
+          10,
+          10
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "lf:piece": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

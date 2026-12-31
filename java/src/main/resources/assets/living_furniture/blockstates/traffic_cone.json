@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "living_furniture:block/pieces/traffic_cone_0_0"
+      }
+    }
+  ]
+}

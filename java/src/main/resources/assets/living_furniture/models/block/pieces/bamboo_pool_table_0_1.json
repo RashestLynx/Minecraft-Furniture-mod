@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/pool_table_0_1",
+  "textures": {
+    "particle": "minecraft:block/bamboo_planks",
+    "black": "living_furniture:block/room_black",
+    "cue": "minecraft:block/birch_planks",
+    "felt": "living_furniture:block/felt",
+    "wood": "minecraft:block/bamboo_planks"
+  }
+}

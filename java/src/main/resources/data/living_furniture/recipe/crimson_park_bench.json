@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "park_bench",
+  "key": {
+    "P": "minecraft:crimson_slab",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "P  ",
+    "PPP",
+    "I I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:crimson_park_bench"
+  }
+}

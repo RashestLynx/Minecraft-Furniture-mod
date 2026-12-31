@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:cat_pumpkin"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:pumpkin"
+      }
+    ],
+    "pattern": [
+      "P ",
+      " T"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:pumpkin"
+      },
+      "T": {
+        "item": "minecraft:torch"
+      }
+    },
+    "result": {
+      "item": "lf:cat_pumpkin",
+      "count": 1
+    }
+  }
+}

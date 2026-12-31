@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/fireplace_0_0",
+  "textures": {
+    "particle": "minecraft:block/bricks",
+    "soot": "living_furniture:block/room_black",
+    "stone": "minecraft:block/bricks",
+    "wood": "minecraft:block/dark_oak_planks"
+  }
+}

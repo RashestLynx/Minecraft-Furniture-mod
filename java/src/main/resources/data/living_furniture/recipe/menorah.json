@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "menorah",
+  "key": {
+    "C": "minecraft:candle",
+    "G": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "CCC",
+    "GCG",
+    "GGG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:menorah"
+  }
+}

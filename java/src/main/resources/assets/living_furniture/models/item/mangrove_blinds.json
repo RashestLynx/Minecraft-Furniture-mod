@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/blinds_item",
+  "textures": {
+    "particle": "minecraft:block/mangrove_planks",
+    "cord": "living_furniture:block/candle",
+    "wood": "minecraft:block/mangrove_planks"
+  }
+}

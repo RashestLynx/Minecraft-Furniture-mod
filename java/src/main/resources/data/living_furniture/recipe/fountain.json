@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "fountain",
+  "key": {
+    "S": "minecraft:smooth_stone",
+    "W": "minecraft:water_bucket"
+  },
+  "pattern": [
+    "SWS",
+    "SWS",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:fountain"
+  }
+}

@@ -1,6 +1,8 @@
 import { system, ItemStack } from "@minecraft/server";
 import * as Cooling from "./cooling.js";
 import { cook } from "./stove.js";
+import { KINDS } from "./pieces_data.js";
+import { cellsOf, pieceOf } from "./decor.js";
 
 /**
  * Fridges, freezers, nightstands and everything else with room inside. A block of our own cannot hold things on Bedrock, so the blocks are only what people see: what
@@ -16,6 +18,7 @@ for (const kind of ["nightstand", "desk", "dresser", "bookcase", "kitchen_counte
 for (const n of ["trunk", "reed_basket", "storage_vessel"]) HOME[`flintfall:${n}`] = `flintfall:${n}_store`;
 /** Also from there, but by a name of ours: Living Seasons turns what it once called ls:storage_pot into a barrel. */
 HOME["lf:storage_pot"] = "lf:pot_store";
+for (const [kind, k] of Object.entries(KINDS)) if (k.store) for (const id of k.ids) HOME[`lf:${id}`] = `lf:${kind}_store`;
 /** Everything that holds things, and how many times slower food ages in it. */
 const SLOWER = { [FRIDGE]: 12, [FREEZER]: 30, ...Object.fromEntries(Object.keys(HOME).map((id) => [id, 1])) };
 const HELPER = { "lf:fridge_store": FRIDGE, "lf:freezer_store": FREEZER, "lf:large_freezer_store_x": FREEZER, "lf:large_freezer_store_z": FREEZER };
@@ -24,7 +27,7 @@ const COOKS = new Set(["lf:stove", "lf:kettle_grill", "lf:grill"]);
 /** Whether this helper belongs to this kind of block. All nightstands share one kind of helper, and so on. */
 const belongs = (entity, id) => (PLAIN.has(entity.typeId) ? HOME[id] === entity.typeId : HELPER[entity.typeId] === id);
 const isHelper = (entity) => PLAIN.has(entity.typeId) || entity.typeId in HELPER;
-const isWood = (entity) => PLAIN.has(entity.typeId) && !/stove|grill|trash|vessel|pot_/.test(entity.typeId);
+const isWood = (entity) => PLAIN.has(entity.typeId) && !/stove|grill|trash|vessel|pot_|mailbox/.test(entity.typeId);
 const TOP = "lf:top", OPEN = "lf:open", SIDE = "lf:side", FACING = "minecraft:cardinal_direction";
 /** For each way a freezer can face, where the other half of a left one is. A right one has it on the other side. */
 const LEFT = 1, RIGHT = 2, BESIDE = { north: [1, 0], east: [0, 1], south: [-1, 0], west: [0, -1] };
@@ -53,6 +56,7 @@ function cells(p, perm) {
     const low = perm.getState(TOP) ? { ...me, y: me.y - 1 } : me;
     return [low, { ...low, y: low.y + 1 }];
   }
+  if (pieceOf(perm.type.id)) return cellsOf(me, perm);
   const side = perm.getState(SIDE);
   if (side !== LEFT && side !== RIGHT) return [me];
   const other = beside(me, perm.getState(FACING), side);
@@ -110,9 +114,12 @@ function footOf(entity) {
   };
 }
 
-/** Whether somebody has these blocks open. Whoever left the game does not. */
+/** Nobody keeps a chest open from this far away. */
+const far = (a, b) => a.dimension.id !== b.dimension.id || Math.hypot(a.location.x - b.location.x, a.location.y - b.location.y, a.location.z - b.location.z) > 11;
+
+/** Whether somebody has these blocks open. Whoever left the game or walked off does not. */
 function inUse(dim, all) {
-  for (const [id, u] of using) if (!u.player.isValid || !u.entity.isValid) using.delete(id);
+  for (const [id, u] of using) if (!u.player.isValid || !u.entity.isValid || far(u.player, u.entity)) using.delete(id);
   return [...using.values()].some((u) => u.dim.id === dim.id && same(u.all[0], all[0]));
 }
 

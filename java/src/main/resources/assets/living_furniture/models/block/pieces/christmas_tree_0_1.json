@@ -1,0 +1,11 @@
+{
+  "parent": "living_furniture:block/template/pieces/christmas_tree_0_1",
+  "textures": {
+    "particle": "living_furniture:block/pine",
+    "o0": "minecraft:block/red_concrete",
+    "o1": "minecraft:block/gold_block",
+    "o2": "minecraft:block/light_blue_concrete",
+    "o3": "minecraft:block/white_concrete",
+    "pine": "living_furniture:block/pine"
+  }
+}

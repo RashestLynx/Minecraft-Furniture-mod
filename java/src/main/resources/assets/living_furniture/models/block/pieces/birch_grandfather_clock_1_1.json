@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/grandfather_clock_1_1",
+  "textures": {
+    "particle": "minecraft:block/birch_planks",
+    "c0": "living_furniture:block/clock_0"
+  }
+}

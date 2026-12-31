@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "pool_table",
+  "key": {
+    "G": "minecraft:green_wool",
+    "P": "minecraft:warped_planks",
+    "S": "minecraft:warped_slab"
+  },
+  "pattern": [
+    "GGG",
+    "PPP",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:warped_pool_table"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:magenta_cushion"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:magenta_wool"
+      }
+    ],
+    "pattern": [
+      "WFW"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:magenta_wool"
+      },
+      "F": {
+        "item": "minecraft:feather"
+      }
+    },
+    "result": {
+      "item": "lf:magenta_cushion",
+      "count": 1
+    }
+  }
+}

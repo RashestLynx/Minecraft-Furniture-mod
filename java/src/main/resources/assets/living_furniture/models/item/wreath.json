@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/wreath_item",
+  "textures": {
+    "particle": "living_furniture:block/pine",
+    "berry": "minecraft:block/red_concrete",
+    "bow": "minecraft:block/red_wool",
+    "pine": "living_furniture:block/pine"
+  }
+}

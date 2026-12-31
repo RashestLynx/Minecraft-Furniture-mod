@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/cash_register_2_0",
+  "textures": {
+    "particle": "living_furniture:block/room_grill",
+    "dark": "living_furniture:block/room_grill",
+    "gold": "minecraft:block/gold_block",
+    "green": "minecraft:block/lime_concrete",
+    "steel": "living_furniture:block/room_steel"
+  }
+}

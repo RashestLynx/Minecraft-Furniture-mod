@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:colorful_string_lights"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "GGG"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:string"
+      },
+      "G": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "result": {
+      "item": "lf:colorful_string_lights",
+      "count": 4
+    }
+  }
+}

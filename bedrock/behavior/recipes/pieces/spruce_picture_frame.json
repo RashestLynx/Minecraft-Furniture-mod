@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:spruce_picture_frame"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:spruce_slab"
+      }
+    ],
+    "pattern": [
+      "LLL",
+      "LAL",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:spruce_slab"
+      },
+      "A": {
+        "item": "minecraft:paper"
+      }
+    },
+    "result": {
+      "item": "lf:spruce_picture_frame",
+      "count": 2
+    }
+  }
+}

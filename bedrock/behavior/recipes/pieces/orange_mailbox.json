@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:orange_mailbox"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:chest"
+      }
+    ],
+    "pattern": [
+      "IDI",
+      "ICI",
+      " F "
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_nugget"
+      },
+      "D": {
+        "item": "minecraft:orange_dye"
+      },
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "F": {
+        "item": "minecraft:oak_fence"
+      }
+    },
+    "result": {
+      "item": "lf:orange_mailbox",
+      "count": 1
+    }
+  }
+}

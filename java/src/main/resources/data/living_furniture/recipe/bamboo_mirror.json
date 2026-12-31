@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "mirror",
+  "key": {
+    "P": "minecraft:bamboo_planks",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "PGP",
+    "PGP",
+    "PIP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:bamboo_mirror"
+  }
+}

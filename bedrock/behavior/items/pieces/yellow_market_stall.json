@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lf:yellow_market_stall",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lf_yellow_market_stall",
+      "minecraft:display_name": {
+        "value": "tile.lf:yellow_market_stall.name"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:block_placer": {
+        "block": "lf:yellow_market_stall",
+        "replace_block_item": true
+      }
+    }
+  }
+}

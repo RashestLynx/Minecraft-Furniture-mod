@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/blinds_4_0",
+  "textures": {
+    "particle": "minecraft:block/pale_oak_planks",
+    "cord": "living_furniture:block/candle"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/porch_swing_item",
+  "textures": {
+    "particle": "minecraft:block/crimson_planks",
+    "metal": "living_furniture:block/fridge_handle",
+    "pad": "minecraft:block/white_wool",
+    "wood": "minecraft:block/crimson_planks"
+  }
+}

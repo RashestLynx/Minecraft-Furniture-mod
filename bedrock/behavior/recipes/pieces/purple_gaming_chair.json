@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:purple_gaming_chair"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:purple_wool"
+      }
+    ],
+    "pattern": [
+      "W  ",
+      "WWL",
+      "III"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:purple_wool"
+      },
+      "L": {
+        "item": "minecraft:leather"
+      },
+      "I": {
+        "item": "minecraft:iron_nugget"
+      }
+    },
+    "result": {
+      "item": "lf:purple_gaming_chair",
+      "count": 1
+    }
+  }
+}

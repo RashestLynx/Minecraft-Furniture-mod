@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bar_stool",
+  "key": {
+    "W": "minecraft:red_wool",
+    "L": "minecraft:dark_oak_slab",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "W",
+    "L",
+    "I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:dark_oak_bar_stool"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "gaming_chair",
+  "key": {
+    "W": "minecraft:yellow_wool",
+    "L": "minecraft:leather",
+    "I": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "W  ",
+    "WWL",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:yellow_gaming_chair"
+  }
+}

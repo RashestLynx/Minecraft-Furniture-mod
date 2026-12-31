@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "picture_frame",
+  "key": {
+    "L": "minecraft:birch_slab",
+    "A": "minecraft:paper"
+  },
+  "pattern": [
+    "LLL",
+    "LAL",
+    "LLL"
+  ],
+  "result": {
+    "count": 2,
+    "id": "living_furniture:birch_picture_frame"
+  }
+}

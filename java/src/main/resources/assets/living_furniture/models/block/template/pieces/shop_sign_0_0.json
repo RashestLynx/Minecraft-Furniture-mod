@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "from": [
+        1,
+        1,
+        14.75
+      ],
+      "to": [
+        15,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            14.75,
+            1,
+            16.0,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            1.25,
+            15
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            1,
+            14.75,
+            15,
+            16.0
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            1,
+            14.75,
+            15,
+            16.0
+          ],
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}

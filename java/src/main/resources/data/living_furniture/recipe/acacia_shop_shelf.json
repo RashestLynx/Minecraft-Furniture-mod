@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "shop_shelf",
+  "key": {
+    "S": "minecraft:acacia_slab",
+    "C": "minecraft:chest",
+    "P": "minecraft:acacia_planks"
+  },
+  "pattern": [
+    "SSS",
+    "SCS",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:acacia_shop_shelf"
+  }
+}

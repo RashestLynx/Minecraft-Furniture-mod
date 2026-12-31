@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/menorah_item",
+  "textures": {
+    "particle": "minecraft:block/gold_block",
+    "flame": "living_furniture:block/flame",
+    "gold": "minecraft:block/gold_block",
+    "wax": "living_furniture:block/candle"
+  }
+}

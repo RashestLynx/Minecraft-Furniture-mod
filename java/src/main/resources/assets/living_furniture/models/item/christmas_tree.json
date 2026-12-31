@@ -1,0 +1,15 @@
+{
+  "parent": "living_furniture:block/template/pieces/christmas_tree_item",
+  "textures": {
+    "particle": "living_furniture:block/pine",
+    "bark": "minecraft:block/oak_log",
+    "gold": "minecraft:block/gold_block",
+    "lamp": "living_furniture:block/shade_lit",
+    "o0": "minecraft:block/red_concrete",
+    "o1": "minecraft:block/gold_block",
+    "o2": "minecraft:block/light_blue_concrete",
+    "o3": "minecraft:block/white_concrete",
+    "pine": "living_furniture:block/pine",
+    "pot": "minecraft:block/red_concrete"
+  }
+}

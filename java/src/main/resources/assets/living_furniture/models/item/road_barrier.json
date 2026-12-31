@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/road_barrier_item",
+  "textures": {
+    "particle": "minecraft:block/red_concrete",
+    "lamp": "minecraft:block/orange_concrete",
+    "red": "minecraft:block/red_concrete",
+    "white": "minecraft:block/white_concrete"
+  }
+}

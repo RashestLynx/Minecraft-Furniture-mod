@@ -1,0 +1,277 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "from": [
+        9,
+        0,
+        7
+      ],
+      "to": [
+        11,
+        20,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            0,
+            7,
+            16
+          ],
+          "texture": "#candy"
+        },
+        "south": {
+          "uv": [
+            9,
+            0,
+            11,
+            16
+          ],
+          "texture": "#candy"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#candy"
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ],
+          "texture": "#candy"
+        },
+        "up": {
+          "uv": [
+            9,
+            7,
+            11,
+            9
+          ],
+          "texture": "#candy"
+        },
+        "down": {
+          "uv": [
+            9,
+            7,
+            11,
+            9
+          ],
+          "texture": "#candy"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        20,
+        7
+      ],
+      "to": [
+        11,
+        22,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            10,
+            8,
+            12
+          ],
+          "texture": "#candy"
+        },
+        "south": {
+          "uv": [
+            8,
+            10,
+            11,
+            12
+          ],
+          "texture": "#candy"
+        },
+        "west": {
+          "uv": [
+            7,
+            10,
+            9,
+            12
+          ],
+          "texture": "#candy"
+        },
+        "east": {
+          "uv": [
+            7,
+            10,
+            9,
+            12
+          ],
+          "texture": "#candy"
+        },
+        "up": {
+          "uv": [
+            8,
+            7,
+            11,
+            9
+          ],
+          "texture": "#candy"
+        },
+        "down": {
+          "uv": [
+            8,
+            7,
+            11,
+            9
+          ],
+          "texture": "#candy"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        21,
+        7
+      ],
+      "to": [
+        9,
+        23,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            9,
+            11,
+            11
+          ],
+          "texture": "#candy"
+        },
+        "south": {
+          "uv": [
+            5,
+            9,
+            9,
+            11
+          ],
+          "texture": "#candy"
+        },
+        "west": {
+          "uv": [
+            7,
+            9,
+            9,
+            11
+          ],
+          "texture": "#candy"
+        },
+        "east": {
+          "uv": [
+            7,
+            9,
+            9,
+            11
+          ],
+          "texture": "#candy"
+        },
+        "up": {
+          "uv": [
+            5,
+            7,
+            9,
+            9
+          ],
+          "texture": "#candy"
+        },
+        "down": {
+          "uv": [
+            5,
+            7,
+            9,
+            9
+          ],
+          "texture": "#candy"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        17,
+        7
+      ],
+      "to": [
+        6,
+        22,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            10,
+            12,
+            15
+          ],
+          "texture": "#candy"
+        },
+        "south": {
+          "uv": [
+            4,
+            10,
+            6,
+            15
+          ],
+          "texture": "#candy"
+        },
+        "west": {
+          "uv": [
+            7,
+            10,
+            9,
+            15
+          ],
+          "texture": "#candy"
+        },
+        "east": {
+          "uv": [
+            7,
+            10,
+            9,
+            15
+          ],
+          "texture": "#candy"
+        },
+        "up": {
+          "uv": [
+            4,
+            7,
+            6,
+            9
+          ],
+          "texture": "#candy"
+        },
+        "down": {
+          "uv": [
+            4,
+            7,
+            6,
+            9
+          ],
+          "texture": "#candy"
+        }
+      }
+    }
+  ]
+}

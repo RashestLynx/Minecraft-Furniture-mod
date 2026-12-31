@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:happy_pumpkin"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:pumpkin"
+      }
+    ],
+    "pattern": [
+      "PT"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:pumpkin"
+      },
+      "T": {
+        "item": "minecraft:torch"
+      }
+    },
+    "result": {
+      "item": "lf:happy_pumpkin",
+      "count": 1
+    }
+  }
+}

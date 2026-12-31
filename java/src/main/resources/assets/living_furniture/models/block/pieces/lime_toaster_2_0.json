@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/toaster_2_0",
+  "textures": {
+    "particle": "minecraft:block/lime_concrete",
+    "dark": "living_furniture:block/room_black",
+    "toast": "living_furniture:block/toast"
+  }
+}

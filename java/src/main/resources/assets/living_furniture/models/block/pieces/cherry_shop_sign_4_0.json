@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/shop_sign_4_0",
+  "textures": {
+    "particle": "minecraft:block/cherry_planks",
+    "i3": "living_furniture:block/shop_icon_3"
+  }
+}

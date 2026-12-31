@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/banquet_table_1_0",
+  "textures": {
+    "particle": "minecraft:block/lime_wool",
+    "cloth": "minecraft:block/lime_wool"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "arcade_machine",
+  "key": {
+    "P": "minecraft:oak_planks",
+    "D": "minecraft:red_dye",
+    "G": "minecraft:glass",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "PDP",
+    "PGP",
+    "PRP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:red_arcade_machine"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:gray_garden_gnome"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:hardened_clay"
+      }
+    ],
+    "pattern": [
+      "D",
+      "T",
+      "T"
+    ],
+    "key": {
+      "D": {
+        "item": "minecraft:gray_dye"
+      },
+      "T": {
+        "item": "minecraft:hardened_clay"
+      }
+    },
+    "result": {
+      "item": "lf:gray_garden_gnome",
+      "count": 1
+    }
+  }
+}

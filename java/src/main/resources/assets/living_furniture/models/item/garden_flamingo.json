@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/garden_flamingo_item",
+  "textures": {
+    "particle": "minecraft:block/pink_concrete",
+    "black": "living_furniture:block/room_black",
+    "leg": "living_furniture:block/room_steel",
+    "pink": "minecraft:block/pink_concrete"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "living_furniture:block/template/pieces/vending_machine_0_0",
+  "textures": {
+    "particle": "minecraft:block/red_concrete",
+    "body": "minecraft:block/red_concrete",
+    "dark": "living_furniture:block/room_black",
+    "g1": "minecraft:block/red_concrete",
+    "g2": "minecraft:block/yellow_concrete",
+    "g3": "minecraft:block/light_blue_concrete",
+    "g4": "minecraft:block/lime_concrete"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:yellow_curtain"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:yellow_wool"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "WWW",
+      "W W"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "W": {
+        "item": "minecraft:yellow_wool"
+      }
+    },
+    "result": {
+      "item": "lf:yellow_curtain",
+      "count": 4
+    }
+  }
+}

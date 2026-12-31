@@ -1,0 +1,15 @@
+{
+  "parent": "living_furniture:block/template/pieces/fish_tank_0_0",
+  "textures": {
+    "particle": "living_furniture:block/room_black",
+    "dark": "living_furniture:block/room_black",
+    "f1": "minecraft:block/orange_wool",
+    "f2": "minecraft:block/yellow_wool",
+    "glass": "minecraft:block/glass",
+    "lamp": "living_furniture:block/shade_lit",
+    "plant": "living_furniture:block/leaf",
+    "rock": "living_furniture:block/room_steel",
+    "sand": "minecraft:block/sand",
+    "water": "living_furniture:block/deep_water"
+  }
+}

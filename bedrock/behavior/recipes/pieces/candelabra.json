@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:candelabra"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:candle"
+      }
+    ],
+    "pattern": [
+      "CCC",
+      "GGG",
+      " G "
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:candle"
+      },
+      "G": {
+        "item": "minecraft:gold_ingot"
+      }
+    },
+    "result": {
+      "item": "lf:candelabra",
+      "count": 1
+    }
+  }
+}

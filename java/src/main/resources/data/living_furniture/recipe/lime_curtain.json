@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "curtain",
+  "key": {
+    "S": "minecraft:stick",
+    "W": "minecraft:lime_wool"
+  },
+  "pattern": [
+    "SSS",
+    "WWW",
+    "W W"
+  ],
+  "result": {
+    "count": 4,
+    "id": "living_furniture:lime_curtain"
+  }
+}

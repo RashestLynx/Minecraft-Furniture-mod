@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "mailbox",
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "D": "minecraft:red_dye",
+    "C": "minecraft:chest",
+    "F": "minecraft:oak_fence"
+  },
+  "pattern": [
+    "IDI",
+    "ICI",
+    " F "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:red_mailbox"
+  }
+}

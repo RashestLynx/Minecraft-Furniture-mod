@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/microwave_item",
+  "textures": {
+    "particle": "living_furniture:block/room_steel",
+    "black": "living_furniture:block/room_black",
+    "green": "minecraft:block/lime_wool",
+    "steel": "living_furniture:block/room_steel",
+    "white": "living_furniture:block/room_white"
+  }
+}

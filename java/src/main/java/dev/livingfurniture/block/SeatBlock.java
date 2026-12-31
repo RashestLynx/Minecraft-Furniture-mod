@@ -23,10 +23,13 @@ public abstract class SeatBlock extends HorizontalDirectionalBlock {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		return sitDown(level, pos, player, height, s.getValue(FACING));
+	}
+
+	protected static InteractionResult sitDown(Level level, BlockPos pos, Player player, double height, Direction f) {
 		if (player.isSecondaryUseActive() || player.isPassenger()) return InteractionResult.PASS;
 		if (level.isClientSide()) return InteractionResult.SUCCESS;
 		if (!level.getEntitiesOfClass(SeatEntity.class, new AABB(pos)).isEmpty()) return InteractionResult.PASS;
-		Direction f = s.getValue(FACING);
 		SeatEntity seat = new SeatEntity(ModBlocks.SEAT, level);
 		// A little toward the front, away from the back.
 		seat.setPos(pos.getX() + 0.5 + f.getStepX() * 0.1, pos.getY() + height, pos.getZ() + 0.5 + f.getStepZ() * 0.1);

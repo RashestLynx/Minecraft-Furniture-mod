@@ -1,0 +1,15 @@
+{
+  "parent": "living_furniture:block/template/pieces/vending_machine_item",
+  "textures": {
+    "particle": "minecraft:block/red_concrete",
+    "body": "minecraft:block/red_concrete",
+    "dark": "living_furniture:block/room_black",
+    "digits": "living_furniture:block/digits",
+    "g1": "minecraft:block/red_concrete",
+    "g2": "minecraft:block/yellow_concrete",
+    "g3": "minecraft:block/light_blue_concrete",
+    "g4": "minecraft:block/lime_concrete",
+    "lamp": "living_furniture:block/shade_lit",
+    "steel": "living_furniture:block/room_steel"
+  }
+}

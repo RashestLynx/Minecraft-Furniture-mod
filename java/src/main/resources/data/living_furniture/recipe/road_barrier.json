@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "road_barrier",
+  "key": {
+    "R": "minecraft:red_dye",
+    "W": "minecraft:oak_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "RWR",
+    "S S"
+  ],
+  "result": {
+    "count": 2,
+    "id": "living_furniture:road_barrier"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:light_blue_gaming_chair"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:light_blue_wool"
+      }
+    ],
+    "pattern": [
+      "W  ",
+      "WWL",
+      "III"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:light_blue_wool"
+      },
+      "L": {
+        "item": "minecraft:leather"
+      },
+      "I": {
+        "item": "minecraft:iron_nugget"
+      }
+    },
+    "result": {
+      "item": "lf:light_blue_gaming_chair",
+      "count": 1
+    }
+  }
+}

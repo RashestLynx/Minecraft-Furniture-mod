@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/potted_bonsai_0_0",
+  "textures": {
+    "particle": "living_furniture:block/leaf",
+    "bark": "minecraft:block/oak_log",
+    "glaze": "living_furniture:block/room_b_blue",
+    "leaf": "living_furniture:block/leaf",
+    "soil": "minecraft:block/dirt"
+  }
+}

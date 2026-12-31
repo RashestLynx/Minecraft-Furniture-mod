@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/cutting_board_item",
+  "textures": {
+    "particle": "minecraft:block/birch_planks",
+    "bread": "living_furniture:block/toast",
+    "dark": "living_furniture:block/room_black",
+    "steel": "living_furniture:block/room_steel",
+    "wood": "minecraft:block/birch_planks"
+  }
+}

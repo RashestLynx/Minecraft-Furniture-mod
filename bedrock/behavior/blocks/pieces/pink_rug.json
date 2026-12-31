@@ -1,0 +1,102 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:pink_rug",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "lf:north": [
+          false,
+          true
+        ],
+        "lf:east": [
+          false,
+          true
+        ],
+        "lf:south": [
+          false,
+          true
+        ],
+        "lf:west": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.lf.rug_0",
+        "bone_visibility": {
+          "p1": "q.block_state('lf:north') == false",
+          "p2": "q.block_state('lf:south') == false",
+          "p3": "q.block_state('lf:west') == false",
+          "p4": "q.block_state('lf:east') == false",
+          "p5": "q.block_state('lf:north') == false && q.block_state('lf:west') == false",
+          "p6": "q.block_state('lf:north') == false && q.block_state('lf:west') == true",
+          "p7": "q.block_state('lf:north') == true && q.block_state('lf:west') == false",
+          "p8": "q.block_state('lf:north') == false && q.block_state('lf:east') == false",
+          "p9": "q.block_state('lf:north') == false && q.block_state('lf:east') == true",
+          "p10": "q.block_state('lf:north') == true && q.block_state('lf:east') == false",
+          "p11": "q.block_state('lf:south') == false && q.block_state('lf:west') == false",
+          "p12": "q.block_state('lf:south') == false && q.block_state('lf:west') == true",
+          "p13": "q.block_state('lf:south') == true && q.block_state('lf:west') == false",
+          "p14": "q.block_state('lf:south') == false && q.block_state('lf:east') == false",
+          "p15": "q.block_state('lf:south') == false && q.block_state('lf:east') == true",
+          "p16": "q.block_state('lf:south') == true && q.block_state('lf:east') == false"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_wool_pink",
+          "render_method": "opaque"
+        },
+        "line": {
+          "texture": "lf_wool_white",
+          "render_method": "opaque"
+        },
+        "wool": {
+          "texture": "lf_wool_pink",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          1.05,
+          16
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          1.05,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "lf:piece": {}
+    }
+  }
+}

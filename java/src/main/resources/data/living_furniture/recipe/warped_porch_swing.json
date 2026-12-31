@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "porch_swing",
+  "key": {
+    "P": "minecraft:warped_planks",
+    "S": "minecraft:string",
+    "L": "minecraft:warped_slab"
+  },
+  "pattern": [
+    "PPP",
+    "S S",
+    "PLP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:warped_porch_swing"
+  }
+}

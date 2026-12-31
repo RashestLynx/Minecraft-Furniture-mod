@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/road_sign_0_1",
+  "textures": {
+    "particle": "living_furniture:block/room_steel",
+    "steel": "living_furniture:block/room_steel"
+  }
+}

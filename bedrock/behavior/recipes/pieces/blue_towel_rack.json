@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:blue_towel_rack"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:blue_wool"
+      }
+    ],
+    "pattern": [
+      "III",
+      "W W"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_nugget"
+      },
+      "W": {
+        "item": "minecraft:blue_wool"
+      }
+    },
+    "result": {
+      "item": "lf:blue_towel_rack",
+      "count": 1
+    }
+  }
+}

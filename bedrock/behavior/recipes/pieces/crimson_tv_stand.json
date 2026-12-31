@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:crimson_tv_stand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:crimson_planks"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "PCP"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:crimson_slab"
+      },
+      "P": {
+        "item": "minecraft:crimson_planks"
+      },
+      "C": {
+        "item": "minecraft:chest"
+      }
+    },
+    "result": {
+      "item": "lf:crimson_tv_stand",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "living_furniture:block/template/pieces/arcade_machine_0_0",
+  "textures": {
+    "particle": "minecraft:block/blue_concrete",
+    "blue": "minecraft:block/blue_concrete",
+    "body": "minecraft:block/blue_concrete",
+    "dark": "living_furniture:block/room_black",
+    "red": "minecraft:block/red_concrete",
+    "stick": "living_furniture:block/room_steel",
+    "yellow": "minecraft:block/yellow_concrete"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:spruce_shop_shelf"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:spruce_planks"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "SCS",
+      "PPP"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:spruce_slab"
+      },
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "P": {
+        "item": "minecraft:spruce_planks"
+      }
+    },
+    "result": {
+      "item": "lf:spruce_shop_shelf",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:potted_snake_plant"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:flower_pot"
+      }
+    ],
+    "pattern": [
+      "L",
+      "S",
+      "F"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:bamboo"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "F": {
+        "item": "minecraft:flower_pot"
+      }
+    },
+    "result": {
+      "item": "lf:potted_snake_plant",
+      "count": 1
+    }
+  }
+}

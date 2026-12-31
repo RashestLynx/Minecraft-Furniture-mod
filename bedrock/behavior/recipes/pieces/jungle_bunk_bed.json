@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:jungle_bunk_bed"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:jungle_planks"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      "PLP",
+      "WWW"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:white_wool"
+      },
+      "P": {
+        "item": "minecraft:jungle_planks"
+      },
+      "L": {
+        "item": "minecraft:ladder"
+      }
+    },
+    "result": {
+      "item": "lf:jungle_bunk_bed",
+      "count": 1
+    }
+  }
+}

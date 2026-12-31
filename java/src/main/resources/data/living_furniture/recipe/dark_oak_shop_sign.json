@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "shop_sign",
+  "key": {
+    "P": "minecraft:dark_oak_planks",
+    "I": "minecraft:ink_sac",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "PPP",
+    "PIP",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:dark_oak_shop_sign"
+  }
+}

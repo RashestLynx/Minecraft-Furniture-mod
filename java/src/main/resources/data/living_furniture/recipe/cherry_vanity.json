@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "vanity",
+  "key": {
+    "P": "minecraft:cherry_planks",
+    "G": "minecraft:glass_pane",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "PGP",
+    "PPP",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:cherry_vanity"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_0_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_1_0"
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_1_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_1_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_1_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_2_0"
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_2_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_2_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_2_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_3_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_3_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_3_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_3_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_4_0"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_4_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_4_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/quartz_fireplace_4_0",
+        "y": 270
+      }
+    }
+  ]
+}

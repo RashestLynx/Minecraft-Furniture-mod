@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:green_towel_rack"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:green_wool"
+      }
+    ],
+    "pattern": [
+      "III",
+      "W W"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_nugget"
+      },
+      "W": {
+        "item": "minecraft:green_wool"
+      }
+    },
+    "result": {
+      "item": "lf:green_towel_rack",
+      "count": 1
+    }
+  }
+}

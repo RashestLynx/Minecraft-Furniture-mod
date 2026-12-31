@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "tv_stand",
+  "key": {
+    "S": "minecraft:dark_oak_slab",
+    "P": "minecraft:dark_oak_planks",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "SSS",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:dark_oak_tv_stand"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/piano_stool_item",
+  "textures": {
+    "particle": "living_furniture:block/room_black",
+    "wood": "living_furniture:block/room_black",
+    "wool": "minecraft:block/red_wool"
+  }
+}

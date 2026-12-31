@@ -3,6 +3,7 @@ anywhere: python3 tools/patio.py. It writes its own files and adds to the shared
 import json
 from pathlib import Path
 from PIL import Image
+from art import ART, outlined
 from shapes import F, whole, java, bedrock, used, draw, panel, legs, HEX
 
 ROOT = Path(__file__).resolve().parent.parent; ID = 'living_furniture'
@@ -24,18 +25,7 @@ def png(im, *ps):
 
 
 # ================================================================ pictures
-wicker = panel('b08a55', n=5)
-for y in range(16):
-    for x in range(16):
-        over = (x // 2 + y // 2) % 2
-        c = HEX('c39c63' if over else '94703f'); n = (x * 7 + y * 5) % 9 - 4
-        if (x if over else y) % 2 == 1: c = tuple(v - 16 for v in c)
-        wicker.putpixel((x, y), tuple(max(0, min(255, v + n)) for v in c))
-top = panel('8b7a63', n=4)
-for y in range(16):
-    for x in range(16):
-        if y % 4 == 3: top.putpixel((x, y), HEX('5f523f'))
-OWN = {'wicker': wicker, 'patio_top': top}
+OWN = {n: ART[n] for n in ('wicker', 'patio_top')}
 for n, im in OWN.items(): png(im, A/f'textures/block/{n}.png', R/f'textures/blocks/lf_{n}.png')
 
 PAL = {'.': None, 'o': '3a1a10', 'r': '7a2f18', 'R': '9c4322', 'h': 'c8693a', 'b': 'efe6d0', 'B': 'cfc3a6', 's': '8a6a3c', 'S': 'b08d55', 'm': '8b4a2b', 'M': 'a9603a', 'c': '8d1d3c', 'C': 'b03355',
@@ -95,7 +85,7 @@ for n, art in DISHES.items():
         assert len(row) == 16, (n, y, len(row))
         for x, c in enumerate(row):
             if PAL[c]: im.putpixel((x, y), HEX(PAL[c]) + (255,))
-    png(im, A/f'textures/item/{n}.png', R/f'textures/items/lf_{n}.png')
+    im = im if n == 'kebab' else outlined(im); png(im, A/f'textures/item/{n}.png', R/f'textures/items/lf_{n}.png')
 
 # ================================================================ shapes. Everything faces north, the front is at z = 0.
 GARDEN = [F((1,0,2),(3,10,4),'wood'),F((13,0,2),(15,10,4),'wood'),F((1,0,12),(3,10,14),'wood'),F((13,0,12),(15,10,14),'wood'),

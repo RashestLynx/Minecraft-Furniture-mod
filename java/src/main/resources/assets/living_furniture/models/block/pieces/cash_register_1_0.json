@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/cash_register_1_0",
+  "textures": {
+    "particle": "living_furniture:block/room_grill",
+    "dark": "living_furniture:block/room_grill",
+    "steel": "living_furniture:block/room_steel"
+  }
+}

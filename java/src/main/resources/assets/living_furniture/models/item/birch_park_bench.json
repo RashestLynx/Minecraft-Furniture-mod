@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/park_bench_item",
+  "textures": {
+    "particle": "minecraft:block/birch_planks",
+    "metal": "living_furniture:block/room_grill",
+    "wood": "minecraft:block/birch_planks"
+  }
+}

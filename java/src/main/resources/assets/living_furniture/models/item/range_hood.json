@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/range_hood_item",
+  "textures": {
+    "particle": "living_furniture:block/room_steel",
+    "dark": "living_furniture:block/room_grill",
+    "steel": "living_furniture:block/room_steel"
+  }
+}

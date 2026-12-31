@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "pumpkin",
+  "key": {
+    "P": "minecraft:pumpkin",
+    "T": "minecraft:torch"
+  },
+  "pattern": [
+    "PT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:happy_pumpkin"
+  }
+}

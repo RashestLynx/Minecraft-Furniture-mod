@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "banquet_table",
+  "key": {
+    "W": "minecraft:gray_wool",
+    "P": "minecraft:dark_oak_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "WWW",
+    "PPP",
+    "S S"
+  ],
+  "result": {
+    "count": 2,
+    "id": "living_furniture:gray_banquet_table"
+  }
+}

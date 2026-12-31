@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/porch_swing_0_2",
+  "textures": {
+    "particle": "minecraft:block/cherry_planks",
+    "metal": "living_furniture:block/fridge_handle",
+    "wood": "minecraft:block/cherry_planks"
+  }
+}

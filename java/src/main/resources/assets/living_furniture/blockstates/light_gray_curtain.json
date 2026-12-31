@@ -1,0 +1,403 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "up": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_0_0"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "left": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_1_0"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "left": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_1_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "left": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_1_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "left": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_1_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "right": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_2_0"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "right": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_2_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "right": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_2_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "right": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_2_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_3_0"
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_3_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_3_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_3_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_4_0"
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_4_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_4_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_4_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "left": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_5_0"
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "left": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_5_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "left": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_5_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "left": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_5_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "right": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_6_0"
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "right": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_6_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "right": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_6_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "right": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_6_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "true",
+        "left": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_7_0"
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "true",
+        "left": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_7_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "true",
+        "left": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_7_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "true",
+        "left": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_7_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "true",
+        "right": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_8_0"
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "true",
+        "right": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_8_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "true",
+        "right": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_8_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "true",
+        "right": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/light_gray_curtain_8_0",
+        "y": 270
+      }
+    }
+  ]
+}

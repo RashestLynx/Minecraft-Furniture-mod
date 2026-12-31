@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:light_blue_framed_bed"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:light_blue_wool"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "WWW",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:spruce_planks"
+      },
+      "W": {
+        "item": "minecraft:light_blue_wool"
+      }
+    },
+    "result": {
+      "item": "lf:light_blue_framed_bed",
+      "count": 1
+    }
+  }
+}

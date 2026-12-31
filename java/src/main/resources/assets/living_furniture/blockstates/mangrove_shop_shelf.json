@@ -1,0 +1,254 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_0_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_0_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_0_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_0_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_0_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_1_0"
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_1_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_1_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_1_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_1_1"
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_1_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_1_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_1_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_2_0"
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_2_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_2_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_2_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_2_1"
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_2_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_2_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "right": "false",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_shop_shelf_2_1",
+        "y": 270
+      }
+    }
+  ]
+}

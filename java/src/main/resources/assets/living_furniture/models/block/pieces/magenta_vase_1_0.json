@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/vase_1_0",
+  "textures": {
+    "particle": "minecraft:block/magenta_concrete",
+    "poppy": "minecraft:block/poppy"
+  }
+}

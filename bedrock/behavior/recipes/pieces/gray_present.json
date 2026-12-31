@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:gray_present"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:paper"
+      }
+    ],
+    "pattern": [
+      "PSP",
+      "PDP",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:paper"
+      },
+      "S": {
+        "item": "minecraft:string"
+      },
+      "D": {
+        "item": "minecraft:gray_dye"
+      }
+    },
+    "result": {
+      "item": "lf:gray_present",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:cyan_present"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:paper"
+      }
+    ],
+    "pattern": [
+      "PSP",
+      "PDP",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:paper"
+      },
+      "S": {
+        "item": "minecraft:string"
+      },
+      "D": {
+        "item": "minecraft:cyan_dye"
+      }
+    },
+    "result": {
+      "item": "lf:cyan_present",
+      "count": 2
+    }
+  }
+}

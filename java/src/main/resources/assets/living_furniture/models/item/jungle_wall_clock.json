@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/wall_clock_item",
+  "textures": {
+    "particle": "minecraft:block/jungle_planks",
+    "c10": "living_furniture:block/clock_10",
+    "wood": "minecraft:block/jungle_planks"
+  }
+}

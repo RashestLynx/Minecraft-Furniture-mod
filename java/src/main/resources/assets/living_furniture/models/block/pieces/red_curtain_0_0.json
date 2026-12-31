@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/curtain_0_0",
+  "textures": {
+    "particle": "minecraft:block/red_wool",
+    "rod": "living_furniture:block/fridge_handle"
+  }
+}

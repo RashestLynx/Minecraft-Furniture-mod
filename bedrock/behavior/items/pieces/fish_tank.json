@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lf:fish_tank",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lf_fish_tank",
+      "minecraft:display_name": {
+        "value": "tile.lf:fish_tank.name"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:block_placer": {
+        "block": "lf:fish_tank",
+        "replace_block_item": true
+      }
+    }
+  }
+}

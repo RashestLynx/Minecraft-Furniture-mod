@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:dark_oak_porch_swing"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:dark_oak_planks"
+      }
+    ],
+    "pattern": [
+      "PPP",
+      "S S",
+      "PLP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:dark_oak_planks"
+      },
+      "S": {
+        "item": "minecraft:string"
+      },
+      "L": {
+        "item": "minecraft:dark_oak_slab"
+      }
+    },
+    "result": {
+      "item": "lf:dark_oak_porch_swing",
+      "count": 1
+    }
+  }
+}

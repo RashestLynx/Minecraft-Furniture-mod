@@ -1,0 +1,254 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_0_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_0_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_0_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_0_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_0_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_1_0"
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_1_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_1_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_1_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_1_1"
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_1_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_1_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_1_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_2_0"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_2_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_2_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_2_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_2_1"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_2_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_2_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/mangrove_computer_desk_2_1",
+        "y": 270
+      }
+    }
+  ]
+}

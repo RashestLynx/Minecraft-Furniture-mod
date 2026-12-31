@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "vending_machine",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "D": "minecraft:red_dye",
+    "G": "minecraft:glass",
+    "C": "minecraft:chest",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "IDI",
+    "GCG",
+    "IRI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:red_vending_machine"
+  }
+}

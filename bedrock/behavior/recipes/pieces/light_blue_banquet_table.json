@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:light_blue_banquet_table"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:light_blue_wool"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      "PPP",
+      "S S"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:light_blue_wool"
+      },
+      "P": {
+        "item": "minecraft:dark_oak_planks"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "lf:light_blue_banquet_table",
+      "count": 2
+    }
+  }
+}

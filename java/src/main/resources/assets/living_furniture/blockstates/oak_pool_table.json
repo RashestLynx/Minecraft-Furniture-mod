@@ -1,0 +1,1098 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_0_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_0"
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "north",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_2"
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "east",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "south",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "west",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "north",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_3"
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "east",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "south",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "west",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "north",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_5"
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "east",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "south",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "west",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_1_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "north",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_2"
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "east",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "south",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "west",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "north",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_4"
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "east",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "south",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "west",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "north",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_5"
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "east",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "south",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "west",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_2_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_0"
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "north",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_2"
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "east",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "south",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "west",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "north",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_3"
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "east",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "south",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "west",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "north",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_4"
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "east",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "south",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "west",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "north",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_5"
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "east",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "south",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "west",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_3_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_0"
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "north",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_2"
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "east",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "south",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "west",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "north",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_3"
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "east",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "south",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "west",
+        "part": "3"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "north",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_4"
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "east",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "south",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "west",
+        "part": "4"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "north",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_5"
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "east",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "south",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "west",
+        "part": "5"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_pool_table_4_5",
+        "y": 270
+      }
+    }
+  ]
+}

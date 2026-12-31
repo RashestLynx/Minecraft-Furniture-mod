@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "vase",
+  "key": {
+    "T": "minecraft:pink_terracotta"
+  },
+  "pattern": [
+    "T T",
+    "T T",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:pink_vase"
+  }
+}

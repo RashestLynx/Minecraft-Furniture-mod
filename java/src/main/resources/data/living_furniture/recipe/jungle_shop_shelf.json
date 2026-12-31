@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "shop_shelf",
+  "key": {
+    "S": "minecraft:jungle_slab",
+    "C": "minecraft:chest",
+    "P": "minecraft:jungle_planks"
+  },
+  "pattern": [
+    "SSS",
+    "SCS",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:jungle_shop_shelf"
+  }
+}

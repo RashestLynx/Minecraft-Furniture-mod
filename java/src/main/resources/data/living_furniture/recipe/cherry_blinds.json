@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "blinds",
+  "key": {
+    "L": "minecraft:cherry_slab",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "TTT",
+    "LLL",
+    "LLL"
+  ],
+  "result": {
+    "count": 4,
+    "id": "living_furniture:cherry_blinds"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/picture_frame_7_0",
+  "textures": {
+    "particle": "minecraft:block/acacia_planks",
+    "p6": "living_furniture:block/picture_6"
+  }
+}

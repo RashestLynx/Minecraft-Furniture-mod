@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lf:mangrove_hot_tub",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lf_mangrove_hot_tub",
+      "minecraft:display_name": {
+        "value": "tile.lf:mangrove_hot_tub.name"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:block_placer": {
+        "block": "lf:mangrove_hot_tub",
+        "replace_block_item": true
+      }
+    }
+  }
+}

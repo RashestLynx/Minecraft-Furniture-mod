@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:purple_hammock"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:purple_wool"
+      }
+    ],
+    "pattern": [
+      "S S",
+      "WWW",
+      "L L"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:string"
+      },
+      "W": {
+        "item": "minecraft:purple_wool"
+      },
+      "L": {
+        "item": "minecraft:spruce_log"
+      }
+    },
+    "result": {
+      "item": "lf:purple_hammock",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lf:magenta_hammock",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lf_magenta_hammock",
+      "minecraft:display_name": {
+        "value": "tile.lf:magenta_hammock.name"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:block_placer": {
+        "block": "lf:magenta_hammock",
+        "replace_block_item": true
+      }
+    }
+  }
+}

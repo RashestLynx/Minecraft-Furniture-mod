@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "globe",
+  "key": {
+    "M": "minecraft:paper",
+    "G": "minecraft:gold_nugget",
+    "P": "minecraft:dark_oak_slab"
+  },
+  "pattern": [
+    " M ",
+    "GMG",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:globe"
+  }
+}

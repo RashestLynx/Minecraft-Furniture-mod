@@ -1,4 +1,5 @@
 import { world, system, BlockPermutation } from "@minecraft/server";
+import { pieceOf } from "./decor.js";
 
 /** Chairs and couches. Nobody can sit on a block, so a click puts an unseen seat there and the player on it. */
 const SEAT = "lf:seat", FACING = "minecraft:cardinal_direction";
@@ -14,21 +15,26 @@ const riders = (seat) => seat.getComponent("minecraft:rideable")?.getRiders() ??
 
 export function register(registry) {
   registry.registerCustomComponent("lf:sit", {
-    onPlayerInteract({ block, player, dimension }, { params }) {
+    onPlayerInteract({ block, player }, { params }) {
       if (!player) return;
       // One click does one thing: whoever holds a dye colors the couch and does not sit down.
       if (DYED.test(block.typeId) && dye(player)) return color(block, player);
-      if (player.isSneaking || player.getComponent("minecraft:riding")) return;
-      const { x, y, z } = block;
-      const taken = dimension.getEntities({ type: SEAT, location: { x: x + 0.5, y: y + 0.5, z: z + 0.5 }, maxDistance: 0.6 });
-      if (taken.some((s) => riders(s).length)) return;
-      for (const s of taken) s.remove();
-      const [dx, dz, yaw] = FORWARD[block.permutation.getState(FACING)] ?? FORWARD.north;
-      const seat = dimension.spawnEntity(SEAT, { x: x + 0.5 + dx * 0.1, y: y + params.height / 16, z: z + 0.5 + dz * 0.1 });
-      seat.setRotation({ x: 0, y: yaw });
-      if (!seat.getComponent("minecraft:rideable")?.addRider(player)) seat.remove();
+      sit(block, player, params.height, block.permutation.getState(FACING));
     },
   });
+}
+
+/** Puts somebody on this block, so many pixels high and looking that way. */
+export function sit(block, player, height, way) {
+  if (player.isSneaking || player.getComponent("minecraft:riding")) return;
+  const { x, y, z, dimension } = block;
+  const taken = dimension.getEntities({ type: SEAT, location: { x: x + 0.5, y: y + 0.5, z: z + 0.5 }, maxDistance: 0.6 });
+  if (taken.some((s) => riders(s).length)) return;
+  for (const s of taken) s.remove();
+  const [dx, dz, yaw] = FORWARD[way] ?? FORWARD.north;
+  const seat = dimension.spawnEntity(SEAT, { x: x + 0.5 + dx * 0.1, y: y + height / 16, z: z + 0.5 + dz * 0.1 });
+  seat.setRotation({ x: 0, y: yaw });
+  if (!seat.getComponent("minecraft:rideable")?.addRider(player)) seat.remove();
 }
 
 /** A click with a dye colors a couch, an armchair or the cushion of a patio chair. */
@@ -54,7 +60,7 @@ export function tick() {
       } catch (e) {
         continue;
       }
-      if (!riders(seat).length || (on && !SIT_ON.test(on.typeId))) seat.remove();
+      if (!riders(seat).length || (on && !SIT_ON.test(on.typeId) && !pieceOf(on.typeId)?.sits)) seat.remove();
     }
   }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "colorful_string_lights",
+  "key": {
+    "S": "minecraft:string",
+    "G": "minecraft:redstone"
+  },
+  "pattern": [
+    "SSS",
+    "GGG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "living_furniture:colorful_string_lights"
+  }
+}

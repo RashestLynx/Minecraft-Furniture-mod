@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/pumpkin_0_0",
+  "textures": {
+    "particle": "minecraft:block/pumpkin_side",
+    "side": "minecraft:block/pumpkin_side",
+    "stem": "minecraft:block/oak_log",
+    "top": "minecraft:block/pumpkin_top"
+  }
+}

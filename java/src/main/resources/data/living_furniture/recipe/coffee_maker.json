@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "coffee_maker",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "C": "minecraft:cocoa_beans"
+  },
+  "pattern": [
+    "III",
+    "IRC",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:coffee_maker"
+  }
+}

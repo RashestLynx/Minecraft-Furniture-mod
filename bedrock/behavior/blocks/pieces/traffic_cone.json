@@ -1,0 +1,60 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:traffic_cone",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.lf.traffic_cone_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lfv_concrete_orange",
+          "render_method": "opaque"
+        },
+        "orange": {
+          "texture": "lfv_concrete_orange",
+          "render_method": "opaque"
+        },
+        "white": {
+          "texture": "lfv_concrete_white",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          14,
+          10
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          14,
+          10
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "lf:piece": {}
+    }
+  }
+}

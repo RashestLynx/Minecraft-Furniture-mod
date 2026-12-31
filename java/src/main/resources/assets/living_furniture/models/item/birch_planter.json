@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/planter_item",
+  "textures": {
+    "particle": "minecraft:block/birch_planks",
+    "oxeye_daisy": "minecraft:block/oxeye_daisy",
+    "poppy": "minecraft:block/poppy",
+    "soil": "minecraft:block/dirt",
+    "wood": "minecraft:block/birch_planks"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:dark_oak_picnic_table"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:dark_oak_slab"
+      }
+    ],
+    "pattern": [
+      "PPP",
+      "S S",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:dark_oak_slab"
+      },
+      "S": {
+        "item": "minecraft:dark_oak_planks"
+      }
+    },
+    "result": {
+      "item": "lf:dark_oak_picnic_table",
+      "count": 1
+    }
+  }
+}

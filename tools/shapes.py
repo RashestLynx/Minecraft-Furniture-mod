@@ -170,19 +170,19 @@ def moved(boxes, dx=0, dy=0, dz=0, turn=0):
     return out
 
 
-def draw(boxes, T, yaw=-32, pitch=22, size=(420, 560), scale=13, mid=(8, 16, 6)):
+def draw(boxes, T, yaw=-32, pitch=22, size=(420, 560), scale=13, mid=(8, 16, 6), sharp=False):
     """Plain z-buffered picture, seen from the front."""
-    S = 2; W, H = size[0]*S, size[1]*S; img = np.zeros((H, W, 4), np.uint8); zb = np.full((H, W), 1e9); sc = scale*S
+    S = 4 if sharp else 2; W, H = size[0]*S, size[1]*S; img = np.zeros((H, W, 4), np.uint8); zb = np.full((H, W), 1e9); sc = scale*S
     cy, sy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw)); cp, sp = math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
     def P(p):
         x, y, z = (p[i] - mid[i] for i in range(3)); x = -x  # looking south, east is on the left
         X = x*cy + z*sy; Z = -x*sy + z*cy
         return np.array([W/2 + X*sc, H/2 - (y*cp + Z*sp)*sc, Z*cp - y*sp])
-    light = {'up': 1, 'down': .55, 'north': .9, 'south': .8, 'west': .7, 'east': .7}
+    light = {'up': 1, 'down': .5, 'north': .8, 'south': .8, 'west': .6, 'east': .6}
     for a, b, t, k, cut in boxes:
         for f, (i, j) in FACES.items():
             if cut.get(f): continue
-            ax = 3 - i - j; c = [0, 0, 0]; c[ax] = (a if f in ('north', 'west', 'down') else b)[ax]; u0, v0, w, h = uv(a, b, f)
+            ax = 3 - i - j; c = [0, 0, 0]; c[ax] = (a if f in ('north', 'west', 'down') else b)[ax]; u0, v0, w, h = k.get('uv', {}).get(f) or uv(a, b, f)
             def corner(s, r):
                 q = list(c); du = 1 - s if f in ('north', 'east') else s
                 q[i] = a[i] + (b[i]-a[i])*du; q[j] = (b[1] - (b[1]-a[1])*r) if j == 1 else a[j] + (b[j]-a[j])*r
@@ -194,7 +194,11 @@ def draw(boxes, T, yaw=-32, pitch=22, size=(420, 560), scale=13, mid=(8, 16, 6))
             yy, xx = np.mgrid[y0:y1+1, x0:x1+1]; rx, ry = xx+.5-o[0], yy+.5-o[1]
             s = (rx*d2[1] - ry*d2[0])/det; r = (ry*d1[0] - rx*d1[1])/det; z = o[2] + s*d1[2] + r*d2[2]
             ok = (s >= 0) & (s <= 1) & (r >= 0) & (r <= 1) & (z < zb[y0:y1+1, x0:x1+1] - 1e-6)
-            tex = np.array(T[k.get(f, t)].convert('RGB')); tu = np.clip((u0+s*w).astype(int), 0, 15); tv = np.clip((v0+r*h).astype(int), 0, 15)
+            full = np.array(T[k.get(f, t)].convert('RGBA')); m = full.shape[0] / 16; tu = np.clip(((u0+s*w)*m).astype(int), 0, full.shape[1]-1); tv = np.clip(((v0+r*h)*m).astype(int), 0, full.shape[0]-1)
+            tex = full[..., :3]; ok &= full[tv, tu, 3] > 100
             col = np.concatenate([(tex[tv, tu]*light[f]).astype(np.uint8), np.full(s.shape+(1,), 255, np.uint8)], -1)
             zb[y0:y1+1, x0:x1+1][ok] = z[ok]; img[y0:y1+1, x0:x1+1][ok] = col[ok]
-    return Image.fromarray(img).resize(size, Image.LANCZOS)
+    if not sharp: return Image.fromarray(img).resize(size, Image.LANCZOS)
+    # Hard pixels, as in the inventory; what is thinner than a pixel still gets one.
+    b = img.reshape(size[1], S, size[0], S, 4).swapaxes(1, 2).reshape(size[1], size[0], S*S, 4); on = b[..., 3] > 0; mid = np.array([5, 6, 9, 10, 1, 2, 4, 7, 8, 11, 13, 14, 0, 3, 12, 15]); first = mid[on[..., mid].argmax(-1)]
+    out = np.take_along_axis(b, first[..., None, None], 2)[:, :, 0]; out[on.sum(-1) < 3] = 0; return Image.fromarray(out)

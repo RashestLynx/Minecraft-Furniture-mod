@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:pale_oak_crib"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:pale_oak_planks"
+      }
+    ],
+    "pattern": [
+      "S S",
+      "SWS",
+      "PPP"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "W": {
+        "item": "minecraft:white_wool"
+      },
+      "P": {
+        "item": "minecraft:pale_oak_planks"
+      }
+    },
+    "result": {
+      "item": "lf:pale_oak_crib",
+      "count": 1
+    }
+  }
+}

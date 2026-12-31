@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:dartboard"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:target"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      "WTW",
+      "WWW"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:dark_oak_planks"
+      },
+      "T": {
+        "item": "minecraft:target"
+      }
+    },
+    "result": {
+      "item": "lf:dartboard",
+      "count": 1
+    }
+  }
+}

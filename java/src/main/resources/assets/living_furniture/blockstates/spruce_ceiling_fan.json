@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_ceiling_fan_0_0"
+      }
+    },
+    {
+      "when": {
+        "lit": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_ceiling_fan_1_0"
+      }
+    },
+    {
+      "when": {
+        "lit": "true"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/spruce_ceiling_fan_2_0"
+      }
+    }
+  ]
+}

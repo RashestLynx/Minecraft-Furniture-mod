@@ -1,0 +1,362 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:crimson_pool_table",
+      "menu_category": {
+        "category": "none"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "lf:pick": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lf:part": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.lf.pool_table_0",
+        "bone_visibility": {
+          "p1": "q.block_state('lf:pick') == 0",
+          "p3": "q.block_state('lf:pick') == 2",
+          "p4": "q.block_state('lf:pick') == 3"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_wood_crimson",
+          "render_method": "opaque"
+        },
+        "b0": {
+          "texture": "lfv_concrete_white",
+          "render_method": "opaque"
+        },
+        "b1": {
+          "texture": "lfv_concrete_yellow",
+          "render_method": "opaque"
+        },
+        "b2": {
+          "texture": "lfv_concrete_blue",
+          "render_method": "opaque"
+        },
+        "b3": {
+          "texture": "lfv_concrete_red",
+          "render_method": "opaque"
+        },
+        "b4": {
+          "texture": "lfv_concrete_purple",
+          "render_method": "opaque"
+        },
+        "b5": {
+          "texture": "lfv_concrete_orange",
+          "render_method": "opaque"
+        },
+        "b6": {
+          "texture": "lfv_concrete_black",
+          "render_method": "opaque"
+        },
+        "black": {
+          "texture": "lf_room_black",
+          "render_method": "opaque"
+        },
+        "cue": {
+          "texture": "lf_wood_birch",
+          "render_method": "opaque"
+        },
+        "felt": {
+          "texture": "lf_felt",
+          "render_method": "opaque"
+        },
+        "wood": {
+          "texture": "lf_wood_crimson",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          14,
+          16
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          14,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": false,
+      "lf:piece": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('lf:part') == 1",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.lf.pool_table_1",
+            "bone_visibility": {
+              "p2": "q.block_state('lf:pick') == 1",
+              "p3": "q.block_state('lf:pick') == 2",
+              "p4": "q.block_state('lf:pick') == 3"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lf:part') == 2",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.lf.pool_table_2",
+            "bone_visibility": {
+              "p1": "q.block_state('lf:pick') == 0",
+              "p2": "q.block_state('lf:pick') == 1",
+              "p3": "q.block_state('lf:pick') == 2",
+              "p4": "q.block_state('lf:pick') == 3"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lf:part') == 3",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.lf.pool_table_3",
+            "bone_visibility": {
+              "p1": "q.block_state('lf:pick') == 0",
+              "p3": "q.block_state('lf:pick') == 2",
+              "p4": "q.block_state('lf:pick') == 3"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lf:part') == 4",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.lf.pool_table_4",
+            "bone_visibility": {
+              "p2": "q.block_state('lf:pick') == 1",
+              "p3": "q.block_state('lf:pick') == 2",
+              "p4": "q.block_state('lf:pick') == 3"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lf:part') == 5",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.lf.pool_table_5",
+            "bone_visibility": {
+              "p1": "q.block_state('lf:pick') == 0",
+              "p2": "q.block_state('lf:pick') == 1",
+              "p3": "q.block_state('lf:pick') == 2",
+              "p4": "q.block_state('lf:pick') == 3"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

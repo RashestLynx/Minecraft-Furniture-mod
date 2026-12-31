@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "pool_table",
+  "key": {
+    "G": "minecraft:green_wool",
+    "P": "minecraft:dark_oak_planks",
+    "S": "minecraft:dark_oak_slab"
+  },
+  "pattern": [
+    "GGG",
+    "PPP",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:dark_oak_pool_table"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "parent": "living_furniture:block/template/pieces/pool_table_item",
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "b0": "minecraft:block/white_concrete",
+    "b1": "minecraft:block/yellow_concrete",
+    "b2": "minecraft:block/blue_concrete",
+    "b3": "minecraft:block/red_concrete",
+    "b4": "minecraft:block/purple_concrete",
+    "b5": "minecraft:block/orange_concrete",
+    "b6": "minecraft:block/black_concrete",
+    "black": "living_furniture:block/room_black",
+    "cue": "minecraft:block/birch_planks",
+    "felt": "living_furniture:block/felt",
+    "wood": "minecraft:block/oak_planks"
+  }
+}

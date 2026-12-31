@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/mailbox_1_0",
+  "textures": {
+    "particle": "minecraft:block/brown_concrete",
+    "box": "minecraft:block/brown_concrete",
+    "flag": "minecraft:block/red_concrete",
+    "steel": "living_furniture:block/room_steel"
+  }
+}

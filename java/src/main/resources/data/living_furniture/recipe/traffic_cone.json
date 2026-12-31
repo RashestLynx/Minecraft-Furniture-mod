@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "traffic_cone",
+  "key": {
+    "O": "minecraft:orange_dye",
+    "W": "minecraft:clay_ball"
+  },
+  "pattern": [
+    " O ",
+    " W ",
+    "OOO"
+  ],
+  "result": {
+    "count": 4,
+    "id": "living_furniture:traffic_cone"
+  }
+}

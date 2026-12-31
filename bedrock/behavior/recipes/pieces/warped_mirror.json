@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:warped_mirror"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:warped_planks"
+      }
+    ],
+    "pattern": [
+      "PGP",
+      "PGP",
+      "PIP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:warped_planks"
+      },
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "result": {
+      "item": "lf:warped_mirror",
+      "count": 1
+    }
+  }
+}

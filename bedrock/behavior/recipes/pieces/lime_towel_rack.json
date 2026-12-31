@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:lime_towel_rack"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:lime_wool"
+      }
+    ],
+    "pattern": [
+      "III",
+      "W W"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_nugget"
+      },
+      "W": {
+        "item": "minecraft:lime_wool"
+      }
+    },
+    "result": {
+      "item": "lf:lime_towel_rack",
+      "count": 1
+    }
+  }
+}

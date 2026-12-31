@@ -161,6 +161,8 @@ public class ModBlocks {
 
 	public static void init() {
 		ALL.forEach(Items::registerBlock);
+		dev.livingfurniture.decor.Pieces.init();
+		dev.livingfurniture.decor.Pieces.ALL.forEach(Items::registerBlock);
 		// Asked for here, so that the dishes are there before the game closes its lists.
 		List<Meals.Meal> meals = Meals.ALL;
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(e -> meals.forEach(m -> e.accept(m.dish())));
@@ -174,6 +176,8 @@ public class ModBlocks {
 				out.accept(dev.livingfurniture.cold.Cold.FREEZER);
 				out.accept(dev.livingfurniture.cold.Cold.HEATER);
 			}).build());
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, LivingFurniture.id("decorations"), FabricItemGroup.builder().title(Component.translatable("itemGroup.living_furniture.decorations"))
+			.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(LivingFurniture.id("red_vase")))).displayItems((params, out) -> dev.livingfurniture.decor.Pieces.ALL.forEach(out::accept)).build());
 	}
 
 	/** There is a newer fridge and freezer. These are not offered any more, but those already in a world stay. */

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:brown_towel_rack"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:brown_wool"
+      }
+    ],
+    "pattern": [
+      "III",
+      "W W"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_nugget"
+      },
+      "W": {
+        "item": "minecraft:brown_wool"
+      }
+    },
+    "result": {
+      "item": "lf:brown_towel_rack",
+      "count": 1
+    }
+  }
+}

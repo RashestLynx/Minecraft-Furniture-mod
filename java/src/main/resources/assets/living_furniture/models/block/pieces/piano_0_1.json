@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/piano_0_1",
+  "textures": {
+    "particle": "living_furniture:block/room_black",
+    "body": "living_furniture:block/room_black",
+    "gold": "minecraft:block/gold_block",
+    "keys": "living_furniture:block/piano_keys",
+    "sheet": "minecraft:block/white_wool"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/mailbox_0_0",
+  "textures": {
+    "particle": "minecraft:block/cyan_concrete",
+    "box": "minecraft:block/cyan_concrete",
+    "wood": "minecraft:block/oak_planks"
+  }
+}

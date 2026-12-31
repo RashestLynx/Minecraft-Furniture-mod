@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:red_rug"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:red_carpet"
+      }
+    ],
+    "pattern": [
+      "CSC"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:red_carpet"
+      },
+      "S": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "lf:red_rug",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "wreath",
+  "key": {
+    "L": "minecraft:spruce_leaves",
+    "B": "minecraft:sweet_berries",
+    "R": "minecraft:red_dye"
+  },
+  "pattern": [
+    "LLL",
+    "LBL",
+    "LRL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:wreath"
+  }
+}

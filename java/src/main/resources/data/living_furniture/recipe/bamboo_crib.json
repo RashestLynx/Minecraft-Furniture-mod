@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "crib",
+  "key": {
+    "S": "minecraft:stick",
+    "W": "minecraft:white_wool",
+    "P": "minecraft:bamboo_planks"
+  },
+  "pattern": [
+    "S S",
+    "SWS",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:bamboo_crib"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/computer_desk_1_1",
+  "textures": {
+    "particle": "minecraft:block/acacia_planks",
+    "off": "living_furniture:block/room_screen_off"
+  }
+}

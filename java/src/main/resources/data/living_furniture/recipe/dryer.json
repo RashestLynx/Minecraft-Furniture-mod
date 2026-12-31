@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "dryer",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "G": "minecraft:glass",
+    "W": "minecraft:blaze_powder"
+  },
+  "pattern": [
+    "IRI",
+    "IGI",
+    "IWI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:dryer"
+  }
+}

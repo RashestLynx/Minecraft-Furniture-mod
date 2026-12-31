@@ -1,0 +1,133 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "from": [
+        0.5,
+        9,
+        8
+      ],
+      "to": [
+        8.5,
+        19,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            16
+          ],
+          "texture": "#allium"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            16
+          ],
+          "texture": "#allium"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        9,
+        4
+      ],
+      "to": [
+        4.5,
+        19,
+        12
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3,
+            3,
+            13,
+            16
+          ],
+          "texture": "#allium"
+        },
+        "east": {
+          "uv": [
+            3,
+            3,
+            13,
+            16
+          ],
+          "texture": "#allium"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        9,
+        8
+      ],
+      "to": [
+        15.5,
+        19,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            16
+          ],
+          "texture": "#oxeye_daisy"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            16
+          ],
+          "texture": "#oxeye_daisy"
+        }
+      }
+    },
+    {
+      "from": [
+        11.5,
+        9,
+        4
+      ],
+      "to": [
+        11.5,
+        19,
+        12
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3,
+            3,
+            13,
+            16
+          ],
+          "texture": "#oxeye_daisy"
+        },
+        "east": {
+          "uv": [
+            3,
+            3,
+            13,
+            16
+          ],
+          "texture": "#oxeye_daisy"
+        }
+      }
+    }
+  ]
+}

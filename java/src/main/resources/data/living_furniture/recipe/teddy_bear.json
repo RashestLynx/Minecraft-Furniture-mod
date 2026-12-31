@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "teddy_bear",
+  "key": {
+    "W": "minecraft:brown_wool",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " W ",
+    "WSW",
+    "W W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:teddy_bear"
+  }
+}

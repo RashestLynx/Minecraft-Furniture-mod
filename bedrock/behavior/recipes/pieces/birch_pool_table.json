@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:birch_pool_table"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:birch_planks"
+      }
+    ],
+    "pattern": [
+      "GGG",
+      "PPP",
+      "S S"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:green_wool"
+      },
+      "P": {
+        "item": "minecraft:birch_planks"
+      },
+      "S": {
+        "item": "minecraft:birch_slab"
+      }
+    },
+    "result": {
+      "item": "lf:birch_pool_table",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "dartboard",
+  "key": {
+    "W": "minecraft:dark_oak_planks",
+    "T": "minecraft:target"
+  },
+  "pattern": [
+    "WWW",
+    "WTW",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:dartboard"
+  }
+}

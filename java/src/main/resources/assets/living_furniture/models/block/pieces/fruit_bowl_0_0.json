@@ -1,0 +1,12 @@
+{
+  "parent": "living_furniture:block/template/pieces/fruit_bowl_0_0",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "green": "minecraft:block/lime_concrete",
+    "orange": "minecraft:block/orange_concrete",
+    "red": "minecraft:block/red_concrete",
+    "stem": "minecraft:block/oak_log",
+    "wood": "minecraft:block/spruce_planks",
+    "yellow": "minecraft:block/yellow_concrete"
+  }
+}

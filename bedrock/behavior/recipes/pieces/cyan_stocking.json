@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:cyan_stocking"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:cyan_wool"
+      }
+    ],
+    "pattern": [
+      "S ",
+      "W ",
+      "WW"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:white_wool"
+      },
+      "W": {
+        "item": "minecraft:cyan_wool"
+      }
+    },
+    "result": {
+      "item": "lf:cyan_stocking",
+      "count": 1
+    }
+  }
+}

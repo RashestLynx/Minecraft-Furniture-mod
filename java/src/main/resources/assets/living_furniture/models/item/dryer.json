@@ -1,0 +1,11 @@
+{
+  "parent": "living_furniture:block/template/pieces/dryer_item",
+  "textures": {
+    "particle": "living_furniture:block/room_white",
+    "body": "living_furniture:block/room_white",
+    "dark": "living_furniture:block/room_black",
+    "glass": "living_furniture:block/room_grill",
+    "green": "minecraft:block/orange_wool",
+    "steel": "living_furniture:block/room_steel"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "tv_stand",
+  "key": {
+    "S": "minecraft:acacia_slab",
+    "P": "minecraft:acacia_planks",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "SSS",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:acacia_tv_stand"
+  }
+}

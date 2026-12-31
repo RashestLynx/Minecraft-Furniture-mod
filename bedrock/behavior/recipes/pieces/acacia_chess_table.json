@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:acacia_chess_table"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:acacia_slab"
+      }
+    ],
+    "pattern": [
+      "BWB",
+      "PPP",
+      "S S"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:black_dye"
+      },
+      "W": {
+        "item": "minecraft:white_dye"
+      },
+      "P": {
+        "item": "minecraft:acacia_slab"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "lf:acacia_chess_table",
+      "count": 1
+    }
+  }
+}

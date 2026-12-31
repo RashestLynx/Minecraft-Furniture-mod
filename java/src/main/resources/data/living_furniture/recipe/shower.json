@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "shower",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "W": "minecraft:water_bucket",
+    "Q": "minecraft:quartz"
+  },
+  "pattern": [
+    "GIG",
+    "GWG",
+    "QQQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:shower"
+  }
+}

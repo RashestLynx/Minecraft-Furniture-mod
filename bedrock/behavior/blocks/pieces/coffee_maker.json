@@ -1,0 +1,142 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:coffee_maker",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "lf:lit": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.lf.coffee_maker_0",
+        "bone_visibility": {
+          "p1": "q.block_state('lf:lit') == false",
+          "p2": "q.block_state('lf:lit') == true"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_room_black",
+          "render_method": "opaque"
+        },
+        "coffee": {
+          "texture": "lfv_oak_log",
+          "render_method": "opaque"
+        },
+        "dark": {
+          "texture": "lf_room_black",
+          "render_method": "opaque"
+        },
+        "green": {
+          "texture": "lf_wool_lime",
+          "render_method": "opaque"
+        },
+        "red": {
+          "texture": "lf_wool_red",
+          "render_method": "opaque"
+        },
+        "steel": {
+          "texture": "lf_room_steel",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -4,
+          0,
+          -4.25
+        ],
+        "size": [
+          8,
+          13,
+          8.25
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -4,
+          0,
+          -4.25
+        ],
+        "size": [
+          8,
+          13,
+          8.25
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "lf:piece": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

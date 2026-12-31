@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "range_hood",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    " I ",
+    " I ",
+    "IGI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:range_hood"
+  }
+}

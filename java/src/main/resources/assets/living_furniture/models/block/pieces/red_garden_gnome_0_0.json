@@ -1,0 +1,12 @@
+{
+  "parent": "living_furniture:block/template/pieces/garden_gnome_0_0",
+  "textures": {
+    "particle": "minecraft:block/red_concrete",
+    "beard": "minecraft:block/white_wool",
+    "black": "living_furniture:block/room_black",
+    "coat": "minecraft:block/blue_concrete",
+    "gold": "minecraft:block/gold_block",
+    "hat": "minecraft:block/red_concrete",
+    "skin": "living_furniture:block/skin"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:garden_flamingo"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:pink_dye"
+      }
+    ],
+    "pattern": [
+      "PP",
+      " P",
+      " I"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:pink_dye"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "result": {
+      "item": "lf:garden_flamingo",
+      "count": 1
+    }
+  }
+}

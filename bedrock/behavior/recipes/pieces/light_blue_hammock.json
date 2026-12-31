@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:light_blue_hammock"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:light_blue_wool"
+      }
+    ],
+    "pattern": [
+      "S S",
+      "WWW",
+      "L L"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:string"
+      },
+      "W": {
+        "item": "minecraft:light_blue_wool"
+      },
+      "L": {
+        "item": "minecraft:spruce_log"
+      }
+    },
+    "result": {
+      "item": "lf:light_blue_hammock",
+      "count": 1
+    }
+  }
+}

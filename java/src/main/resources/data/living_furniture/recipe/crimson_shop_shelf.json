@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "shop_shelf",
+  "key": {
+    "S": "minecraft:crimson_slab",
+    "C": "minecraft:chest",
+    "P": "minecraft:crimson_planks"
+  },
+  "pattern": [
+    "SSS",
+    "SCS",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:crimson_shop_shelf"
+  }
+}

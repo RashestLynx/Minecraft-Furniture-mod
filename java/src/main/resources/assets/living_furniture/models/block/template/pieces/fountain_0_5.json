@@ -1,0 +1,137 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        15,
+        2,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#stone"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            15,
+            16
+          ],
+          "texture": "#stone"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            15,
+            16
+          ],
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        2,
+        0
+      ],
+      "to": [
+        15,
+        9,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            7,
+            16,
+            14
+          ],
+          "texture": "#stone"
+        },
+        "east": {
+          "uv": [
+            0,
+            7,
+            16,
+            14
+          ],
+          "texture": "#stone"
+        },
+        "up": {
+          "uv": [
+            13,
+            0,
+            15,
+            16
+          ],
+          "texture": "#stone"
+        },
+        "down": {
+          "uv": [
+            13,
+            0,
+            15,
+            16
+          ],
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        13,
+        7,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            9,
+            16,
+            14
+          ],
+          "texture": "#water"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            13,
+            16
+          ],
+          "texture": "#water"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            13,
+            16
+          ],
+          "texture": "#water"
+        }
+      }
+    }
+  ]
+}

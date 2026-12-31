@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "living_furniture:block/pieces/orange_present_0_0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:acacia_crib"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:acacia_planks"
+      }
+    ],
+    "pattern": [
+      "S S",
+      "SWS",
+      "PPP"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "W": {
+        "item": "minecraft:white_wool"
+      },
+      "P": {
+        "item": "minecraft:acacia_planks"
+      }
+    },
+    "result": {
+      "item": "lf:acacia_crib",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/candy_cane_0_0",
+  "textures": {
+    "particle": "living_furniture:block/candy",
+    "candy": "living_furniture:block/candy"
+  }
+}

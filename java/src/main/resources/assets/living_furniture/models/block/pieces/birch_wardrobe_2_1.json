@@ -1,0 +1,11 @@
+{
+  "parent": "living_furniture:block/template/pieces/wardrobe_2_1",
+  "textures": {
+    "particle": "minecraft:block/birch_planks",
+    "c1": "minecraft:block/red_wool",
+    "c2": "minecraft:block/blue_wool",
+    "c3": "minecraft:block/white_wool",
+    "metal": "living_furniture:block/fridge_handle",
+    "wood": "minecraft:block/birch_planks"
+  }
+}

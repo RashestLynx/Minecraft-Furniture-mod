@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/chess_table_item",
+  "textures": {
+    "particle": "minecraft:block/crimson_planks",
+    "black": "minecraft:block/black_concrete",
+    "board": "living_furniture:block/chess",
+    "white": "minecraft:block/white_concrete",
+    "wood": "minecraft:block/crimson_planks"
+  }
+}

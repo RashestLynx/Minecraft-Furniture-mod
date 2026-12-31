@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/teddy_bear_0_0",
+  "textures": {
+    "particle": "minecraft:block/brown_wool",
+    "black": "living_furniture:block/room_black",
+    "bow": "minecraft:block/red_wool",
+    "fur": "minecraft:block/brown_wool",
+    "light": "living_furniture:block/light_fur"
+  }
+}

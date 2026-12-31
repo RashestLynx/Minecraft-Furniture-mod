@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/potted_snake_plant_item",
+  "textures": {
+    "particle": "living_furniture:block/leaf_snake",
+    "leaf": "living_furniture:block/leaf_snake",
+    "pot": "minecraft:block/terracotta",
+    "soil": "minecraft:block/dirt"
+  }
+}

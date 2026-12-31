@@ -1,0 +1,333 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.lf.sleep_north": {
+      "loop": true,
+      "override_previous_animation": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            -90,
+            "0 - q.body_y_rotation",
+            0
+          ],
+          "position": [
+            0,
+            2,
+            0
+          ]
+        },
+        "waist": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "-this",
+            "-this",
+            "-this"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.lf.sleep_south": {
+      "loop": true,
+      "override_previous_animation": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            -90,
+            "180 - q.body_y_rotation",
+            0
+          ],
+          "position": [
+            0,
+            2,
+            0
+          ]
+        },
+        "waist": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "-this",
+            "-this",
+            "-this"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.lf.sleep_west": {
+      "loop": true,
+      "override_previous_animation": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            -90,
+            "-90 - q.body_y_rotation",
+            0
+          ],
+          "position": [
+            0,
+            2,
+            0
+          ]
+        },
+        "waist": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "-this",
+            "-this",
+            "-this"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.lf.sleep_east": {
+      "loop": true,
+      "override_previous_animation": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            -90,
+            "90 - q.body_y_rotation",
+            0
+          ],
+          "position": [
+            0,
+            2,
+            0
+          ]
+        },
+        "waist": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -24,
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "-this",
+            "-this",
+            "-this"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

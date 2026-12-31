@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:oak_pool_table"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:oak_planks"
+      }
+    ],
+    "pattern": [
+      "GGG",
+      "PPP",
+      "S S"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:green_wool"
+      },
+      "P": {
+        "item": "minecraft:oak_planks"
+      },
+      "S": {
+        "item": "minecraft:oak_slab"
+      }
+    },
+    "result": {
+      "item": "lf:oak_pool_table",
+      "count": 1
+    }
+  }
+}

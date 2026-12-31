@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "street_lamp",
+  "key": {
+    "G": "minecraft:glowstone",
+    "I": "minecraft:iron_block"
+  },
+  "pattern": [
+    "G",
+    "I",
+    "I"
+  ],
+  "result": {
+    "count": 4,
+    "id": "living_furniture:street_lamp"
+  }
+}

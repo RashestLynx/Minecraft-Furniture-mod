@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:cherry_picture_frame"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:cherry_slab"
+      }
+    ],
+    "pattern": [
+      "LLL",
+      "LAL",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:cherry_slab"
+      },
+      "A": {
+        "item": "minecraft:paper"
+      }
+    },
+    "result": {
+      "item": "lf:cherry_picture_frame",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:white_vase"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:white_terracotta"
+      }
+    ],
+    "pattern": [
+      "T T",
+      "T T",
+      " T "
+    ],
+    "key": {
+      "T": {
+        "item": "minecraft:white_terracotta"
+      }
+    },
+    "result": {
+      "item": "lf:white_vase",
+      "count": 1
+    }
+  }
+}

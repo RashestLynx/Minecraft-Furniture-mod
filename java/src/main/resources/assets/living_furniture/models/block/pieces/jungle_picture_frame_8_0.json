@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/picture_frame_8_0",
+  "textures": {
+    "particle": "minecraft:block/jungle_planks",
+    "p7": "living_furniture:block/picture_7"
+  }
+}

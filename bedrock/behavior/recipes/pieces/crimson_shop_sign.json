@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:crimson_shop_sign"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:crimson_planks"
+      }
+    ],
+    "pattern": [
+      "PPP",
+      "PIP",
+      " S "
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:crimson_planks"
+      },
+      "I": {
+        "item": "minecraft:ink_sac"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "lf:crimson_shop_sign",
+      "count": 1
+    }
+  }
+}

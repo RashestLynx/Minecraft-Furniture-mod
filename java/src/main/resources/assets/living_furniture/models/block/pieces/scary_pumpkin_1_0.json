@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/pumpkin_1_0",
+  "textures": {
+    "particle": "minecraft:block/pumpkin_side",
+    "cut": "living_furniture:block/pumpkin_scary"
+  }
+}

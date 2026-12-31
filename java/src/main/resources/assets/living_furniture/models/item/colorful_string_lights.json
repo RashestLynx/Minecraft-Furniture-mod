@@ -1,0 +1,11 @@
+{
+  "parent": "living_furniture:block/template/pieces/colorful_string_lights_item",
+  "textures": {
+    "particle": "living_furniture:block/room_black",
+    "b0": "minecraft:block/red_concrete",
+    "b1": "minecraft:block/yellow_concrete",
+    "b2": "minecraft:block/lime_concrete",
+    "b3": "minecraft:block/light_blue_concrete",
+    "wire": "living_furniture:block/room_black"
+  }
+}

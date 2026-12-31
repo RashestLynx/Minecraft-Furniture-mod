@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:pink_curtain"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:pink_wool"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "WWW",
+      "W W"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "W": {
+        "item": "minecraft:pink_wool"
+      }
+    },
+    "result": {
+      "item": "lf:pink_curtain",
+      "count": 4
+    }
+  }
+}

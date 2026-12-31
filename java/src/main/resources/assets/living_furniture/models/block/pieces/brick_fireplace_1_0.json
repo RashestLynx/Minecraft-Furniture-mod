@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/fireplace_1_0",
+  "textures": {
+    "particle": "minecraft:block/bricks",
+    "stone": "minecraft:block/bricks"
+  }
+}

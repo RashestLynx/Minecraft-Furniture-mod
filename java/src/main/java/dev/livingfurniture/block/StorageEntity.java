@@ -97,6 +97,7 @@ public class StorageEntity extends RandomizableContainerBlockEntity {
 	/** Shuts the block once nobody has it open and the door has swung to. */
 	private void shut() {
 		BlockState s = getBlockState();
+		if (!remove && openers.getOpenerCount() == 0 && s.getBlock() instanceof dev.livingfurniture.decor.StorePieceBlock p) p.setOpen(level, worldPosition, s, false);
 		if (remove || openers.getOpenerCount() > 0 || !(s.getBlock() instanceof StorageBlock b) || !s.getValue(StorageBlock.OPEN)) return;
 		long left = shutAt - level.getGameTime();
 		if (left > 0 && left <= SWING) level.scheduleTick(worldPosition, b, (int) left);
@@ -105,6 +106,7 @@ public class StorageEntity extends RandomizableContainerBlockEntity {
 
 	private void door(BlockState s, boolean open, SoundEvent sound) {
 		if (open && s.getBlock() instanceof StorageBlock b) b.setOpen(level, worldPosition, s, true);
+		if (open && s.getBlock() instanceof dev.livingfurniture.decor.StorePieceBlock p) p.setOpen(level, worldPosition, s, true);
 		if (!open) {
 			shutAt = level.getGameTime() + (slower() > 1 ? SWING : 0);
 			shut();
@@ -182,7 +184,7 @@ public class StorageEntity extends RandomizableContainerBlockEntity {
 		if (!remove && !u.getLivingEntity().isSpectator()) openers.decrementOpeners(u.getLivingEntity(), level, worldPosition, getBlockState());
 	}
 
-	void recheckOpen() {
+	public void recheckOpen() {
 		if (!remove) openers.recheckOpeners(level, worldPosition, getBlockState());
 		shut();
 	}

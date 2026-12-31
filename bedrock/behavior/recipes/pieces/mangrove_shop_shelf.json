@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:mangrove_shop_shelf"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:mangrove_planks"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "SCS",
+      "PPP"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:mangrove_slab"
+      },
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "P": {
+        "item": "minecraft:mangrove_planks"
+      }
+    },
+    "result": {
+      "item": "lf:mangrove_shop_shelf",
+      "count": 1
+    }
+  }
+}

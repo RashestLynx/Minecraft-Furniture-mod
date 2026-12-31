@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/gaming_chair_item",
+  "textures": {
+    "particle": "minecraft:block/blue_wool",
+    "dark": "living_furniture:block/room_black",
+    "steel": "living_furniture:block/room_steel",
+    "wool": "minecraft:block/blue_wool"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "framed_bed",
+  "key": {
+    "P": "minecraft:spruce_planks",
+    "W": "minecraft:light_blue_wool"
+  },
+  "pattern": [
+    "P P",
+    "WWW",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:light_blue_framed_bed"
+  }
+}

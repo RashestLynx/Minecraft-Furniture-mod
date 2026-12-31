@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "chess_table",
+  "key": {
+    "B": "minecraft:black_dye",
+    "W": "minecraft:white_dye",
+    "P": "minecraft:crimson_slab",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "BWB",
+    "PPP",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:crimson_chess_table"
+  }
+}

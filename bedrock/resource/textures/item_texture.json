@@ -211,6 +211,555 @@
     },
     "lf_grilled_salmon": {
       "textures": "textures/items/lf_grilled_salmon"
+    },
+    "lf_white_framed_bed": {
+      "textures": "textures/items/lf_white_framed_bed"
+    },
+    "lf_light_gray_framed_bed": {
+      "textures": "textures/items/lf_light_gray_framed_bed"
+    },
+    "lf_gray_framed_bed": {
+      "textures": "textures/items/lf_gray_framed_bed"
+    },
+    "lf_black_framed_bed": {
+      "textures": "textures/items/lf_black_framed_bed"
+    },
+    "lf_brown_framed_bed": {
+      "textures": "textures/items/lf_brown_framed_bed"
+    },
+    "lf_red_framed_bed": {
+      "textures": "textures/items/lf_red_framed_bed"
+    },
+    "lf_orange_framed_bed": {
+      "textures": "textures/items/lf_orange_framed_bed"
+    },
+    "lf_yellow_framed_bed": {
+      "textures": "textures/items/lf_yellow_framed_bed"
+    },
+    "lf_lime_framed_bed": {
+      "textures": "textures/items/lf_lime_framed_bed"
+    },
+    "lf_green_framed_bed": {
+      "textures": "textures/items/lf_green_framed_bed"
+    },
+    "lf_cyan_framed_bed": {
+      "textures": "textures/items/lf_cyan_framed_bed"
+    },
+    "lf_light_blue_framed_bed": {
+      "textures": "textures/items/lf_light_blue_framed_bed"
+    },
+    "lf_blue_framed_bed": {
+      "textures": "textures/items/lf_blue_framed_bed"
+    },
+    "lf_purple_framed_bed": {
+      "textures": "textures/items/lf_purple_framed_bed"
+    },
+    "lf_magenta_framed_bed": {
+      "textures": "textures/items/lf_magenta_framed_bed"
+    },
+    "lf_pink_framed_bed": {
+      "textures": "textures/items/lf_pink_framed_bed"
+    },
+    "lf_oak_bunk_bed": {
+      "textures": "textures/items/lf_oak_bunk_bed"
+    },
+    "lf_spruce_bunk_bed": {
+      "textures": "textures/items/lf_spruce_bunk_bed"
+    },
+    "lf_birch_bunk_bed": {
+      "textures": "textures/items/lf_birch_bunk_bed"
+    },
+    "lf_jungle_bunk_bed": {
+      "textures": "textures/items/lf_jungle_bunk_bed"
+    },
+    "lf_acacia_bunk_bed": {
+      "textures": "textures/items/lf_acacia_bunk_bed"
+    },
+    "lf_dark_oak_bunk_bed": {
+      "textures": "textures/items/lf_dark_oak_bunk_bed"
+    },
+    "lf_mangrove_bunk_bed": {
+      "textures": "textures/items/lf_mangrove_bunk_bed"
+    },
+    "lf_cherry_bunk_bed": {
+      "textures": "textures/items/lf_cherry_bunk_bed"
+    },
+    "lf_pale_oak_bunk_bed": {
+      "textures": "textures/items/lf_pale_oak_bunk_bed"
+    },
+    "lf_bamboo_bunk_bed": {
+      "textures": "textures/items/lf_bamboo_bunk_bed"
+    },
+    "lf_crimson_bunk_bed": {
+      "textures": "textures/items/lf_crimson_bunk_bed"
+    },
+    "lf_warped_bunk_bed": {
+      "textures": "textures/items/lf_warped_bunk_bed"
+    },
+    "lf_oak_wardrobe": {
+      "textures": "textures/items/lf_oak_wardrobe"
+    },
+    "lf_spruce_wardrobe": {
+      "textures": "textures/items/lf_spruce_wardrobe"
+    },
+    "lf_birch_wardrobe": {
+      "textures": "textures/items/lf_birch_wardrobe"
+    },
+    "lf_jungle_wardrobe": {
+      "textures": "textures/items/lf_jungle_wardrobe"
+    },
+    "lf_acacia_wardrobe": {
+      "textures": "textures/items/lf_acacia_wardrobe"
+    },
+    "lf_dark_oak_wardrobe": {
+      "textures": "textures/items/lf_dark_oak_wardrobe"
+    },
+    "lf_mangrove_wardrobe": {
+      "textures": "textures/items/lf_mangrove_wardrobe"
+    },
+    "lf_cherry_wardrobe": {
+      "textures": "textures/items/lf_cherry_wardrobe"
+    },
+    "lf_pale_oak_wardrobe": {
+      "textures": "textures/items/lf_pale_oak_wardrobe"
+    },
+    "lf_bamboo_wardrobe": {
+      "textures": "textures/items/lf_bamboo_wardrobe"
+    },
+    "lf_crimson_wardrobe": {
+      "textures": "textures/items/lf_crimson_wardrobe"
+    },
+    "lf_warped_wardrobe": {
+      "textures": "textures/items/lf_warped_wardrobe"
+    },
+    "lf_oak_vanity": {
+      "textures": "textures/items/lf_oak_vanity"
+    },
+    "lf_spruce_vanity": {
+      "textures": "textures/items/lf_spruce_vanity"
+    },
+    "lf_birch_vanity": {
+      "textures": "textures/items/lf_birch_vanity"
+    },
+    "lf_jungle_vanity": {
+      "textures": "textures/items/lf_jungle_vanity"
+    },
+    "lf_acacia_vanity": {
+      "textures": "textures/items/lf_acacia_vanity"
+    },
+    "lf_dark_oak_vanity": {
+      "textures": "textures/items/lf_dark_oak_vanity"
+    },
+    "lf_mangrove_vanity": {
+      "textures": "textures/items/lf_mangrove_vanity"
+    },
+    "lf_cherry_vanity": {
+      "textures": "textures/items/lf_cherry_vanity"
+    },
+    "lf_pale_oak_vanity": {
+      "textures": "textures/items/lf_pale_oak_vanity"
+    },
+    "lf_bamboo_vanity": {
+      "textures": "textures/items/lf_bamboo_vanity"
+    },
+    "lf_crimson_vanity": {
+      "textures": "textures/items/lf_crimson_vanity"
+    },
+    "lf_warped_vanity": {
+      "textures": "textures/items/lf_warped_vanity"
+    },
+    "lf_oak_grandfather_clock": {
+      "textures": "textures/items/lf_oak_grandfather_clock"
+    },
+    "lf_spruce_grandfather_clock": {
+      "textures": "textures/items/lf_spruce_grandfather_clock"
+    },
+    "lf_birch_grandfather_clock": {
+      "textures": "textures/items/lf_birch_grandfather_clock"
+    },
+    "lf_jungle_grandfather_clock": {
+      "textures": "textures/items/lf_jungle_grandfather_clock"
+    },
+    "lf_acacia_grandfather_clock": {
+      "textures": "textures/items/lf_acacia_grandfather_clock"
+    },
+    "lf_dark_oak_grandfather_clock": {
+      "textures": "textures/items/lf_dark_oak_grandfather_clock"
+    },
+    "lf_mangrove_grandfather_clock": {
+      "textures": "textures/items/lf_mangrove_grandfather_clock"
+    },
+    "lf_cherry_grandfather_clock": {
+      "textures": "textures/items/lf_cherry_grandfather_clock"
+    },
+    "lf_pale_oak_grandfather_clock": {
+      "textures": "textures/items/lf_pale_oak_grandfather_clock"
+    },
+    "lf_bamboo_grandfather_clock": {
+      "textures": "textures/items/lf_bamboo_grandfather_clock"
+    },
+    "lf_crimson_grandfather_clock": {
+      "textures": "textures/items/lf_crimson_grandfather_clock"
+    },
+    "lf_warped_grandfather_clock": {
+      "textures": "textures/items/lf_warped_grandfather_clock"
+    },
+    "lf_piano": {
+      "textures": "textures/items/lf_piano"
+    },
+    "lf_white_piano": {
+      "textures": "textures/items/lf_white_piano"
+    },
+    "lf_brown_piano": {
+      "textures": "textures/items/lf_brown_piano"
+    },
+    "lf_fish_tank": {
+      "textures": "textures/items/lf_fish_tank"
+    },
+    "lf_shower": {
+      "textures": "textures/items/lf_shower"
+    },
+    "lf_oak_porch_swing": {
+      "textures": "textures/items/lf_oak_porch_swing"
+    },
+    "lf_spruce_porch_swing": {
+      "textures": "textures/items/lf_spruce_porch_swing"
+    },
+    "lf_birch_porch_swing": {
+      "textures": "textures/items/lf_birch_porch_swing"
+    },
+    "lf_jungle_porch_swing": {
+      "textures": "textures/items/lf_jungle_porch_swing"
+    },
+    "lf_acacia_porch_swing": {
+      "textures": "textures/items/lf_acacia_porch_swing"
+    },
+    "lf_dark_oak_porch_swing": {
+      "textures": "textures/items/lf_dark_oak_porch_swing"
+    },
+    "lf_mangrove_porch_swing": {
+      "textures": "textures/items/lf_mangrove_porch_swing"
+    },
+    "lf_cherry_porch_swing": {
+      "textures": "textures/items/lf_cherry_porch_swing"
+    },
+    "lf_pale_oak_porch_swing": {
+      "textures": "textures/items/lf_pale_oak_porch_swing"
+    },
+    "lf_bamboo_porch_swing": {
+      "textures": "textures/items/lf_bamboo_porch_swing"
+    },
+    "lf_crimson_porch_swing": {
+      "textures": "textures/items/lf_crimson_porch_swing"
+    },
+    "lf_warped_porch_swing": {
+      "textures": "textures/items/lf_warped_porch_swing"
+    },
+    "lf_white_hammock": {
+      "textures": "textures/items/lf_white_hammock"
+    },
+    "lf_light_gray_hammock": {
+      "textures": "textures/items/lf_light_gray_hammock"
+    },
+    "lf_gray_hammock": {
+      "textures": "textures/items/lf_gray_hammock"
+    },
+    "lf_black_hammock": {
+      "textures": "textures/items/lf_black_hammock"
+    },
+    "lf_brown_hammock": {
+      "textures": "textures/items/lf_brown_hammock"
+    },
+    "lf_red_hammock": {
+      "textures": "textures/items/lf_red_hammock"
+    },
+    "lf_orange_hammock": {
+      "textures": "textures/items/lf_orange_hammock"
+    },
+    "lf_yellow_hammock": {
+      "textures": "textures/items/lf_yellow_hammock"
+    },
+    "lf_lime_hammock": {
+      "textures": "textures/items/lf_lime_hammock"
+    },
+    "lf_green_hammock": {
+      "textures": "textures/items/lf_green_hammock"
+    },
+    "lf_cyan_hammock": {
+      "textures": "textures/items/lf_cyan_hammock"
+    },
+    "lf_light_blue_hammock": {
+      "textures": "textures/items/lf_light_blue_hammock"
+    },
+    "lf_blue_hammock": {
+      "textures": "textures/items/lf_blue_hammock"
+    },
+    "lf_purple_hammock": {
+      "textures": "textures/items/lf_purple_hammock"
+    },
+    "lf_magenta_hammock": {
+      "textures": "textures/items/lf_magenta_hammock"
+    },
+    "lf_pink_hammock": {
+      "textures": "textures/items/lf_pink_hammock"
+    },
+    "lf_oak_picnic_table": {
+      "textures": "textures/items/lf_oak_picnic_table"
+    },
+    "lf_spruce_picnic_table": {
+      "textures": "textures/items/lf_spruce_picnic_table"
+    },
+    "lf_birch_picnic_table": {
+      "textures": "textures/items/lf_birch_picnic_table"
+    },
+    "lf_jungle_picnic_table": {
+      "textures": "textures/items/lf_jungle_picnic_table"
+    },
+    "lf_acacia_picnic_table": {
+      "textures": "textures/items/lf_acacia_picnic_table"
+    },
+    "lf_dark_oak_picnic_table": {
+      "textures": "textures/items/lf_dark_oak_picnic_table"
+    },
+    "lf_mangrove_picnic_table": {
+      "textures": "textures/items/lf_mangrove_picnic_table"
+    },
+    "lf_cherry_picnic_table": {
+      "textures": "textures/items/lf_cherry_picnic_table"
+    },
+    "lf_pale_oak_picnic_table": {
+      "textures": "textures/items/lf_pale_oak_picnic_table"
+    },
+    "lf_bamboo_picnic_table": {
+      "textures": "textures/items/lf_bamboo_picnic_table"
+    },
+    "lf_crimson_picnic_table": {
+      "textures": "textures/items/lf_crimson_picnic_table"
+    },
+    "lf_warped_picnic_table": {
+      "textures": "textures/items/lf_warped_picnic_table"
+    },
+    "lf_fountain": {
+      "textures": "textures/items/lf_fountain"
+    },
+    "lf_oak_hot_tub": {
+      "textures": "textures/items/lf_oak_hot_tub"
+    },
+    "lf_spruce_hot_tub": {
+      "textures": "textures/items/lf_spruce_hot_tub"
+    },
+    "lf_birch_hot_tub": {
+      "textures": "textures/items/lf_birch_hot_tub"
+    },
+    "lf_jungle_hot_tub": {
+      "textures": "textures/items/lf_jungle_hot_tub"
+    },
+    "lf_acacia_hot_tub": {
+      "textures": "textures/items/lf_acacia_hot_tub"
+    },
+    "lf_dark_oak_hot_tub": {
+      "textures": "textures/items/lf_dark_oak_hot_tub"
+    },
+    "lf_mangrove_hot_tub": {
+      "textures": "textures/items/lf_mangrove_hot_tub"
+    },
+    "lf_cherry_hot_tub": {
+      "textures": "textures/items/lf_cherry_hot_tub"
+    },
+    "lf_pale_oak_hot_tub": {
+      "textures": "textures/items/lf_pale_oak_hot_tub"
+    },
+    "lf_bamboo_hot_tub": {
+      "textures": "textures/items/lf_bamboo_hot_tub"
+    },
+    "lf_crimson_hot_tub": {
+      "textures": "textures/items/lf_crimson_hot_tub"
+    },
+    "lf_warped_hot_tub": {
+      "textures": "textures/items/lf_warped_hot_tub"
+    },
+    "lf_street_lamp": {
+      "textures": "textures/items/lf_street_lamp"
+    },
+    "lf_road_sign": {
+      "textures": "textures/items/lf_road_sign"
+    },
+    "lf_white_market_stall": {
+      "textures": "textures/items/lf_white_market_stall"
+    },
+    "lf_light_gray_market_stall": {
+      "textures": "textures/items/lf_light_gray_market_stall"
+    },
+    "lf_gray_market_stall": {
+      "textures": "textures/items/lf_gray_market_stall"
+    },
+    "lf_black_market_stall": {
+      "textures": "textures/items/lf_black_market_stall"
+    },
+    "lf_brown_market_stall": {
+      "textures": "textures/items/lf_brown_market_stall"
+    },
+    "lf_red_market_stall": {
+      "textures": "textures/items/lf_red_market_stall"
+    },
+    "lf_orange_market_stall": {
+      "textures": "textures/items/lf_orange_market_stall"
+    },
+    "lf_yellow_market_stall": {
+      "textures": "textures/items/lf_yellow_market_stall"
+    },
+    "lf_lime_market_stall": {
+      "textures": "textures/items/lf_lime_market_stall"
+    },
+    "lf_green_market_stall": {
+      "textures": "textures/items/lf_green_market_stall"
+    },
+    "lf_cyan_market_stall": {
+      "textures": "textures/items/lf_cyan_market_stall"
+    },
+    "lf_light_blue_market_stall": {
+      "textures": "textures/items/lf_light_blue_market_stall"
+    },
+    "lf_blue_market_stall": {
+      "textures": "textures/items/lf_blue_market_stall"
+    },
+    "lf_purple_market_stall": {
+      "textures": "textures/items/lf_purple_market_stall"
+    },
+    "lf_magenta_market_stall": {
+      "textures": "textures/items/lf_magenta_market_stall"
+    },
+    "lf_pink_market_stall": {
+      "textures": "textures/items/lf_pink_market_stall"
+    },
+    "lf_oak_shop_shelf": {
+      "textures": "textures/items/lf_oak_shop_shelf"
+    },
+    "lf_spruce_shop_shelf": {
+      "textures": "textures/items/lf_spruce_shop_shelf"
+    },
+    "lf_birch_shop_shelf": {
+      "textures": "textures/items/lf_birch_shop_shelf"
+    },
+    "lf_jungle_shop_shelf": {
+      "textures": "textures/items/lf_jungle_shop_shelf"
+    },
+    "lf_acacia_shop_shelf": {
+      "textures": "textures/items/lf_acacia_shop_shelf"
+    },
+    "lf_dark_oak_shop_shelf": {
+      "textures": "textures/items/lf_dark_oak_shop_shelf"
+    },
+    "lf_mangrove_shop_shelf": {
+      "textures": "textures/items/lf_mangrove_shop_shelf"
+    },
+    "lf_cherry_shop_shelf": {
+      "textures": "textures/items/lf_cherry_shop_shelf"
+    },
+    "lf_pale_oak_shop_shelf": {
+      "textures": "textures/items/lf_pale_oak_shop_shelf"
+    },
+    "lf_bamboo_shop_shelf": {
+      "textures": "textures/items/lf_bamboo_shop_shelf"
+    },
+    "lf_crimson_shop_shelf": {
+      "textures": "textures/items/lf_crimson_shop_shelf"
+    },
+    "lf_warped_shop_shelf": {
+      "textures": "textures/items/lf_warped_shop_shelf"
+    },
+    "lf_red_vending_machine": {
+      "textures": "textures/items/lf_red_vending_machine"
+    },
+    "lf_blue_vending_machine": {
+      "textures": "textures/items/lf_blue_vending_machine"
+    },
+    "lf_oak_pool_table": {
+      "textures": "textures/items/lf_oak_pool_table"
+    },
+    "lf_spruce_pool_table": {
+      "textures": "textures/items/lf_spruce_pool_table"
+    },
+    "lf_birch_pool_table": {
+      "textures": "textures/items/lf_birch_pool_table"
+    },
+    "lf_jungle_pool_table": {
+      "textures": "textures/items/lf_jungle_pool_table"
+    },
+    "lf_acacia_pool_table": {
+      "textures": "textures/items/lf_acacia_pool_table"
+    },
+    "lf_dark_oak_pool_table": {
+      "textures": "textures/items/lf_dark_oak_pool_table"
+    },
+    "lf_mangrove_pool_table": {
+      "textures": "textures/items/lf_mangrove_pool_table"
+    },
+    "lf_cherry_pool_table": {
+      "textures": "textures/items/lf_cherry_pool_table"
+    },
+    "lf_pale_oak_pool_table": {
+      "textures": "textures/items/lf_pale_oak_pool_table"
+    },
+    "lf_bamboo_pool_table": {
+      "textures": "textures/items/lf_bamboo_pool_table"
+    },
+    "lf_crimson_pool_table": {
+      "textures": "textures/items/lf_crimson_pool_table"
+    },
+    "lf_warped_pool_table": {
+      "textures": "textures/items/lf_warped_pool_table"
+    },
+    "lf_red_arcade_machine": {
+      "textures": "textures/items/lf_red_arcade_machine"
+    },
+    "lf_blue_arcade_machine": {
+      "textures": "textures/items/lf_blue_arcade_machine"
+    },
+    "lf_green_arcade_machine": {
+      "textures": "textures/items/lf_green_arcade_machine"
+    },
+    "lf_purple_arcade_machine": {
+      "textures": "textures/items/lf_purple_arcade_machine"
+    },
+    "lf_oak_computer_desk": {
+      "textures": "textures/items/lf_oak_computer_desk"
+    },
+    "lf_spruce_computer_desk": {
+      "textures": "textures/items/lf_spruce_computer_desk"
+    },
+    "lf_birch_computer_desk": {
+      "textures": "textures/items/lf_birch_computer_desk"
+    },
+    "lf_jungle_computer_desk": {
+      "textures": "textures/items/lf_jungle_computer_desk"
+    },
+    "lf_acacia_computer_desk": {
+      "textures": "textures/items/lf_acacia_computer_desk"
+    },
+    "lf_dark_oak_computer_desk": {
+      "textures": "textures/items/lf_dark_oak_computer_desk"
+    },
+    "lf_mangrove_computer_desk": {
+      "textures": "textures/items/lf_mangrove_computer_desk"
+    },
+    "lf_cherry_computer_desk": {
+      "textures": "textures/items/lf_cherry_computer_desk"
+    },
+    "lf_pale_oak_computer_desk": {
+      "textures": "textures/items/lf_pale_oak_computer_desk"
+    },
+    "lf_bamboo_computer_desk": {
+      "textures": "textures/items/lf_bamboo_computer_desk"
+    },
+    "lf_crimson_computer_desk": {
+      "textures": "textures/items/lf_crimson_computer_desk"
+    },
+    "lf_warped_computer_desk": {
+      "textures": "textures/items/lf_warped_computer_desk"
+    },
+    "lf_christmas_tree": {
+      "textures": "textures/items/lf_christmas_tree"
     }
   }
 }

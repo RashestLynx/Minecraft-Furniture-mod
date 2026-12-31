@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/present_0_0",
+  "textures": {
+    "particle": "minecraft:block/magenta_concrete",
+    "bow": "minecraft:block/gold_block",
+    "paper": "minecraft:block/magenta_concrete"
+  }
+}

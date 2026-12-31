@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:blue_market_stall"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:blue_wool"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      "S S",
+      "PPP"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:blue_wool"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "P": {
+        "item": "minecraft:oak_planks"
+      }
+    },
+    "result": {
+      "item": "lf:blue_market_stall",
+      "count": 1
+    }
+  }
+}

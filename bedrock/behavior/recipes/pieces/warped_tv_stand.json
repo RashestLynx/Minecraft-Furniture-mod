@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:warped_tv_stand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:warped_planks"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "PCP"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:warped_slab"
+      },
+      "P": {
+        "item": "minecraft:warped_planks"
+      },
+      "C": {
+        "item": "minecraft:chest"
+      }
+    },
+    "result": {
+      "item": "lf:warped_tv_stand",
+      "count": 1
+    }
+  }
+}

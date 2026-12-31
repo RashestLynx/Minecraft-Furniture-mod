@@ -1,0 +1,156 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_0_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_1_0"
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_1_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_1_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_1_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_2_0"
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_2_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_2_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_2_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_3_0"
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_3_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_3_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/pale_oak_chess_table_3_0",
+        "y": 270
+      }
+    }
+  ]
+}

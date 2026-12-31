@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "rug",
+  "key": {
+    "C": "minecraft:black_carpet",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "CSC"
+  ],
+  "result": {
+    "count": 2,
+    "id": "living_furniture:black_rug"
+  }
+}

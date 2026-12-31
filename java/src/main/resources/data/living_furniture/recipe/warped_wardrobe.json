@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "wardrobe",
+  "key": {
+    "P": "minecraft:warped_planks",
+    "C": "minecraft:chest",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "PPP",
+    "PCP",
+    "PIP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:warped_wardrobe"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "market_stall",
+  "key": {
+    "W": "minecraft:gray_wool",
+    "S": "minecraft:stick",
+    "P": "minecraft:oak_planks"
+  },
+  "pattern": [
+    "WWW",
+    "S S",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:gray_market_stall"
+  }
+}

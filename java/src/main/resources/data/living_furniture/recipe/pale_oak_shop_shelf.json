@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "shop_shelf",
+  "key": {
+    "S": "minecraft:pale_oak_slab",
+    "C": "minecraft:chest",
+    "P": "minecraft:pale_oak_planks"
+  },
+  "pattern": [
+    "SSS",
+    "SCS",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:pale_oak_shop_shelf"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:dark_oak_picture_frame"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:dark_oak_slab"
+      }
+    ],
+    "pattern": [
+      "LLL",
+      "LAL",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:dark_oak_slab"
+      },
+      "A": {
+        "item": "minecraft:paper"
+      }
+    },
+    "result": {
+      "item": "lf:dark_oak_picture_frame",
+      "count": 2
+    }
+  }
+}

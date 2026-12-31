@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "cushion",
+  "key": {
+    "W": "minecraft:green_wool",
+    "F": "minecraft:feather"
+  },
+  "pattern": [
+    "WFW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:green_cushion"
+  }
+}

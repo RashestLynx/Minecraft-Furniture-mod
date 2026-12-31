@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/pumpkin_2_0",
+  "textures": {
+    "particle": "minecraft:block/pumpkin_side",
+    "glow": "living_furniture:block/pumpkin_cat_lit"
+  }
+}

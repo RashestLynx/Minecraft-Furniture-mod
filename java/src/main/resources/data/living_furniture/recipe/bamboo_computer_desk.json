@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "computer_desk",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass",
+    "P": "minecraft:bamboo_planks",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "IGI",
+    "PPP",
+    "PRP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:bamboo_computer_desk"
+  }
+}

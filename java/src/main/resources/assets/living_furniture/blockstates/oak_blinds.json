@@ -1,0 +1,211 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "up": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_0_0"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_1_0"
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_1_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_1_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_1_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_2_0"
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_2_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_2_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "up": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_2_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_3_0"
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_3_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_3_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "open": "true",
+        "up": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_3_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_4_0"
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_4_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_4_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "open": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/oak_blinds_4_0",
+        "y": 270
+      }
+    }
+  ]
+}

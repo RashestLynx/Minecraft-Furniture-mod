@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "planter",
+  "key": {
+    "F": "minecraft:poppy",
+    "D": "minecraft:dirt",
+    "P": "minecraft:bamboo_planks"
+  },
+  "pattern": [
+    "FDF",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:bamboo_planter"
+  }
+}

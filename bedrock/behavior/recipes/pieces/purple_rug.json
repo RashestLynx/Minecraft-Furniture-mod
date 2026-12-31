@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:purple_rug"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:purple_carpet"
+      }
+    ],
+    "pattern": [
+      "CSC"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:purple_carpet"
+      },
+      "S": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "lf:purple_rug",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "living_furniture:jungle_bunk_bed"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "living_furniture:jungle_bunk_bed",
+          "properties": {
+            "part": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

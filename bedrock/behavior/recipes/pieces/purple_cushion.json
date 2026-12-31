@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:purple_cushion"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:purple_wool"
+      }
+    ],
+    "pattern": [
+      "WFW"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:purple_wool"
+      },
+      "F": {
+        "item": "minecraft:feather"
+      }
+    },
+    "result": {
+      "item": "lf:purple_cushion",
+      "count": 1
+    }
+  }
+}

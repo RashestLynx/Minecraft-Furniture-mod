@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "pool_table",
+  "key": {
+    "G": "minecraft:green_wool",
+    "P": "minecraft:mangrove_planks",
+    "S": "minecraft:mangrove_slab"
+  },
+  "pattern": [
+    "GGG",
+    "PPP",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:mangrove_pool_table"
+  }
+}

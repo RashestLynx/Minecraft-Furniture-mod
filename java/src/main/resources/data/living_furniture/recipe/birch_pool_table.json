@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "pool_table",
+  "key": {
+    "G": "minecraft:green_wool",
+    "P": "minecraft:birch_planks",
+    "S": "minecraft:birch_slab"
+  },
+  "pattern": [
+    "GGG",
+    "PPP",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:birch_pool_table"
+  }
+}

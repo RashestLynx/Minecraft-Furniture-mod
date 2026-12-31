@@ -1,0 +1,46 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/street_lamp_0_0"
+      }
+    },
+    {
+      "when": {
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/street_lamp_0_1"
+      }
+    },
+    {
+      "when": {
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/street_lamp_0_2"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/street_lamp_1_2"
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/street_lamp_2_2"
+      }
+    }
+  ]
+}

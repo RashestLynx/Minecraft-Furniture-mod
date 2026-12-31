@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:cyan_curtain"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:cyan_wool"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "WWW",
+      "W W"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "W": {
+        "item": "minecraft:cyan_wool"
+      }
+    },
+    "result": {
+      "item": "lf:cyan_curtain",
+      "count": 4
+    }
+  }
+}

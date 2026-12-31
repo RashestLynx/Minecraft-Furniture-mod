@@ -1,0 +1,152 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_0_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_1_0"
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_1_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_1_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_1_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_2_0"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_2_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_2_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_2_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_3_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_3_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_3_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/microwave_3_0",
+        "y": 270
+      }
+    }
+  ]
+}

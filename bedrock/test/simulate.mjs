@@ -135,7 +135,7 @@ system.beforeEvents.startup.fire({ blockComponentRegistry: { registerCustomCompo
 world.afterEvents.worldLoad.fire({});
 
 const O = { x: 0, y: 0, z: 0 }, S = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] }, R = Object.keys(S), turn = (f, n) => R[(R.indexOf(f) + n + 4) % 4], step = (f) => ({ x: S[f][0], y: 0, z: S[f][1] });
-for (const b of Object.values(blocks)) for (const k of Object.keys(b.components)) if (k.startsWith("lf:") && !components[k]) ok(false, "every custom component exists", k);
+for (const b of Object.values(blocks)) for (const k of Object.keys(b.components)) if (k.startsWith("lf:") && !components[k]) ok(false, "every custom component exists", k); else if (components[k]?.onTick && !b.components["minecraft:tick"]) ok(false, "what ticks has a timer", b.description.identifier + " " + k);
 
 // ---------------------------------------------------------------- couches and tables
 const ends = (p) => `${state(p, "left")}${state(p, "right")}`;
@@ -303,6 +303,48 @@ clear(); place("ls:freezer", O, "north"); place("ls:freezer", { x: 1, y: 0, z: 0
     ok(alone === "minecraft:air" && there === "flintfall:" + id && type(O) === "minecraft:air" && got()["flintfall:" + id] === 1, `a ${id} needs something to hold it, and falls without`);
   }
   player.getComponent = get;
+}
+// ---------------------------------------------------------------- the decorations of tools/pieces.py
+{
+  const { KINDS } = await import(pathToFileURL(join(dir, "scripts/pieces_data.js")));
+  const stone = new Perm("minecraft:stone", {}), get = player.getComponent, AT = { x: 0, y: 0, z: 0 }, holds = { wall: { x: 0, y: 0, z: 1 }, floor: { x: 0, y: -1, z: 0 }, ceiling: { x: 0, y: 1, z: 0 } };
+  const spots = (id) => [...grid].filter(([, p]) => p.type.id === id).map(([k]) => k), at = (k) => { const [x, y, z] = k.split(",").map(Number); return { x, y, z }; };
+  const put = (id, k, f = "north") => { clear(); if (k.mount) { const h = holds[k.mount], [dx, dz] = S[turn(f, 2)]; grid.set(k.mount === "wall" ? `${dx},0,${dz}` : key(h), stone); } return place(id, AT, f); };
+  const told = []; player.onScreenDisplay = { setActionBar: (s) => told.push(s) }; player.isSneaking = false; player.hand = undefined; world.getTimeOfDay = () => 1000; player.setSpawnPoint = (p) => (player.spawn = p); player.teleport = (l) => (player.location = { ...l }); player.playAnimation = () => {}; player.camera = { fade() {} };
+  dim.runCommand = ((old) => (c) => (c.includes("stopsound") ? { successCount: 0 } : old(c)))(dim.runCommand); dim.setWeather = () => {};
+  player.getComponent = function (n) { return n === "minecraft:riding" ? this.riding : get.call(this, n); };
+  const bad = []; let n = 0, clicks = 0;
+  for (const [kind, k] of Object.entries(KINDS)) for (const [i, name] of k.ids.entries()) {
+    const id = "lf:" + name, size = k.cells?.length ?? 1; n++;
+    if (!blocks[id]) { bad.push(id + " is no block"); continue; }
+    for (const f of i ? ["north"] : R) for (let by = 0; by < (i || f !== "north" ? 1 : size); by++) {
+      if (!put(id, k, f) || spots(id).length !== size) { bad.push(`${id} has ${spots(id).length} blocks facing ${f}`); continue; }
+      if (k.store && live.length !== 1) bad.push(id + " has no room inside");
+      new Block(at(spots(id)[by])).setType("minecraft:air"); if (spots(id).length) bad.push(`${id} leaves ${spots(id).length}`);
+    }
+    if (i) continue;
+    if (k.mount) { clear(); if (place(id, AT)) bad.push(id + " floats"); put(id, k); const [h] = [...grid].find(([, p]) => p === stone); const b = new Block(at(h)); b.setType("minecraft:air"); world.afterEvents.playerBreakBlock.fire({ player, block: b, brokenBlockPermutation: stone }); if (spots(id).length || got()[id] !== 1) bad.push(id + " does not fall"); }
+    if (size > 1) { clear(); grid.set(key({ x: k.cells.at(-1)[0], y: k.cells.at(-1)[1], z: k.cells.at(-1)[2] }), stone); if (place(id, AT) !== false) bad.push(id + " needs room"); }
+    if (k.dye) { put(id, k); player.hand = new ItemStack("minecraft:lime_dye", 2); const was = spots(id); click(at(was.at(-1))); if (spots(`lf:lime_${kind}`).join() !== was.join() || player.hand.amount !== 1) bad.push(id + " takes no dye"); player.hand = undefined; }
+    if (k.sits) { put(id, k); let seats = 0; const all = spots(id); for (const p of all) { click(at(p)); if (player.riding) { seats++; player.riding.remove(); player.riding = undefined; } } const want = all.filter((_, c) => k.sits[c] || k.sits.some((s, o) => s && k.cells?.[o][0] === k.cells?.[c][0] && k.cells?.[o][2] === k.cells?.[c][2])).length; if (seats !== want || !want) bad.push(`${id} seats ${seats} of ${want}`); player.isSneaking = !!k.toggle; }
+    if ((k.toggle || k.pick) && !k.clock && !k.store && (!k.sits || k.toggle)) { put(id, k); const s = "lf:" + (k.toggle ?? "pick"), was = new Block(AT).permutation.getState(s), times = k.toggle ? 2 : k.pick; clicks++;
+      for (let c = 1; c <= times; c++) { click(at(spots(id).at(-1))); const now = spots(id).map((p) => new Block(at(p)).permutation.getState(s)); if (new Set(now).size !== 1 || (now[0] === was) !== (c === times)) bad.push(`${id} after click ${c}: ${now}`); } }
+    player.isSneaking = false;
+  }
+  ok(!bad.length && n === 566, "all decorations go down, change and come up whole", bad.length ? bad.slice(0, 12) : `${n} blocks, ${clicks} kinds to click`);
+  clear(); for (const [x, y] of [[0, 1], [1, 1], [0, 0], [1, 0]]) place(x ? "lf:blue_curtain" : "lf:red_curtain", { x, y, z: 0 });
+  const st = (x, y) => ["left", "right", "up", "open"].map((s) => +state({ x, y, z: 0 }, s)).join(""), before = [st(0, 0), st(1, 0), st(0, 1), st(1, 1)]; click({ x: 1, y: 0, z: 0 });
+  ok(before.join() === "0110,1010,0100,1000" && [st(0, 0), st(1, 1)].join() === "0111,1001", "curtains hang together and open together", before);
+  clear(); for (const [x, z] of [[0, 0], [1, 0], [0, 1]]) place("lf:red_rug", { x, y: 0, z }); grid.set("0,-1,0", stone); clear(); for (const p of ["0,-1,0", "1,-1,0", "0,-1,1"]) grid.set(p, stone); for (const [x, z] of [[0, 0], [1, 0], [0, 1]]) place("lf:red_rug", { x, y: 0, z });
+  ok(state(AT, "east") && state(AT, "south") && !state(AT, "north") && state({ x: 1, y: 0, z: 0 }, "west"), "rugs join");
+  for (const id of ["oak_wardrobe", "red_mailbox"]) { clear(); place("lf:" + id, AT); const e = live[0]; touch(e); const open = spots("lf:" + id).every((p) => state(at(p), "open")); e.box.setItem(3, new ItemStack("minecraft:apple", 7)); leave(); const shut = spots("lf:" + id).every((p) => !state(at(p), "open")); player.mode = "Survival"; for (let i = 0; i < 3; i++) hit(e); ok(open && shut && !spots("lf:" + id).length && !live.length && got()["minecraft:apple"] === 7 && got()["lf:" + id] === 1 && dropped.length === 2, `a ${id} opens, shuts and comes down whole`, got()); }
+  { // Everything of several blocks that a hand breaks from above: the storage drops itself, once.
+    clear(); place("lf:oak_wardrobe", AT); const up = new Block({ x: 0, y: 1, z: 0 }), was = up.permutation; up.setType("minecraft:air"); world.afterEvents.playerBreakBlock.fire({ player, block: up, brokenBlockPermutation: was }); ok(got()["lf:oak_wardrobe"] === 1 && dropped.length === 1 && !live.length, "a wardrobe broken at the top drops itself once", got()); }
+  clear(); place("lf:red_vending_machine", AT); click(AT); const free = dropped.length; player.hand = new ItemStack("minecraft:emerald", 2); click(AT); ok(!free && dropped.length === 1 && player.hand.amount === 1, "one snack for one emerald", got()); player.hand = undefined;
+  let time = 1000, abs = 25000; world.getTimeOfDay = () => time; world.getAbsoluteTime = () => abs; world.setAbsoluteTime = (t) => { abs = t; time = t % 24000; }; const old = dim.getEntities; let monsters = [{}]; dim.getEntities = (q) => (q.families ? monsters : old(q));
+  clear(); place("lf:red_framed_bed", AT); player.location = { x: 1.5, y: 0, z: 0.5 }; click(AT); const day = told.at(-1), home = !!player.spawn; time = 14000; abs = 38000; click(AT); const scary = told.at(-1); monsters = []; click(AT); const lies = player.location.z === 1.5; go(130);
+  ok(/only at night/.test(day) && home && /monsters/.test(scary) && lies && abs === 48000 && player.location.x === 1.5, "one sleeps through the night in a bed", [day, scary, abs, player.location]);
+  dim.getEntities = old; player.getComponent = get;
 }
 ok(!warned, "no warnings");
 console.log(failed ? `${failed} FAILED` : "all ok"); process.exitCode = failed ? 1 : 0;

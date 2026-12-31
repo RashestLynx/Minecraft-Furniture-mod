@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:light_blue_stocking"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:light_blue_wool"
+      }
+    ],
+    "pattern": [
+      "S ",
+      "W ",
+      "WW"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:white_wool"
+      },
+      "W": {
+        "item": "minecraft:light_blue_wool"
+      }
+    },
+    "result": {
+      "item": "lf:light_blue_stocking",
+      "count": 1
+    }
+  }
+}

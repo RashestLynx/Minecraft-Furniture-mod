@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/towel_rack_0_0",
+  "textures": {
+    "particle": "minecraft:block/magenta_wool",
+    "line": "minecraft:block/white_wool",
+    "steel": "living_furniture:block/room_steel",
+    "wool": "minecraft:block/magenta_wool"
+  }
+}

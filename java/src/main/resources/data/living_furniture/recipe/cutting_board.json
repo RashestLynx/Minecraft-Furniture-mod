@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "cutting_board",
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "B": "minecraft:bread",
+    "L": "minecraft:birch_slab"
+  },
+  "pattern": [
+    "IB",
+    "LL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:cutting_board"
+  }
+}

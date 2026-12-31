@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/potted_topiary_0_0",
+  "textures": {
+    "particle": "living_furniture:block/leaf",
+    "bark": "minecraft:block/oak_log",
+    "leaf": "living_furniture:block/leaf",
+    "pot": "minecraft:block/terracotta",
+    "soil": "minecraft:block/dirt"
+  }
+}

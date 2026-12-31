@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/hot_tub_1_3",
+  "textures": {
+    "particle": "minecraft:block/birch_planks",
+    "foam": "living_furniture:block/foam"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "picnic_table",
+  "key": {
+    "P": "minecraft:dark_oak_slab",
+    "S": "minecraft:dark_oak_planks"
+  },
+  "pattern": [
+    "PPP",
+    "S S",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:dark_oak_picnic_table"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:crimson_blinds"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:crimson_slab"
+      }
+    ],
+    "pattern": [
+      "TTT",
+      "LLL",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:crimson_slab"
+      },
+      "T": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "lf:crimson_blinds",
+      "count": 4
+    }
+  }
+}

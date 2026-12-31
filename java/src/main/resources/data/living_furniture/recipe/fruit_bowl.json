@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "fruit_bowl",
+  "key": {
+    "A": "minecraft:apple",
+    "B": "minecraft:bowl"
+  },
+  "pattern": [
+    "AAA",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:fruit_bowl"
+  }
+}

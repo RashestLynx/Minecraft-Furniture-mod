@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:acacia_wardrobe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:acacia_planks"
+      }
+    ],
+    "pattern": [
+      "PPP",
+      "PCP",
+      "PIP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:acacia_planks"
+      },
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "result": {
+      "item": "lf:acacia_wardrobe",
+      "count": 1
+    }
+  }
+}

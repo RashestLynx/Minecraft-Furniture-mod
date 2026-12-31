@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/string_lights_1_0",
+  "textures": {
+    "particle": "living_furniture:block/room_black",
+    "b0": "living_furniture:block/shade_lit",
+    "b1": "living_furniture:block/shade_lit",
+    "b2": "living_furniture:block/shade_lit",
+    "b3": "living_furniture:block/shade_lit"
+  }
+}

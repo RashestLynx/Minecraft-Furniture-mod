@@ -11,10 +11,12 @@ import * as Cooling from "./cooling.js";
 import * as Fridge from "./fridge.js";
 import * as Heater from "./heater.js";
 import * as Home from "./home.js";
+import * as Decor from "./decor.js";
+import * as Sleep from "./sleep.js";
 import { read } from "./cookbook.js";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry }) => {
-  for (const part of [Seats, Joins, Lights, Glow, Storage, Taps, Tall, Fridge, Heater, Home]) part.register(blockComponentRegistry, itemComponentRegistry);
+  for (const part of [Seats, Joins, Lights, Glow, Storage, Taps, Tall, Fridge, Heater, Home, Decor]) part.register(blockComponentRegistry, itemComponentRegistry);
 });
 
 function every(run) {
@@ -34,6 +36,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Seats.tick);
   every(Fridge.tickDoors);
   every(Home.tick);
+  every(Sleep.tick);
   system.runInterval(Heater.saveHeaters, 200);
 });
 system.beforeEvents.shutdown.subscribe(() => Heater.saveHeaters());
@@ -51,6 +54,7 @@ world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermut
   Fridge.broken(player, block, brokenBlockPermutation);
   Lights.ceilingGone(block);
   Home.broken(block, brokenBlockPermutation);
+  Decor.broken(block);
   const coal = Heater.brokenHeater(block, brokenBlockPermutation);
   if (coal > 0) block.dimension.spawnItem(new ItemStack("minecraft:coal", coal), block.center());
 });

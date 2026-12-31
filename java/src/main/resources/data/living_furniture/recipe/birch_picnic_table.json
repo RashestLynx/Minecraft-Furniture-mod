@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "picnic_table",
+  "key": {
+    "P": "minecraft:birch_slab",
+    "S": "minecraft:birch_planks"
+  },
+  "pattern": [
+    "PPP",
+    "S S",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:birch_picnic_table"
+  }
+}

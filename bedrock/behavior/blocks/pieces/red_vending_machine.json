@@ -1,0 +1,181 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:red_vending_machine",
+      "menu_category": {
+        "category": "none"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "lf:part": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.lf.vending_machine_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lfv_concrete_red",
+          "render_method": "opaque"
+        },
+        "body": {
+          "texture": "lfv_concrete_red",
+          "render_method": "opaque"
+        },
+        "dark": {
+          "texture": "lf_room_black",
+          "render_method": "opaque"
+        },
+        "digits": {
+          "texture": "lf_digits",
+          "render_method": "opaque"
+        },
+        "g1": {
+          "texture": "lfv_concrete_red",
+          "render_method": "opaque"
+        },
+        "g2": {
+          "texture": "lfv_concrete_yellow",
+          "render_method": "opaque"
+        },
+        "g3": {
+          "texture": "lfv_concrete_light_blue",
+          "render_method": "opaque"
+        },
+        "g4": {
+          "texture": "lfv_concrete_lime",
+          "render_method": "opaque"
+        },
+        "lamp": {
+          "texture": "lf_shade_lit",
+          "render_method": "opaque"
+        },
+        "steel": {
+          "texture": "lf_room_steel",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -6.5
+        ],
+        "size": [
+          16,
+          16,
+          14.5
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -6.5
+        ],
+        "size": [
+          16,
+          16,
+          14.5
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:light_emission": 7,
+      "lf:piece": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('lf:part') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.lf.vending_machine_1",
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -6.5
+            ],
+            "size": [
+              16,
+              16,
+              14.5
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -6.5
+            ],
+            "size": [
+              16,
+              16,
+              14.5
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

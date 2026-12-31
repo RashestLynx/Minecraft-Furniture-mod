@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/picture_frame_item",
+  "textures": {
+    "particle": "minecraft:block/mangrove_planks",
+    "p0": "living_furniture:block/picture_0",
+    "wood": "minecraft:block/mangrove_planks"
+  }
+}

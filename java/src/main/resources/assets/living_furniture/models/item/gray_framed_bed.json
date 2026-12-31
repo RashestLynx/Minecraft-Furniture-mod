@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/framed_bed_item",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "sheet": "minecraft:block/white_wool",
+    "wood": "minecraft:block/spruce_planks",
+    "wool": "minecraft:block/gray_wool"
+  }
+}

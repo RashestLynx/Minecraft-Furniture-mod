@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/crib_item",
+  "textures": {
+    "particle": "minecraft:block/bamboo_planks",
+    "sheet": "minecraft:block/white_wool",
+    "wood": "minecraft:block/bamboo_planks",
+    "wool": "minecraft:block/light_blue_wool"
+  }
+}

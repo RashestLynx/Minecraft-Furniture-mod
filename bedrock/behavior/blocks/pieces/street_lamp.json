@@ -1,0 +1,147 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:street_lamp",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "lf:lit": [
+          true,
+          false
+        ],
+        "lf:part": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.lf.street_lamp_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_room_grill",
+          "render_method": "opaque"
+        },
+        "lamp": {
+          "texture": "lf_shade_lit",
+          "render_method": "opaque"
+        },
+        "metal": {
+          "texture": "lf_room_grill",
+          "render_method": "opaque"
+        },
+        "off": {
+          "texture": "lf_shade",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -3,
+          0,
+          -3
+        ],
+        "size": [
+          6,
+          16,
+          6
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -3,
+          0,
+          -3
+        ],
+        "size": [
+          6,
+          16,
+          6
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:destructible_by_explosion": false,
+      "lf:piece": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('lf:part') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.lf.street_lamp_1",
+          "minecraft:selection_box": {
+            "origin": [
+              -1,
+              0,
+              -1
+            ],
+            "size": [
+              2,
+              16,
+              2
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -1,
+              0,
+              -1
+            ],
+            "size": [
+              2,
+              16,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lf:part') == 2",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.lf.street_lamp_2",
+            "bone_visibility": {
+              "p1": "q.block_state('lf:lit') == true",
+              "p2": "q.block_state('lf:lit') == false"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -4,
+              0,
+              -4
+            ],
+            "size": [
+              8,
+              15,
+              8
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -4,
+              0,
+              -4
+            ],
+            "size": [
+              8,
+              15,
+              8
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lf:lit') == true",
+        "components": {
+          "minecraft:light_emission": 15
+        }
+      }
+    ]
+  }
+}

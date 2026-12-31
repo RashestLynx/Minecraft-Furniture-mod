@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "picnic_table",
+  "key": {
+    "P": "minecraft:bamboo_slab",
+    "S": "minecraft:bamboo_planks"
+  },
+  "pattern": [
+    "PPP",
+    "S S",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:bamboo_picnic_table"
+  }
+}

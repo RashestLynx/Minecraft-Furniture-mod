@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "piano_stool",
+  "key": {
+    "W": "minecraft:red_wool",
+    "P": "minecraft:dark_oak_slab",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "W",
+    "P",
+    "S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:piano_stool"
+  }
+}

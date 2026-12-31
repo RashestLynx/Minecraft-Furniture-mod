@@ -1,0 +1,11 @@
+{
+  "parent": "living_furniture:block/template/pieces/wardrobe_2_0",
+  "textures": {
+    "particle": "minecraft:block/bamboo_planks",
+    "c1": "minecraft:block/red_wool",
+    "c2": "minecraft:block/blue_wool",
+    "c3": "minecraft:block/white_wool",
+    "dark": "minecraft:block/dark_oak_planks",
+    "wood": "minecraft:block/bamboo_planks"
+  }
+}

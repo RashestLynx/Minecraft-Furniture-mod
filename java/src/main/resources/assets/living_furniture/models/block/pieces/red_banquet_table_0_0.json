@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/banquet_table_0_0",
+  "textures": {
+    "particle": "minecraft:block/red_wool",
+    "cloth": "minecraft:block/red_wool",
+    "gold": "minecraft:block/gold_block"
+  }
+}

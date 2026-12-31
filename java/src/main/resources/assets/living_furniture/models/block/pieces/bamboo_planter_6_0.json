@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/planter_6_0",
+  "textures": {
+    "particle": "minecraft:block/bamboo_planks",
+    "dandelion": "minecraft:block/dandelion",
+    "poppy": "minecraft:block/poppy"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:spruce_tv_stand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:spruce_planks"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "PCP"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:spruce_slab"
+      },
+      "P": {
+        "item": "minecraft:spruce_planks"
+      },
+      "C": {
+        "item": "minecraft:chest"
+      }
+    },
+    "result": {
+      "item": "lf:spruce_tv_stand",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "flipbook_texture": "textures/blocks/lf_fan_blades",
+    "atlas_tile": "lf_fan_blades",
+    "ticks_per_frame": 2
+  },
+  {
+    "flipbook_texture": "textures/blocks/lf_shower_water",
+    "atlas_tile": "lf_shower_water",
+    "ticks_per_frame": 2
+  },
+  {
+    "flipbook_texture": "textures/blocks/lf_washing",
+    "atlas_tile": "lf_washing",
+    "ticks_per_frame": 2
+  },
+  {
+    "flipbook_texture": "textures/blocks/lf_arcade_screen",
+    "atlas_tile": "lf_arcade_screen",
+    "ticks_per_frame": 8
+  }
+]

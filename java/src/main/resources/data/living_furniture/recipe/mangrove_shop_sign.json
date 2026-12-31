@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "shop_sign",
+  "key": {
+    "P": "minecraft:mangrove_planks",
+    "I": "minecraft:ink_sac",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "PPP",
+    "PIP",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:mangrove_shop_sign"
+  }
+}

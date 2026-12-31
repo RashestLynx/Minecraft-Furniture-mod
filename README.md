@@ -1,9 +1,9 @@
 # Living Furniture
 
-248 kinds of furniture for the house and the patio, cave paintings, coal heaters, a fridge, a freezer, and a stove and two grills that cook 29 dishes. For Minecraft Java and Bedrock. It works by
+More than 800 pieces of furniture and decoration for the house, the garden and the town, cave paintings, coal heaters, a fridge, a freezer, and a stove and two grills that cook 29 dishes. For Minecraft Java and Bedrock. It works by
 itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) and [Living Weapons](https://github.com/RashestLynx/Minecraft-Living-Weapons).
 
-**[Download](#download)** · [Install](#install) · [Furniture](#furniture) · [Patio and grills](#patio-and-grills) · [Lights, shelves and boxes](#lights-shelves-and-boxes) · [Heaters](#heaters) · [Fridge and freezer](#fridge-and-freezer) · [Cooking](#cooking) · [With Living Seasons](#with-living-seasons)
+**[Download](#download)** · [Install](#install) · [Furniture](#furniture) · [Decorations](#decorations) · [Patio and grills](#patio-and-grills) · [Lights, shelves and boxes](#lights-shelves-and-boxes) · [Heaters](#heaters) · [Fridge and freezer](#fridge-and-freezer) · [Cooking](#cooking) · [With Living Seasons](#with-living-seasons)
 
 [![Watch the Living Furniture video](https://i.ytimg.com/vi/pxiUlsjg5RQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=pxiUlsjg5RQ)
 
@@ -15,6 +15,8 @@ itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Liv
 |---|---|---|
 | **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | **[⬇ living-furniture-java.jar](../../raw/main/download/living-furniture-java.jar)** |
 | **Bedrock** | Bedrock 1.26.30 (also written 26.30) or newer | **[⬇ living-furniture-bedrock.mcaddon](../../raw/main/download/living-furniture-bedrock.mcaddon)** |
+
+New in 2.3.0: [566 decorations](#decorations) in eight sets, from curtains and beds to a fountain, a piano and a Christmas tree.
 
 New in 2.2.0: [patio furniture and grills](#patio-and-grills), and three dishes to go with them.
 
@@ -88,6 +90,24 @@ Fridges and freezers from every older version of Living Furniture and Living Sea
 ![The same room at night](docs/furniture-night.jpg)
 
 ![A bathroom with a toilet, a sink and a bathtub](docs/bathroom.jpg)
+
+## Decorations
+
+![One of every kind of decoration](docs/decorations.png)
+
+77 kinds in eight sets. Wooden ones come in all 12 woods, colorful ones in 16 colors. **[Every piece and its recipe](docs/decorations.md)**
+
+- **Cozy home:** curtains and blinds that open together, rugs that join, clocks that show the time, mirrors, picture frames, cushions, house plants and vases.
+- **Bedroom:** beds and bunk beds you can sleep in, wardrobes, vanities, cribs and a teddy bear.
+- **Living room:** fireplaces, grandfather clocks, a piano you can play, a record player, a fish tank, TV stands, ceiling fans and a globe.
+- **Kitchen and bathroom:** a microwave, toasters, a coffee maker, a range hood, kitchen islands, bar stools, a shower, towel racks, a washing machine and a dryer.
+- **Garden:** porch swings, hammocks, picnic tables, a bird bath, a fountain, gnomes, planters, string lights, mailboxes, hot tubs and a flamingo.
+- **Town and shops:** street lamps, park benches, shop and road signs, market stalls, shop shelves, a cash register, vending machines, traffic cones, barriers and a fire hydrant.
+- **Fun and games:** pool tables, arcade machines, a dartboard, chess tables, computer desks and gaming chairs.
+- **Holidays:** a Christmas tree, wreaths, stockings, presents, carved pumpkins, banquet tables, a candelabra, a menorah and candy canes.
+
+Click things to see what they do: most open, light up, change or can be sat on. Mirrors shine but do not reflect. What hangs on a wall or a ceiling falls when that is gone.
+On Bedrock, hit the ones that hold things three times to take them down.
 
 ## Patio and grills
 
@@ -239,6 +259,8 @@ cd java
 
 `node bedrock/test/simulate.mjs` tries the Bedrock scripts, and `python3 tools/package.py` fills [`download`](download).
 `tools/generate.py` made the furniture of version 1.3.0. It is kept to look things up in, and does not run anymore, because it would delete everything newer.
-`tools/patio.py` makes the patio furniture and the grills, and leaves everything else alone.
+`tools/patio.py` makes the patio furniture and the grills, and `tools/pieces.py` the decorations from the sets in `tools/sets`. Both leave everything else alone.
+`tools/art.py` draws every texture in the game's own style, and `tools/icons.py` the inventory pictures of the older furniture on Bedrock.
+`tools/decor_docs.py` writes the page with their recipes, and `tools/check.py` looks for loose ends in all of it.
 
 This is an unofficial fan mod, not made or approved by Mojang or Microsoft.

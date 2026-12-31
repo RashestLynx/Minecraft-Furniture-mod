@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:lime_curtain"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:lime_wool"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "WWW",
+      "W W"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "W": {
+        "item": "minecraft:lime_wool"
+      }
+    },
+    "result": {
+      "item": "lf:lime_curtain",
+      "count": 4
+    }
+  }
+}

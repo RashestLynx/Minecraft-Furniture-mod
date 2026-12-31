@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:jungle_blinds"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:jungle_slab"
+      }
+    ],
+    "pattern": [
+      "TTT",
+      "LLL",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:jungle_slab"
+      },
+      "T": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "lf:jungle_blinds",
+      "count": 4
+    }
+  }
+}

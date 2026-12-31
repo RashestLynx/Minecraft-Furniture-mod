@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:traffic_cone"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:clay_ball"
+      }
+    ],
+    "pattern": [
+      " O ",
+      " W ",
+      "OOO"
+    ],
+    "key": {
+      "O": {
+        "item": "minecraft:orange_dye"
+      },
+      "W": {
+        "item": "minecraft:clay_ball"
+      }
+    },
+    "result": {
+      "item": "lf:traffic_cone",
+      "count": 4
+    }
+  }
+}

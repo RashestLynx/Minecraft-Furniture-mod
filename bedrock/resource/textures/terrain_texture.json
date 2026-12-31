@@ -384,6 +384,294 @@
     },
     "lf_smooth_stone": {
       "textures": "textures/blocks/stone_slab_top"
+    },
+    "lf_clock_0": {
+      "textures": "textures/blocks/lf_clock_0"
+    },
+    "lf_clock_1": {
+      "textures": "textures/blocks/lf_clock_1"
+    },
+    "lf_clock_10": {
+      "textures": "textures/blocks/lf_clock_10"
+    },
+    "lf_clock_11": {
+      "textures": "textures/blocks/lf_clock_11"
+    },
+    "lf_clock_2": {
+      "textures": "textures/blocks/lf_clock_2"
+    },
+    "lf_clock_3": {
+      "textures": "textures/blocks/lf_clock_3"
+    },
+    "lf_clock_4": {
+      "textures": "textures/blocks/lf_clock_4"
+    },
+    "lf_clock_5": {
+      "textures": "textures/blocks/lf_clock_5"
+    },
+    "lf_clock_6": {
+      "textures": "textures/blocks/lf_clock_6"
+    },
+    "lf_clock_7": {
+      "textures": "textures/blocks/lf_clock_7"
+    },
+    "lf_clock_8": {
+      "textures": "textures/blocks/lf_clock_8"
+    },
+    "lf_clock_9": {
+      "textures": "textures/blocks/lf_clock_9"
+    },
+    "lf_mirror": {
+      "textures": "textures/blocks/lf_mirror"
+    },
+    "lf_picture_0": {
+      "textures": "textures/blocks/lf_picture_0"
+    },
+    "lf_picture_1": {
+      "textures": "textures/blocks/lf_picture_1"
+    },
+    "lf_picture_2": {
+      "textures": "textures/blocks/lf_picture_2"
+    },
+    "lf_picture_3": {
+      "textures": "textures/blocks/lf_picture_3"
+    },
+    "lf_picture_4": {
+      "textures": "textures/blocks/lf_picture_4"
+    },
+    "lf_picture_5": {
+      "textures": "textures/blocks/lf_picture_5"
+    },
+    "lf_picture_6": {
+      "textures": "textures/blocks/lf_picture_6"
+    },
+    "lf_picture_7": {
+      "textures": "textures/blocks/lf_picture_7"
+    },
+    "lf_leaf_snake": {
+      "textures": "textures/blocks/lf_leaf_snake"
+    },
+    "lf_leaf_dark": {
+      "textures": "textures/blocks/lf_leaf_dark"
+    },
+    "lf_leaf": {
+      "textures": "textures/blocks/lf_leaf"
+    },
+    "lfv_allium": {
+      "textures": "textures/blocks/flower_allium"
+    },
+    "lfv_blue_orchid": {
+      "textures": "textures/blocks/flower_blue_orchid"
+    },
+    "lfv_dandelion": {
+      "textures": "textures/blocks/flower_dandelion"
+    },
+    "lfv_concrete_white": {
+      "textures": "textures/blocks/concrete_white"
+    },
+    "lfv_oxeye_daisy": {
+      "textures": "textures/blocks/flower_oxeye_daisy"
+    },
+    "lfv_poppy": {
+      "textures": "textures/blocks/flower_rose"
+    },
+    "lfv_concrete_light_gray": {
+      "textures": "textures/blocks/concrete_silver"
+    },
+    "lfv_concrete_gray": {
+      "textures": "textures/blocks/concrete_gray"
+    },
+    "lfv_concrete_black": {
+      "textures": "textures/blocks/concrete_black"
+    },
+    "lfv_concrete_brown": {
+      "textures": "textures/blocks/concrete_brown"
+    },
+    "lfv_concrete_red": {
+      "textures": "textures/blocks/concrete_red"
+    },
+    "lfv_concrete_orange": {
+      "textures": "textures/blocks/concrete_orange"
+    },
+    "lfv_concrete_yellow": {
+      "textures": "textures/blocks/concrete_yellow"
+    },
+    "lfv_concrete_lime": {
+      "textures": "textures/blocks/concrete_lime"
+    },
+    "lfv_concrete_green": {
+      "textures": "textures/blocks/concrete_green"
+    },
+    "lfv_concrete_cyan": {
+      "textures": "textures/blocks/concrete_cyan"
+    },
+    "lfv_concrete_light_blue": {
+      "textures": "textures/blocks/concrete_light_blue"
+    },
+    "lfv_concrete_blue": {
+      "textures": "textures/blocks/concrete_blue"
+    },
+    "lfv_concrete_purple": {
+      "textures": "textures/blocks/concrete_purple"
+    },
+    "lfv_concrete_magenta": {
+      "textures": "textures/blocks/concrete_magenta"
+    },
+    "lfv_concrete_pink": {
+      "textures": "textures/blocks/concrete_pink"
+    },
+    "lf_light_fur": {
+      "textures": "textures/blocks/lf_light_fur"
+    },
+    "lfv_bricks": {
+      "textures": "textures/blocks/brick"
+    },
+    "lfv_stone_bricks": {
+      "textures": "textures/blocks/stonebrick"
+    },
+    "lfv_deepslate_bricks": {
+      "textures": "textures/blocks/deepslate/deepslate_bricks"
+    },
+    "lfv_quartz_block_side": {
+      "textures": "textures/blocks/quartz_block_side"
+    },
+    "lf_piano_keys": {
+      "textures": "textures/blocks/lf_piano_keys"
+    },
+    "lf_record": {
+      "textures": "textures/blocks/lf_record"
+    },
+    "lfv_glass": {
+      "textures": "textures/blocks/glass"
+    },
+    "lfv_sand": {
+      "textures": "textures/blocks/sand"
+    },
+    "lf_deep_water": {
+      "textures": "textures/blocks/lf_deep_water"
+    },
+    "lf_fan_blades": {
+      "textures": "textures/blocks/lf_fan_blades"
+    },
+    "lf_globe": {
+      "textures": "textures/blocks/lf_globe"
+    },
+    "lf_toast": {
+      "textures": "textures/blocks/lf_toast"
+    },
+    "lf_shower_water": {
+      "textures": "textures/blocks/lf_shower_water"
+    },
+    "lf_washing": {
+      "textures": "textures/blocks/lf_washing"
+    },
+    "lf_foam": {
+      "textures": "textures/blocks/lf_foam"
+    },
+    "lf_skin": {
+      "textures": "textures/blocks/lf_skin"
+    },
+    "lf_shop_icon_0": {
+      "textures": "textures/blocks/lf_shop_icon_0"
+    },
+    "lf_shop_icon_1": {
+      "textures": "textures/blocks/lf_shop_icon_1"
+    },
+    "lf_shop_icon_2": {
+      "textures": "textures/blocks/lf_shop_icon_2"
+    },
+    "lf_shop_icon_3": {
+      "textures": "textures/blocks/lf_shop_icon_3"
+    },
+    "lf_shop_icon_4": {
+      "textures": "textures/blocks/lf_shop_icon_4"
+    },
+    "lf_shop_icon_5": {
+      "textures": "textures/blocks/lf_shop_icon_5"
+    },
+    "lf_shop_icon_6": {
+      "textures": "textures/blocks/lf_shop_icon_6"
+    },
+    "lf_shop_icon_7": {
+      "textures": "textures/blocks/lf_shop_icon_7"
+    },
+    "lf_road_0": {
+      "textures": "textures/blocks/lf_road_0"
+    },
+    "lf_road_1": {
+      "textures": "textures/blocks/lf_road_1"
+    },
+    "lf_road_2": {
+      "textures": "textures/blocks/lf_road_2"
+    },
+    "lf_road_3": {
+      "textures": "textures/blocks/lf_road_3"
+    },
+    "lf_road_4": {
+      "textures": "textures/blocks/lf_road_4"
+    },
+    "lf_road_5": {
+      "textures": "textures/blocks/lf_road_5"
+    },
+    "lf_digits": {
+      "textures": "textures/blocks/lf_digits"
+    },
+    "lf_felt": {
+      "textures": "textures/blocks/lf_felt"
+    },
+    "lf_arcade_screen": {
+      "textures": "textures/blocks/lf_arcade_screen"
+    },
+    "lf_dartboard": {
+      "textures": "textures/blocks/lf_dartboard"
+    },
+    "lf_chess": {
+      "textures": "textures/blocks/lf_chess"
+    },
+    "lf_pine": {
+      "textures": "textures/blocks/lf_pine"
+    },
+    "lf_pumpkin_happy": {
+      "textures": "textures/blocks/lf_pumpkin_happy"
+    },
+    "lf_pumpkin_happy_lit": {
+      "textures": "textures/blocks/lf_pumpkin_happy_lit"
+    },
+    "lfv_pumpkin_side": {
+      "textures": "textures/blocks/pumpkin_side"
+    },
+    "lfv_pumpkin_top": {
+      "textures": "textures/blocks/pumpkin_top"
+    },
+    "lf_pumpkin_scary": {
+      "textures": "textures/blocks/lf_pumpkin_scary"
+    },
+    "lf_pumpkin_scary_lit": {
+      "textures": "textures/blocks/lf_pumpkin_scary_lit"
+    },
+    "lf_pumpkin_cat": {
+      "textures": "textures/blocks/lf_pumpkin_cat"
+    },
+    "lf_pumpkin_cat_lit": {
+      "textures": "textures/blocks/lf_pumpkin_cat_lit"
+    },
+    "lf_candy": {
+      "textures": "textures/blocks/lf_candy"
+    },
+    "lfv_terracotta": {
+      "textures": "textures/blocks/hardened_clay"
+    },
+    "lfv_dirt": {
+      "textures": "textures/blocks/dirt"
+    },
+    "lfv_oak_log": {
+      "textures": "textures/blocks/log_oak"
+    },
+    "lfv_gold_block": {
+      "textures": "textures/blocks/gold_block"
+    },
+    "lfv_smooth_stone": {
+      "textures": "textures/blocks/stone_slab_top"
     }
   }
 }

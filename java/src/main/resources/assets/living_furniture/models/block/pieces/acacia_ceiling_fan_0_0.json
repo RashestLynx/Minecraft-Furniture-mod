@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/ceiling_fan_0_0",
+  "textures": {
+    "particle": "minecraft:block/acacia_planks",
+    "metal": "living_furniture:block/fridge_handle"
+  }
+}

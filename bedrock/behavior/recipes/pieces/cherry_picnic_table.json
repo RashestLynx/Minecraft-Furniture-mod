@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:cherry_picnic_table"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:cherry_slab"
+      }
+    ],
+    "pattern": [
+      "PPP",
+      "S S",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:cherry_slab"
+      },
+      "S": {
+        "item": "minecraft:cherry_planks"
+      }
+    },
+    "result": {
+      "item": "lf:cherry_picnic_table",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:christmas_tree",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "lf:lit": [
+          true,
+          false
+        ],
+        "lf:part": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.lf.christmas_tree_0",
+        "bone_visibility": {
+          "p1": "q.block_state('lf:lit') == true"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_pine",
+          "render_method": "opaque"
+        },
+        "bark": {
+          "texture": "lfv_oak_log",
+          "render_method": "opaque"
+        },
+        "gold": {
+          "texture": "lfv_gold_block",
+          "render_method": "opaque"
+        },
+        "lamp": {
+          "texture": "lf_shade_lit",
+          "render_method": "opaque"
+        },
+        "o0": {
+          "texture": "lfv_concrete_red",
+          "render_method": "opaque"
+        },
+        "o1": {
+          "texture": "lfv_gold_block",
+          "render_method": "opaque"
+        },
+        "o2": {
+          "texture": "lfv_concrete_light_blue",
+          "render_method": "opaque"
+        },
+        "o3": {
+          "texture": "lfv_concrete_white",
+          "render_method": "opaque"
+        },
+        "pine": {
+          "texture": "lf_pine",
+          "render_method": "opaque"
+        },
+        "pot": {
+          "texture": "lfv_concrete_red",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "lf:piece": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('lf:part') == 1",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.lf.christmas_tree_1",
+            "bone_visibility": {
+              "p1": "q.block_state('lf:lit') == true"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lf:part') == 2",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.lf.christmas_tree_2",
+            "bone_visibility": {
+              "p1": "q.block_state('lf:lit') == true"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -5,
+              0,
+              -5
+            ],
+            "size": [
+              10,
+              16,
+              10
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -5,
+              0,
+              -5
+            ],
+            "size": [
+              10,
+              16,
+              10
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('lf:lit') == true",
+        "components": {
+          "minecraft:light_emission": 13
+        }
+      }
+    ]
+  }
+}

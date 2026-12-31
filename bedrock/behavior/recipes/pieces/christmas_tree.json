@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:christmas_tree"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:spruce_sapling"
+      }
+    ],
+    "pattern": [
+      " G ",
+      "RSR",
+      " D "
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:gold_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "S": {
+        "item": "minecraft:spruce_sapling"
+      },
+      "D": {
+        "item": "minecraft:red_dye"
+      }
+    },
+    "result": {
+      "item": "lf:christmas_tree",
+      "count": 1
+    }
+  }
+}

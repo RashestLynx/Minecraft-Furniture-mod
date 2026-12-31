@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:jungle_planter"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:jungle_planks"
+      }
+    ],
+    "pattern": [
+      "FDF",
+      "PPP"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:poppy"
+      },
+      "D": {
+        "item": "minecraft:dirt"
+      },
+      "P": {
+        "item": "minecraft:jungle_planks"
+      }
+    },
+    "result": {
+      "item": "lf:jungle_planter",
+      "count": 1
+    }
+  }
+}

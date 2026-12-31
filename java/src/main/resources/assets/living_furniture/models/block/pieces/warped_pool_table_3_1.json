@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/pool_table_3_1",
+  "textures": {
+    "particle": "minecraft:block/warped_planks",
+    "b0": "minecraft:block/white_concrete",
+    "b5": "minecraft:block/orange_concrete"
+  }
+}

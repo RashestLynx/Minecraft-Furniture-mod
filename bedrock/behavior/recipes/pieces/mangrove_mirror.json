@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:mangrove_mirror"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:mangrove_planks"
+      }
+    ],
+    "pattern": [
+      "PGP",
+      "PGP",
+      "PIP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:mangrove_planks"
+      },
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "result": {
+      "item": "lf:mangrove_mirror",
+      "count": 1
+    }
+  }
+}

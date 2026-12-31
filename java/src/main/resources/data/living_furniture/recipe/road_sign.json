@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "road_sign",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "D": "minecraft:red_dye",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "NNN",
+    "NDN",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:road_sign"
+  }
+}

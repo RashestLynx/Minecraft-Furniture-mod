@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "tv_stand",
+  "key": {
+    "S": "minecraft:crimson_slab",
+    "P": "minecraft:crimson_planks",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "SSS",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:crimson_tv_stand"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:magenta_rug"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:magenta_carpet"
+      }
+    ],
+    "pattern": [
+      "CSC"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:magenta_carpet"
+      },
+      "S": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "lf:magenta_rug",
+      "count": 2
+    }
+  }
+}

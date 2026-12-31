@@ -1,0 +1,11 @@
+{
+  "parent": "living_furniture:block/template/pieces/washing_machine_item",
+  "textures": {
+    "particle": "living_furniture:block/room_white",
+    "blue": "minecraft:block/light_blue_wool",
+    "body": "living_furniture:block/room_white",
+    "dark": "living_furniture:block/room_black",
+    "glass": "living_furniture:block/room_water",
+    "steel": "living_furniture:block/room_steel"
+  }
+}

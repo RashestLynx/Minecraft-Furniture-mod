@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:bamboo_planter"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:bamboo_planks"
+      }
+    ],
+    "pattern": [
+      "FDF",
+      "PPP"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:poppy"
+      },
+      "D": {
+        "item": "minecraft:dirt"
+      },
+      "P": {
+        "item": "minecraft:bamboo_planks"
+      }
+    },
+    "result": {
+      "item": "lf:bamboo_planter",
+      "count": 1
+    }
+  }
+}

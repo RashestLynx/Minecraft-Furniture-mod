@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "washing_machine",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "G": "minecraft:glass",
+    "W": "minecraft:water_bucket"
+  },
+  "pattern": [
+    "IRI",
+    "IGI",
+    "IWI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:washing_machine"
+  }
+}

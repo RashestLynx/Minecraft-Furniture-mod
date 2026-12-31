@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/mirror_0_0",
+  "textures": {
+    "particle": "minecraft:block/dark_oak_planks",
+    "glass": "living_furniture:block/mirror",
+    "wood": "minecraft:block/dark_oak_planks"
+  }
+}

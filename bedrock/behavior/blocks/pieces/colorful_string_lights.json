@@ -1,0 +1,153 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:colorful_string_lights",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "lf:lit": [
+          true,
+          false
+        ],
+        "lf:left": [
+          false,
+          true
+        ],
+        "lf:right": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.lf.colorful_string_lights_0",
+        "bone_visibility": {
+          "p1": "q.block_state('lf:lit') == true",
+          "p2": "q.block_state('lf:lit') == false"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_room_black",
+          "render_method": "opaque"
+        },
+        "b0": {
+          "texture": "lfv_concrete_red",
+          "render_method": "opaque"
+        },
+        "b1": {
+          "texture": "lfv_concrete_yellow",
+          "render_method": "opaque"
+        },
+        "b2": {
+          "texture": "lfv_concrete_lime",
+          "render_method": "opaque"
+        },
+        "b3": {
+          "texture": "lfv_concrete_light_blue",
+          "render_method": "opaque"
+        },
+        "off": {
+          "texture": "lf_room_grill",
+          "render_method": "opaque"
+        },
+        "wire": {
+          "texture": "lf_room_black",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          9,
+          -2
+        ],
+        "size": [
+          16,
+          7,
+          4
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.1
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "lf:piece": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('lf:lit') == true",
+        "components": {
+          "minecraft:light_emission": 11
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

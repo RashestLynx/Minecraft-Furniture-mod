@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "fish_tank",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass",
+    "F": "minecraft:cod",
+    "S": "minecraft:sand"
+  },
+  "pattern": [
+    "III",
+    "GFG",
+    "GSG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:fish_tank"
+  }
+}

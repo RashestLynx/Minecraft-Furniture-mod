@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/microwave_1_0",
+  "textures": {
+    "particle": "living_furniture:block/room_steel",
+    "black": "living_furniture:block/room_black"
+  }
+}

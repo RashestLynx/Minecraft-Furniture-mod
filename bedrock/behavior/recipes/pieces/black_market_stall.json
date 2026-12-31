@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:black_market_stall"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:black_wool"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      "S S",
+      "PPP"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:black_wool"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "P": {
+        "item": "minecraft:oak_planks"
+      }
+    },
+    "result": {
+      "item": "lf:black_market_stall",
+      "count": 1
+    }
+  }
+}

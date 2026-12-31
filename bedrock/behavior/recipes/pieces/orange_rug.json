@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:orange_rug"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:orange_carpet"
+      }
+    ],
+    "pattern": [
+      "CSC"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:orange_carpet"
+      },
+      "S": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "lf:orange_rug",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/kitchen_island_5_0",
+  "textures": {
+    "particle": "minecraft:block/bamboo_planks",
+    "dark": "minecraft:block/dark_oak_planks",
+    "metal": "living_furniture:block/fridge_handle",
+    "wood": "minecraft:block/bamboo_planks"
+  }
+}

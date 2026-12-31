@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/hammock_0_1",
+  "textures": {
+    "particle": "minecraft:block/orange_wool",
+    "line": "minecraft:block/white_wool",
+    "wool": "minecraft:block/orange_wool"
+  }
+}

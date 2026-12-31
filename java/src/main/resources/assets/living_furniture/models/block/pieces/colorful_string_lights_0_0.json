@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/colorful_string_lights_0_0",
+  "textures": {
+    "particle": "living_furniture:block/room_black",
+    "wire": "living_furniture:block/room_black"
+  }
+}

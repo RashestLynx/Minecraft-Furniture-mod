@@ -1,0 +1,149 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_0_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_1_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_2_0"
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_3_0"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_4_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_5_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_6_0"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_7_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_8_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_9_0"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_10_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_11_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_12_0"
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_13_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_14_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_15_0"
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/cyan_rug_16_0"
+      }
+    }
+  ]
+}

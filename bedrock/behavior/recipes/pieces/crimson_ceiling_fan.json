@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:crimson_ceiling_fan"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:crimson_slab"
+      }
+    ],
+    "pattern": [
+      "LIL",
+      " G ",
+      "LIL"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:crimson_slab"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "G": {
+        "item": "minecraft:glowstone_dust"
+      }
+    },
+    "result": {
+      "item": "lf:crimson_ceiling_fan",
+      "count": 1
+    }
+  }
+}

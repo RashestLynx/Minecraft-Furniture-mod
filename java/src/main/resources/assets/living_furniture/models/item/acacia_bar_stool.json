@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/bar_stool_item",
+  "textures": {
+    "particle": "minecraft:block/acacia_planks",
+    "metal": "living_furniture:block/fridge_handle",
+    "pad": "minecraft:block/red_wool",
+    "wood": "minecraft:block/acacia_planks"
+  }
+}

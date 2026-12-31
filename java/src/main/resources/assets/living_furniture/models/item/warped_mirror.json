@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/mirror_item",
+  "textures": {
+    "particle": "minecraft:block/warped_planks",
+    "glass": "living_furniture:block/mirror",
+    "wood": "minecraft:block/warped_planks"
+  }
+}

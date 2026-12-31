@@ -1,10 +1,17 @@
-"""Draws docs/furniture.png. Give it a folder with the block textures of Bedrock's resource pack."""
-import sys
+"""Draws docs/furniture.png, with our own drawings in place of the game's textures."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from shapes import *
+from art import ART, planks, surface
+from pieces import COLORS, WOODS
 
-van = lambda n: Image.open(Path(sys.argv[1])/f'{n}.png').convert('RGB').resize((16, 16), 0)
+OWN = {**OWN, **{k: v for k, v in ART.items() if k in OWN}}
+def van(n):
+    """Something like the game's texture of that name."""
+    if n.startswith('wool_colored_'): c = n[13:]; return surface(c, COLORS['light_gray' if c == 'silver' else c], 'cloth')
+    w = n.replace('planks_big_oak', 'dark_oak').replace('stripped_', '').replace('_log_side', '').replace('_log', '').replace('planks_', '').replace('_planks', '')
+    if w in WOODS: return planks(n, WOODS[w])
+    return surface(n, {'gold_block': 'f6d03d', 'iron_block': 'dcdcdc', 'copper_block': 'c06b4f'}[n], 'metal')
 wood = lambda n, d='stripped_oak_log': {**OWN, 'wood': van(n), 'drawer': van(d), 'metal': OWN['fridge_handle']}
 wool = lambda c: {'wool': van('wool_colored_' + c), 'foot': van('planks_big_oak')}
 C = COUCH
@@ -23,6 +30,6 @@ shots = [('Couch', alone, wool('red'), 14, (8, 8, 8)), ('Three together', long, 
 W, H = 340, 340
 out = Image.new('RGB', (W*4, H*4), (58, 66, 74)); d = ImageDraw.Draw(out); ft = ImageFont.load_default(22)
 for n, (name, bs, T, scale, mid) in enumerate(shots):
-    x, y = n % 4 * W, n // 4 * H; im = draw(whole(bs), T, size=(W, H - 40), scale=scale * .84, mid=mid)
+    x, y = n % 4 * W, n // 4 * H; im = draw(whole(bs), T, size=(W, H - 40), scale=scale * .84, mid=mid, sharp=True)
     out.paste(im, (x, y + 40), im); d.text((x + W/2, y + 24), name, font=ft, fill=(240, 240, 240), anchor='mm')
 out.save(Path(__file__).resolve().parent.parent/'docs/furniture.png')

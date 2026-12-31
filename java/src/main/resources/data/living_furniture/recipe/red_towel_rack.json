@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "towel_rack",
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "W": "minecraft:red_wool"
+  },
+  "pattern": [
+    "III",
+    "W W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:red_towel_rack"
+  }
+}

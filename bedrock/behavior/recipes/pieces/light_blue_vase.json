@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:light_blue_vase"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:light_blue_terracotta"
+      }
+    ],
+    "pattern": [
+      "T T",
+      "T T",
+      " T "
+    ],
+    "key": {
+      "T": {
+        "item": "minecraft:light_blue_terracotta"
+      }
+    },
+    "result": {
+      "item": "lf:light_blue_vase",
+      "count": 1
+    }
+  }
+}

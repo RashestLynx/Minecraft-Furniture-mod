@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:pale_oak_tv_stand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:pale_oak_planks"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "PCP"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:pale_oak_slab"
+      },
+      "P": {
+        "item": "minecraft:pale_oak_planks"
+      },
+      "C": {
+        "item": "minecraft:chest"
+      }
+    },
+    "result": {
+      "item": "lf:pale_oak_tv_stand",
+      "count": 1
+    }
+  }
+}

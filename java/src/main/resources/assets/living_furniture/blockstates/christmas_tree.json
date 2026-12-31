@@ -1,0 +1,55 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/christmas_tree_0_0"
+      }
+    },
+    {
+      "when": {
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/christmas_tree_0_1"
+      }
+    },
+    {
+      "when": {
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/christmas_tree_0_2"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/christmas_tree_1_0"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/christmas_tree_1_1"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "part": "2"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/christmas_tree_1_2"
+      }
+    }
+  ]
+}

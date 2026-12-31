@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/computer_desk_2_0",
+  "textures": {
+    "particle": "minecraft:block/mangrove_planks",
+    "screen": "living_furniture:block/picture_1"
+  }
+}

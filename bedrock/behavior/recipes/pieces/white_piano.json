@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:white_piano"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:noteblock"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      "QNQ",
+      "PPP"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:white_wool"
+      },
+      "Q": {
+        "item": "minecraft:quartz"
+      },
+      "N": {
+        "item": "minecraft:noteblock"
+      },
+      "P": {
+        "item": "minecraft:dark_oak_planks"
+      }
+    },
+    "result": {
+      "item": "lf:white_piano",
+      "count": 1
+    }
+  }
+}

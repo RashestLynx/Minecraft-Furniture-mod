@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/rug_12_0",
+  "textures": {
+    "particle": "minecraft:block/cyan_wool",
+    "line": "minecraft:block/white_wool"
+  }
+}

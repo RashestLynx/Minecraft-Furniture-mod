@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:cyan_framed_bed"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:cyan_wool"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "WWW",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:spruce_planks"
+      },
+      "W": {
+        "item": "minecraft:cyan_wool"
+      }
+    },
+    "result": {
+      "item": "lf:cyan_framed_bed",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "fireplace",
+  "key": {
+    "P": "minecraft:dark_oak_slab",
+    "B": "minecraft:quartz_block",
+    "C": "minecraft:campfire"
+  },
+  "pattern": [
+    "PPP",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:quartz_fireplace"
+  }
+}

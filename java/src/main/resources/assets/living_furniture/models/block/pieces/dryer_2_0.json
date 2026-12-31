@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/dryer_2_0",
+  "textures": {
+    "particle": "living_furniture:block/room_white",
+    "spin": "living_furniture:block/washing"
+  }
+}

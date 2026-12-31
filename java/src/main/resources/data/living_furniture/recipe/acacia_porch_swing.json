@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "porch_swing",
+  "key": {
+    "P": "minecraft:acacia_planks",
+    "S": "minecraft:string",
+    "L": "minecraft:acacia_slab"
+  },
+  "pattern": [
+    "PPP",
+    "S S",
+    "PLP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:acacia_porch_swing"
+  }
+}

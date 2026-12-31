@@ -1,0 +1,12 @@
+{
+  "parent": "living_furniture:block/template/pieces/shop_shelf_0_0",
+  "textures": {
+    "particle": "minecraft:block/warped_planks",
+    "g1": "minecraft:block/red_concrete",
+    "g2": "minecraft:block/yellow_concrete",
+    "g3": "minecraft:block/light_blue_concrete",
+    "g4": "minecraft:block/lime_concrete",
+    "steel": "living_furniture:block/room_white",
+    "wood": "minecraft:block/warped_planks"
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_0_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_0_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_0_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_0_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_0_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_0_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_1_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_1_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_1_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "0",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_1_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_2_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_2_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_2_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "1",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_2_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_3_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_3_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_3_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "2",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_3_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_4_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_4_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_4_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "3",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_4_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "4",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_5_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "4",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_5_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "4",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_5_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "4",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_5_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "pick": "5",
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_6_1"
+      }
+    },
+    {
+      "when": {
+        "pick": "5",
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_6_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "pick": "5",
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_6_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "pick": "5",
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/road_sign_6_1",
+        "y": 270
+      }
+    }
+  ]
+}

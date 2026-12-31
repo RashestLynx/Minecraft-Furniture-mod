@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "grandfather_clock",
+  "key": {
+    "P": "minecraft:acacia_planks",
+    "C": "minecraft:clock",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "PCP",
+    "PGP",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:acacia_grandfather_clock"
+  }
+}

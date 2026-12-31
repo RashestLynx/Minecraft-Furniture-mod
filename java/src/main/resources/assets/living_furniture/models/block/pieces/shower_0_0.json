@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/shower_0_0",
+  "textures": {
+    "particle": "living_furniture:block/room_white",
+    "glass": "minecraft:block/glass",
+    "steel": "living_furniture:block/room_steel",
+    "tile": "minecraft:block/quartz_block_side",
+    "white": "living_furniture:block/room_white"
+  }
+}

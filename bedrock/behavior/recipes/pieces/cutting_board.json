@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:cutting_board"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:birch_slab"
+      }
+    ],
+    "pattern": [
+      "IB",
+      "LL"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_nugget"
+      },
+      "B": {
+        "item": "minecraft:bread"
+      },
+      "L": {
+        "item": "minecraft:birch_slab"
+      }
+    },
+    "result": {
+      "item": "lf:cutting_board",
+      "count": 1
+    }
+  }
+}

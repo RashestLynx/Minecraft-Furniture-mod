@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:magenta_vase"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:magenta_terracotta"
+      }
+    ],
+    "pattern": [
+      "T T",
+      "T T",
+      " T "
+    ],
+    "key": {
+      "T": {
+        "item": "minecraft:magenta_terracotta"
+      }
+    },
+    "result": {
+      "item": "lf:magenta_vase",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/candelabra_0_0",
+  "textures": {
+    "particle": "minecraft:block/gold_block",
+    "gold": "minecraft:block/gold_block",
+    "wax": "living_furniture:block/candle"
+  }
+}

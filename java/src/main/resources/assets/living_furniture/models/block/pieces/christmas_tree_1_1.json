@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/christmas_tree_1_1",
+  "textures": {
+    "particle": "living_furniture:block/pine",
+    "lamp": "living_furniture:block/shade_lit"
+  }
+}

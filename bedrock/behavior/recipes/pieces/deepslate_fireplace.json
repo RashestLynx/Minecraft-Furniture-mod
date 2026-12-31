@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:deepslate_fireplace"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:deepslate_bricks"
+      }
+    ],
+    "pattern": [
+      "PPP",
+      "BCB",
+      "BBB"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:dark_oak_slab"
+      },
+      "B": {
+        "item": "minecraft:deepslate_bricks"
+      },
+      "C": {
+        "item": "minecraft:campfire"
+      }
+    },
+    "result": {
+      "item": "lf:deepslate_fireplace",
+      "count": 1
+    }
+  }
+}

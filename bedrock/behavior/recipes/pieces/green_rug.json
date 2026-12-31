@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:green_rug"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:green_carpet"
+      }
+    ],
+    "pattern": [
+      "CSC"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:green_carpet"
+      },
+      "S": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "lf:green_rug",
+      "count": 2
+    }
+  }
+}

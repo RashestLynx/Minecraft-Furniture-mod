@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/picnic_table_0_4",
+  "textures": {
+    "particle": "minecraft:block/pale_oak_planks",
+    "wood": "minecraft:block/pale_oak_planks"
+  }
+}

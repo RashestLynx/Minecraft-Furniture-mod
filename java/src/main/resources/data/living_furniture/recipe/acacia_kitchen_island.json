@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "kitchen_island",
+  "key": {
+    "Q": "minecraft:quartz",
+    "P": "minecraft:acacia_planks",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "QQQ",
+    "PCP",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:acacia_kitchen_island"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:coffee_maker"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:cocoa_beans"
+      }
+    ],
+    "pattern": [
+      "III",
+      "IRC",
+      "III"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "C": {
+        "item": "minecraft:cocoa_beans"
+      }
+    },
+    "result": {
+      "item": "lf:coffee_maker",
+      "count": 1
+    }
+  }
+}

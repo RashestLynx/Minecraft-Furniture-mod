@@ -1,0 +1,77 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "living_furniture:block/pieces/black_banquet_table_0_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/black_banquet_table_1_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/black_banquet_table_2_0"
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/black_banquet_table_3_0"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/black_banquet_table_4_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/black_banquet_table_5_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/black_banquet_table_6_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/black_banquet_table_7_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/black_banquet_table_8_0"
+      }
+    }
+  ]
+}

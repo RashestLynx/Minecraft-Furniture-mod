@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/vase_item",
+  "textures": {
+    "particle": "minecraft:block/yellow_concrete",
+    "dark": "living_furniture:block/room_black",
+    "glaze": "minecraft:block/yellow_concrete",
+    "poppy": "minecraft:block/poppy"
+  }
+}

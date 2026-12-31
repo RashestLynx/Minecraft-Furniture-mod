@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "porch_swing",
+  "key": {
+    "P": "minecraft:birch_planks",
+    "S": "minecraft:string",
+    "L": "minecraft:birch_slab"
+  },
+  "pattern": [
+    "PPP",
+    "S S",
+    "PLP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:birch_porch_swing"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/shop_sign_0_0",
+  "textures": {
+    "particle": "minecraft:block/warped_planks",
+    "wood": "minecraft:block/warped_planks"
+  }
+}

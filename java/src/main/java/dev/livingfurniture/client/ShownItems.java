@@ -49,6 +49,7 @@ public class ShownItems<T extends HandEntity> implements BlockEntityRenderer<T, 
 		BlockEntityRenderers.register(Home.DISPLAY, ShownItems::new);
 		BlockEntityRenderers.register(Home.CRATES, ShownItems::new);
 		BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, Home.BRASS_CHANDELIER, Home.ANTLER_CHANDELIER, Home.CANDLE_SCONCE, Home.GLASS_LAMP, Home.BRASS_LANTERN, Home.OIL_LAMP, dev.livingfurniture.home.CavePainting.BLOCK, dev.livingfurniture.block.ModBlocks.FIRE_PIT);
+		for (var b : dev.livingfurniture.decor.Pieces.ALL) if (b instanceof dev.livingfurniture.decor.PieceBlock p && p.spec.cut) BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, b);
 	}
 
 	@Override

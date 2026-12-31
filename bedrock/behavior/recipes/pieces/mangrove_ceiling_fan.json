@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:mangrove_ceiling_fan"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:mangrove_slab"
+      }
+    ],
+    "pattern": [
+      "LIL",
+      " G ",
+      "LIL"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:mangrove_slab"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "G": {
+        "item": "minecraft:glowstone_dust"
+      }
+    },
+    "result": {
+      "item": "lf:mangrove_ceiling_fan",
+      "count": 1
+    }
+  }
+}

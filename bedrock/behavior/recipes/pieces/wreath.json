@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:wreath"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:spruce_leaves"
+      }
+    ],
+    "pattern": [
+      "LLL",
+      "LBL",
+      "LRL"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:spruce_leaves"
+      },
+      "B": {
+        "item": "minecraft:sweet_berries"
+      },
+      "R": {
+        "item": "minecraft:red_dye"
+      }
+    },
+    "result": {
+      "item": "lf:wreath",
+      "count": 1
+    }
+  }
+}

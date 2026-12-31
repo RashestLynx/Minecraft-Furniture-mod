@@ -1,0 +1,39 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/crimson_bar_stool_0_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/crimson_bar_stool_0_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/crimson_bar_stool_0_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "living_furniture:block/pieces/crimson_bar_stool_0_0",
+        "y": 270
+      }
+    }
+  ]
+}

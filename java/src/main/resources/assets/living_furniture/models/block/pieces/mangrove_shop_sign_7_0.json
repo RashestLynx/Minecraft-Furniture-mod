@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/shop_sign_7_0",
+  "textures": {
+    "particle": "minecraft:block/mangrove_planks",
+    "i6": "living_furniture:block/shop_icon_6"
+  }
+}

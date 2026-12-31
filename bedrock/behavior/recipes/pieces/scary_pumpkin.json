@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:scary_pumpkin"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:pumpkin"
+      }
+    ],
+    "pattern": [
+      "T",
+      "P"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:pumpkin"
+      },
+      "T": {
+        "item": "minecraft:torch"
+      }
+    },
+    "result": {
+      "item": "lf:scary_pumpkin",
+      "count": 1
+    }
+  }
+}

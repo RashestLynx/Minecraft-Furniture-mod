@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/porch_swing_0_0",
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "metal": "living_furniture:block/fridge_handle",
+    "pad": "minecraft:block/white_wool",
+    "wood": "minecraft:block/oak_planks"
+  }
+}

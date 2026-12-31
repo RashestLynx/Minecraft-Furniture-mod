@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "ceiling_fan",
+  "key": {
+    "L": "minecraft:jungle_slab",
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    "LIL",
+    " G ",
+    "LIL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:jungle_ceiling_fan"
+  }
+}

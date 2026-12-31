@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/bird_bath_0_0",
+  "textures": {
+    "particle": "minecraft:block/smooth_stone",
+    "beak": "minecraft:block/orange_concrete",
+    "bird": "minecraft:block/blue_wool",
+    "stone": "minecraft:block/smooth_stone",
+    "water": "living_furniture:block/room_water"
+  }
+}

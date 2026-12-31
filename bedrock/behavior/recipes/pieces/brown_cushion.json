@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:brown_cushion"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:brown_wool"
+      }
+    ],
+    "pattern": [
+      "WFW"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:brown_wool"
+      },
+      "F": {
+        "item": "minecraft:feather"
+      }
+    },
+    "result": {
+      "item": "lf:brown_cushion",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "shop_shelf",
+  "key": {
+    "S": "minecraft:spruce_slab",
+    "C": "minecraft:chest",
+    "P": "minecraft:spruce_planks"
+  },
+  "pattern": [
+    "SSS",
+    "SCS",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:spruce_shop_shelf"
+  }
+}

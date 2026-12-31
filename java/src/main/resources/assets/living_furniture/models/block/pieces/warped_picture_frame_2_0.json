@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/picture_frame_2_0",
+  "textures": {
+    "particle": "minecraft:block/warped_planks",
+    "p1": "living_furniture:block/picture_1"
+  }
+}

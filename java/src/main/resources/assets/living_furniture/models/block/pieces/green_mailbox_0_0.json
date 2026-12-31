@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/mailbox_0_0",
+  "textures": {
+    "particle": "minecraft:block/green_concrete",
+    "box": "minecraft:block/green_concrete",
+    "wood": "minecraft:block/oak_planks"
+  }
+}

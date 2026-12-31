@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/street_lamp_2_2",
+  "textures": {
+    "particle": "living_furniture:block/room_grill",
+    "off": "living_furniture:block/shade"
+  }
+}

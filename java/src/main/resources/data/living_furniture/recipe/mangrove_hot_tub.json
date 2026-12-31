@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "hot_tub",
+  "key": {
+    "P": "minecraft:mangrove_planks",
+    "W": "minecraft:water_bucket",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "PWP",
+    "PWP",
+    "PRP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:mangrove_hot_tub"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/coffee_maker_0_0",
+  "textures": {
+    "particle": "living_furniture:block/room_black",
+    "coffee": "minecraft:block/oak_log",
+    "dark": "living_furniture:block/room_black",
+    "steel": "living_furniture:block/room_steel"
+  }
+}

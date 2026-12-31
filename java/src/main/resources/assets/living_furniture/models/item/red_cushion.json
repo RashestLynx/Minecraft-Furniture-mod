@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/cushion_item",
+  "textures": {
+    "particle": "minecraft:block/red_wool",
+    "dot": "minecraft:block/white_wool",
+    "wool": "minecraft:block/red_wool"
+  }
+}

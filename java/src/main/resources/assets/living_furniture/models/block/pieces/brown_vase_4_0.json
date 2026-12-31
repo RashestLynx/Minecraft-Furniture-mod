@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/vase_4_0",
+  "textures": {
+    "particle": "minecraft:block/brown_concrete",
+    "allium": "minecraft:block/allium"
+  }
+}

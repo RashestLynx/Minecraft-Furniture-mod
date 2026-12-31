@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "from": [
+        2,
+        0.5,
+        1.4
+      ],
+      "to": [
+        14,
+        11.5,
+        1.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            12,
+            11
+          ],
+          "texture": "#glow"
+        },
+        "south": {
+          "uv": [
+            2,
+            4.5,
+            14,
+            15.5
+          ],
+          "texture": "#glow"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:mangrove_shop_shelf",
+      "menu_category": {
+        "category": "none"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "lf:left": [
+          false,
+          true
+        ],
+        "lf:right": [
+          false,
+          true
+        ],
+        "lf:part": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.lf.shop_shelf_0",
+        "bone_visibility": {
+          "p1": "q.block_state('lf:left') == false",
+          "p2": "q.block_state('lf:right') == false"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_wood_mangrove",
+          "render_method": "opaque"
+        },
+        "g1": {
+          "texture": "lfv_concrete_red",
+          "render_method": "opaque"
+        },
+        "g2": {
+          "texture": "lfv_concrete_yellow",
+          "render_method": "opaque"
+        },
+        "g3": {
+          "texture": "lfv_concrete_light_blue",
+          "render_method": "opaque"
+        },
+        "g4": {
+          "texture": "lfv_concrete_lime",
+          "render_method": "opaque"
+        },
+        "steel": {
+          "texture": "lf_room_white",
+          "render_method": "opaque"
+        },
+        "wood": {
+          "texture": "lf_wood_mangrove",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -6
+        ],
+        "size": [
+          16,
+          16,
+          14
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -6
+        ],
+        "size": [
+          16,
+          16,
+          14
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "lf:piece": {},
+      "lf:storage": {},
+      "minecraft:tick": {
+        "interval_range": [
+          20,
+          20
+        ],
+        "looping": true
+      },
+      "minecraft:loot": "loot_tables/blocks/lf_none.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('lf:part') == 1",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.lf.shop_shelf_1",
+            "bone_visibility": {
+              "p1": "q.block_state('lf:left') == false",
+              "p2": "q.block_state('lf:right') == false"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -6
+            ],
+            "size": [
+              16,
+              14,
+              14
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -6
+            ],
+            "size": [
+              16,
+              14,
+              14
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

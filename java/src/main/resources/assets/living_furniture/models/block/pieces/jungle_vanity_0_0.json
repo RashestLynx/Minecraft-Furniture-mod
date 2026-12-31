@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/vanity_0_0",
+  "textures": {
+    "particle": "minecraft:block/jungle_planks",
+    "dark": "minecraft:block/dark_oak_planks",
+    "gold": "minecraft:block/gold_block",
+    "pink": "minecraft:block/pink_wool",
+    "wood": "minecraft:block/jungle_planks"
+  }
+}

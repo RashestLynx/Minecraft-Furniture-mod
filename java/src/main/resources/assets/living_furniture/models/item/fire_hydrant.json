@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/fire_hydrant_item",
+  "textures": {
+    "particle": "minecraft:block/red_concrete",
+    "red": "minecraft:block/red_concrete",
+    "steel": "living_furniture:block/room_steel"
+  }
+}

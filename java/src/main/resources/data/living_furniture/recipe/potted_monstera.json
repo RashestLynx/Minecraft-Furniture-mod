@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "potted_monstera",
+  "key": {
+    "L": "minecraft:jungle_leaves",
+    "S": "minecraft:stick",
+    "F": "minecraft:flower_pot"
+  },
+  "pattern": [
+    "L",
+    "S",
+    "F"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:potted_monstera"
+  }
+}

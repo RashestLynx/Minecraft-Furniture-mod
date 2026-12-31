@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/shower_1_0",
+  "textures": {
+    "particle": "living_furniture:block/room_white",
+    "water": "living_furniture:block/shower_water"
+  }
+}

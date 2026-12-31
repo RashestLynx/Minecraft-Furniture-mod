@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:yellow_vase"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:yellow_terracotta"
+      }
+    ],
+    "pattern": [
+      "T T",
+      "T T",
+      " T "
+    ],
+    "key": {
+      "T": {
+        "item": "minecraft:yellow_terracotta"
+      }
+    },
+    "result": {
+      "item": "lf:yellow_vase",
+      "count": 1
+    }
+  }
+}

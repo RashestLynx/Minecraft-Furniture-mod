@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/wall_clock_10_0",
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "c9": "living_furniture:block/clock_9"
+  }
+}

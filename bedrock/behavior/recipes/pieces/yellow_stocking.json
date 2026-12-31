@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:yellow_stocking"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:yellow_wool"
+      }
+    ],
+    "pattern": [
+      "S ",
+      "W ",
+      "WW"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:white_wool"
+      },
+      "W": {
+        "item": "minecraft:yellow_wool"
+      }
+    },
+    "result": {
+      "item": "lf:yellow_stocking",
+      "count": 1
+    }
+  }
+}

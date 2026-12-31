@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/wardrobe_1_1",
+  "textures": {
+    "particle": "minecraft:block/cherry_planks",
+    "dark": "minecraft:block/dark_oak_planks",
+    "metal": "living_furniture:block/fridge_handle",
+    "wood": "minecraft:block/cherry_planks"
+  }
+}

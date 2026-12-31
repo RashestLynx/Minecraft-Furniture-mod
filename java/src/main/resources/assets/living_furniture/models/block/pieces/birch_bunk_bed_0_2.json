@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/bunk_bed_0_2",
+  "textures": {
+    "particle": "minecraft:block/birch_planks",
+    "sheet": "minecraft:block/white_wool",
+    "wood": "minecraft:block/birch_planks",
+    "wool": "minecraft:block/blue_wool"
+  }
+}

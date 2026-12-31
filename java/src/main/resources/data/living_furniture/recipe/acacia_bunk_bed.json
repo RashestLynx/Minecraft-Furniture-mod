@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bunk_bed",
+  "key": {
+    "W": "minecraft:white_wool",
+    "P": "minecraft:acacia_planks",
+    "L": "minecraft:ladder"
+  },
+  "pattern": [
+    "WWW",
+    "PLP",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:acacia_bunk_bed"
+  }
+}

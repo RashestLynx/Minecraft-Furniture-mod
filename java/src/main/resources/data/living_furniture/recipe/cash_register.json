@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "cash_register",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "  I",
+    "IRI",
+    "IGI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:cash_register"
+  }
+}

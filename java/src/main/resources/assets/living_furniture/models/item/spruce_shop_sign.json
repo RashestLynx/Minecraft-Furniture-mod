@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/shop_sign_item",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "i0": "living_furniture:block/shop_icon_0",
+    "wood": "minecraft:block/spruce_planks"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "string_lights",
+  "key": {
+    "S": "minecraft:string",
+    "G": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    "SSS",
+    "GGG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "living_furniture:string_lights"
+  }
+}

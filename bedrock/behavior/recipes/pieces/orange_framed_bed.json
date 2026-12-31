@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:orange_framed_bed"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:orange_wool"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "WWW",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:spruce_planks"
+      },
+      "W": {
+        "item": "minecraft:orange_wool"
+      }
+    },
+    "result": {
+      "item": "lf:orange_framed_bed",
+      "count": 1
+    }
+  }
+}

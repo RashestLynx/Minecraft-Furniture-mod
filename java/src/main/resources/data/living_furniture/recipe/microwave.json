@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "microwave",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "III",
+    "GRI",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:microwave"
+  }
+}

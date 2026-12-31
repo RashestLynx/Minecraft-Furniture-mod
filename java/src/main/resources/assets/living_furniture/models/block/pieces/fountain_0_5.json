@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/fountain_0_5",
+  "textures": {
+    "particle": "minecraft:block/smooth_stone",
+    "stone": "minecraft:block/smooth_stone",
+    "water": "living_furniture:block/room_water"
+  }
+}

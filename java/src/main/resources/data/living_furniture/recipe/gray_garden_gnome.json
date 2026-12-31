@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "garden_gnome",
+  "key": {
+    "D": "minecraft:gray_dye",
+    "T": "minecraft:terracotta"
+  },
+  "pattern": [
+    "D",
+    "T",
+    "T"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:gray_garden_gnome"
+  }
+}

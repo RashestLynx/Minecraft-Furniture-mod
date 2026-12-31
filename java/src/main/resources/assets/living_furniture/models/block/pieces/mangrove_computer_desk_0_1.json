@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/pieces/computer_desk_0_1",
+  "textures": {
+    "particle": "minecraft:block/mangrove_planks",
+    "black": "living_furniture:block/room_black",
+    "glow": "minecraft:block/light_blue_concrete",
+    "grey": "living_furniture:block/room_steel",
+    "wood": "minecraft:block/mangrove_planks"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "hammock",
+  "key": {
+    "S": "minecraft:string",
+    "W": "minecraft:green_wool",
+    "L": "minecraft:spruce_log"
+  },
+  "pattern": [
+    "S S",
+    "WWW",
+    "L L"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:green_hammock"
+  }
+}
