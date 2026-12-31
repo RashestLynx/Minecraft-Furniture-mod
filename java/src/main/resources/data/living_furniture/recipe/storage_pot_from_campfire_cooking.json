@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "cookingtime": 600,
+  "experience": 0.3,
+  "ingredient": "living_furniture:raw_storage_pot",
+  "result": {
+    "id": "living_furniture:storage_pot"
+  }
+}

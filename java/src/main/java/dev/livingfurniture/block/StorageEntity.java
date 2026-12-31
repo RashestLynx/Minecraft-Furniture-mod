@@ -30,12 +30,12 @@ public class StorageEntity extends RandomizableContainerBlockEntity {
 	private final ContainerOpenersCounter openers = new ContainerOpenersCounter() {
 		@Override
 		protected void onOpen(Level level, BlockPos pos, BlockState s) {
-			door(s, true, slower() > 1 ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.BARREL_OPEN);
+			door(s, true, sound(SoundEvents.IRON_DOOR_OPEN, SoundEvents.BARREL_OPEN));
 		}
 
 		@Override
 		protected void onClose(Level level, BlockPos pos, BlockState s) {
-			door(s, false, slower() > 1 ? SoundEvents.IRON_DOOR_CLOSE : SoundEvents.BARREL_CLOSE);
+			door(s, false, sound(SoundEvents.IRON_DOOR_CLOSE, SoundEvents.BARREL_CLOSE));
 			if (s.getBlock() instanceof TrashCanBlock) clearContent();
 		}
 
@@ -88,6 +88,10 @@ public class StorageEntity extends RandomizableContainerBlockEntity {
 		seen = true;
 		lid.shouldBeOpen(people > 0);
 		return true;
+	}
+
+	private SoundEvent sound(SoundEvent cold, SoundEvent plain) {
+		return getBlockState().getBlock() instanceof dev.livingfurniture.home.PotBlock ? SoundEvents.DECORATED_POT_INSERT : slower() > 1 ? cold : plain;
 	}
 
 	/** Shuts the block once nobody has it open and the door has swung to. */

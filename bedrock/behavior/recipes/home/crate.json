@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:crate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "tag": "minecraft:planks"
+      }
+    ],
+    "pattern": [
+      "/P/",
+      "P P",
+      "/P/"
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "flintfall:crate",
+      "count": 1
+    }
+  }
+}

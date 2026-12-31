@@ -584,7 +584,7 @@ public class FurnitureTest {
 		ServerLevel level = helper.getLevel();
 		CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(LivingFurniture.id("furniture"));
 		tab.buildContents(new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), true, level.registryAccess()));
-		t.check(tab.getDisplayItems().size() == ModBlocks.ALL.size() - 2 + 3, "all are in the creative menu", tab.getDisplayItems().size() + " of " + ModBlocks.ALL.size());
+		t.check(tab.getDisplayItems().size() == ModBlocks.ALL.size() - 2 + 3 + dev.livingfurniture.home.Home.ALL.size() + 2, "all are in the creative menu", tab.getDisplayItems().size() + " of " + ModBlocks.ALL.size());
 		t.done(helper);
 	}
 }

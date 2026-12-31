@@ -14,6 +14,8 @@
     "living_furniture:bathroom_sink",
     "living_furniture:bathtub",
     "living_furniture:tv",
-    "living_furniture:stove"
+    "living_furniture:stove",
+    "flintfall:brass_lantern",
+    "living_furniture:storage_pot"
   ]
 }

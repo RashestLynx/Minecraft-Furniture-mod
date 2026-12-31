@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": [
+      "minecraft:charcoal",
+      "minecraft:coal"
+    ],
+    "K": "minecraft:clay_ball",
+    "B": "minecraft:bowl"
+  },
+  "pattern": [
+    "C",
+    "K",
+    "B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:cave_paint"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:glass_lamp"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:candle"
+      }
+    ],
+    "pattern": [
+      "G",
+      "C",
+      "P"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "C": {
+        "item": "minecraft:candle"
+      },
+      "P": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
+    "result": {
+      "item": "flintfall:glass_lamp",
+      "count": 1
+    }
+  }
+}

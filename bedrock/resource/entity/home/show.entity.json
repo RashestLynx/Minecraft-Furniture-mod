@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "flintfall:show",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/blocks/lf_fridge_white"
+      },
+      "geometry": {
+        "default": "geometry.ff.show"
+      },
+      "animations": {
+        "pose": "animation.ff.show"
+      },
+      "scripts": {
+        "animate": [
+          "pose"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ff_unseen"
+      ],
+      "enable_attachables": true
+    }
+  }
+}

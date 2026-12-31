@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "flintfall:brass_lantern",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ff_brass_lantern",
+      "minecraft:display_name": {
+        "value": "tile.flintfall:brass_lantern.name"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:block_placer": {
+        "block": "flintfall:brass_lantern",
+        "replace_block_item": true
+      }
+    }
+  }
+}

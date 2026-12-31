@@ -582,5 +582,47 @@
   },
   "lf:floor_lamp": {
     "sound": "wood"
+  },
+  "flintfall:brass_chandelier": {
+    "sound": "lantern"
+  },
+  "flintfall:antler_chandelier": {
+    "sound": "lantern"
+  },
+  "flintfall:candle_sconce": {
+    "sound": "lantern"
+  },
+  "flintfall:glass_lamp": {
+    "sound": "lantern"
+  },
+  "flintfall:brass_lantern": {
+    "sound": "lantern"
+  },
+  "flintfall:oil_lamp": {
+    "sound": "decorated_pot"
+  },
+  "flintfall:shelf": {
+    "sound": "wood"
+  },
+  "flintfall:tool_rack": {
+    "sound": "wood"
+  },
+  "flintfall:trunk": {
+    "sound": "wood"
+  },
+  "flintfall:crate": {
+    "sound": "wood"
+  },
+  "flintfall:reed_basket": {
+    "sound": "grass"
+  },
+  "flintfall:storage_vessel": {
+    "sound": "decorated_pot"
+  },
+  "lf:storage_pot": {
+    "sound": "stone"
+  },
+  "ls:cave_painting": {
+    "sound": "stone"
   }
 }

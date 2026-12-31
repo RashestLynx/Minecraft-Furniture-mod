@@ -1,9 +1,9 @@
 # Living Furniture
 
-187 kinds of furniture, coal heaters, a fridge, a freezer and a stove that cooks 26 dishes. For Minecraft Java and Bedrock. It works by
+200 kinds of furniture, cave paintings, coal heaters, a fridge, a freezer and a stove that cooks 26 dishes. For Minecraft Java and Bedrock. It works by
 itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) and [Living Weapons](https://github.com/RashestLynx/Minecraft-Living-Weapons).
 
-**[Download](#download)** · [Install](#install) · [Furniture](#furniture) · [Heaters](#heaters) · [Fridge and freezer](#fridge-and-freezer) · [Cooking](#cooking) · [With Living Seasons](#with-living-seasons)
+**[Download](#download)** · [Install](#install) · [Furniture](#furniture) · [Lights, shelves and boxes](#lights-shelves-and-boxes) · [Heaters](#heaters) · [Fridge and freezer](#fridge-and-freezer) · [Cooking](#cooking) · [With Living Seasons](#with-living-seasons)
 
 [![Watch the Living Furniture video](https://i.ytimg.com/vi/pxiUlsjg5RQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=pxiUlsjg5RQ)
 
@@ -15,6 +15,8 @@ itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Liv
 |---|---|---|
 | **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | **[⬇ living-furniture-java.jar](../../raw/main/download/living-furniture-java.jar)** |
 | **Bedrock** | Bedrock 1.26.30 (also written 26.30) or newer | **[⬇ living-furniture-bedrock.mcaddon](../../raw/main/download/living-furniture-bedrock.mcaddon)** |
+
+New in 2.1.0: 13 [lights, shelves and boxes](#lights-shelves-and-boxes) and [cave paintings](#lights-shelves-and-boxes) from the Stone Age Mod.
 
 The old version 1.3.0 is still in [`download`](download).
 
@@ -84,6 +86,45 @@ Fridges and freezers from every older version of Living Furniture and Living Sea
 ![The same room at night](docs/furniture-night.jpg)
 
 ![A bathroom with a toilet, a sink and a bathtub](docs/bathroom.jpg)
+
+## Lights, shelves and boxes
+
+![Chandeliers, sconces, a lantern, lamps on a table, shelves and a tool rack](docs/home.jpg)
+
+These come from the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod). Here they are made from normal Minecraft items.
+
+- **Brass and antler chandeliers, candle sconces, glass lamps, brass lanterns and oil lamps** always burn. Chandeliers hang from the ceiling, sconces go
+  on a wall and glass lamps stand on something. They fall when that is gone.
+- **Shelves** show four stacks. Click a place with something to put it there, and click it again to take it back.
+- **Tool racks** do the same with four tools, weapons or pieces of armor.
+- **Crates** hold 32 stacks of one kind of item and show it on the front. Click with it to put it in. An empty hand takes a stack out, or a single
+  one when you sneak.
+- **Trunks** have 54 slots, **storage vessels** and **storage pots** 27 and **reed baskets** 9. The lid of a storage pot is off while you look inside. On Bedrock, hit them three times to take them down.
+
+![A reed basket, a storage vessel, crates and a trunk](docs/boxes.jpg)
+
+| | Top row | Middle row | Bottom row | Makes |
+|---|---|---|---|---|
+| Brass chandelier | candle, copper ingot, candle | copper ingot, gold ingot, copper ingot | candle, copper ingot, candle | 1 |
+| Antler chandelier | candle, string, candle | bone ×3 | candle, –, candle | 1 |
+| Candle sconce | candle | copper ingot | | 2 |
+| Glass lamp | glass | candle | copper ingot | 1 |
+| Brass lantern | –, gold ingot, – | copper ingot, torch, copper ingot | –, copper ingot, – | 4 |
+| Oil lamp | torch, – | brick, brick | | 1 |
+| Shelf | slab, slab, slab | – | slab, slab, slab | 1 |
+| Tool rack | slab, slab, slab | stick, stick, stick | | 1 |
+| Trunk | planks, copper ingot, planks | planks, –, planks | planks, copper ingot, planks | 1 |
+| Crate | stick, planks, stick | planks, –, planks | stick, planks, stick | 1 |
+| Reed basket | sugar cane, –, sugar cane | sugar cane ×3 | | 1 |
+| Storage vessel | brick, –, brick | brick, –, brick | brick ×3 | 1 |
+| Unfired pot | clay ball ×3 | clay ball, –, clay ball | clay ball ×3 | 1 |
+| Cave paint | coal or charcoal | clay ball | bowl | 1 |
+
+Fire the unfired pot in a furnace or on a campfire to get a **storage pot**. Moving a world from the Stone Age Mod
+to this one? Back it up and empty its storage pots first: they do not carry over. On Bedrock, also empty shelves, tool racks and crates.
+
+**Cave paint** works 16 times. Use it on the side of a solid block to paint one of eight pictures: a mammoth, a deer, a hunter, a hand, the sun, a wolf,
+a fish or a fire. Use it on a painting to change it to the next one. A painting goes when its wall goes, and breaking it gives nothing back.
 
 ## Heaters
 

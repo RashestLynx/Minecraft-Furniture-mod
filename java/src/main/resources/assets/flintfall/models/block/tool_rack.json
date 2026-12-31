@@ -1,0 +1,202 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "minecraft:block/spruce_planks",
+		"t": "minecraft:block/spruce_planks",
+		"i": "minecraft:block/stripped_oak_log"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				2,
+				15
+			],
+			"to": [
+				16,
+				5,
+				16
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				10,
+				15
+			],
+			"to": [
+				16,
+				13,
+				16
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				3,
+				3,
+				13
+			],
+			"to": [
+				4,
+				4,
+				15
+			],
+			"faces": {
+				"up": {
+					"texture": "#i"
+				},
+				"down": {
+					"texture": "#i"
+				},
+				"north": {
+					"texture": "#i"
+				},
+				"south": {
+					"texture": "#i"
+				},
+				"east": {
+					"texture": "#i"
+				},
+				"west": {
+					"texture": "#i"
+				}
+			}
+		},
+		{
+			"from": [
+				3,
+				11,
+				13
+			],
+			"to": [
+				4,
+				12,
+				15
+			],
+			"faces": {
+				"up": {
+					"texture": "#i"
+				},
+				"down": {
+					"texture": "#i"
+				},
+				"north": {
+					"texture": "#i"
+				},
+				"south": {
+					"texture": "#i"
+				},
+				"east": {
+					"texture": "#i"
+				},
+				"west": {
+					"texture": "#i"
+				}
+			}
+		},
+		{
+			"from": [
+				11,
+				3,
+				13
+			],
+			"to": [
+				12,
+				4,
+				15
+			],
+			"faces": {
+				"up": {
+					"texture": "#i"
+				},
+				"down": {
+					"texture": "#i"
+				},
+				"north": {
+					"texture": "#i"
+				},
+				"south": {
+					"texture": "#i"
+				},
+				"east": {
+					"texture": "#i"
+				},
+				"west": {
+					"texture": "#i"
+				}
+			}
+		},
+		{
+			"from": [
+				11,
+				11,
+				13
+			],
+			"to": [
+				12,
+				12,
+				15
+			],
+			"faces": {
+				"up": {
+					"texture": "#i"
+				},
+				"down": {
+					"texture": "#i"
+				},
+				"north": {
+					"texture": "#i"
+				},
+				"south": {
+					"texture": "#i"
+				},
+				"east": {
+					"texture": "#i"
+				},
+				"west": {
+					"texture": "#i"
+				}
+			}
+		}
+	]
+}

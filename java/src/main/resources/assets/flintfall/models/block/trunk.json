@@ -1,0 +1,172 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "minecraft:block/spruce_planks",
+		"t": "minecraft:block/spruce_planks",
+		"d": "minecraft:block/dark_oak_planks",
+		"i": "flintfall:block/copper_metal",
+		"b": "flintfall:block/brass_metal"
+	},
+	"elements": [
+		{
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				15,
+				10,
+				15
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				10,
+				1
+			],
+			"to": [
+				15,
+				14,
+				15
+			],
+			"faces": {
+				"up": {
+					"texture": "#d"
+				},
+				"down": {
+					"texture": "#d"
+				},
+				"north": {
+					"texture": "#d"
+				},
+				"south": {
+					"texture": "#d"
+				},
+				"east": {
+					"texture": "#d"
+				},
+				"west": {
+					"texture": "#d"
+				}
+			}
+		},
+		{
+			"from": [
+				3,
+				0,
+				0.5
+			],
+			"to": [
+				5,
+				14.2,
+				15.5
+			],
+			"faces": {
+				"up": {
+					"texture": "#i"
+				},
+				"down": {
+					"texture": "#i"
+				},
+				"north": {
+					"texture": "#i"
+				},
+				"south": {
+					"texture": "#i"
+				},
+				"east": {
+					"texture": "#i"
+				},
+				"west": {
+					"texture": "#i"
+				}
+			}
+		},
+		{
+			"from": [
+				11,
+				0,
+				0.5
+			],
+			"to": [
+				13,
+				14.2,
+				15.5
+			],
+			"faces": {
+				"up": {
+					"texture": "#i"
+				},
+				"down": {
+					"texture": "#i"
+				},
+				"north": {
+					"texture": "#i"
+				},
+				"south": {
+					"texture": "#i"
+				},
+				"east": {
+					"texture": "#i"
+				},
+				"west": {
+					"texture": "#i"
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				8,
+				0.4
+			],
+			"to": [
+				9,
+				11,
+				1
+			],
+			"faces": {
+				"up": {
+					"texture": "#b"
+				},
+				"down": {
+					"texture": "#b"
+				},
+				"north": {
+					"texture": "#b"
+				},
+				"south": {
+					"texture": "#b"
+				},
+				"east": {
+					"texture": "#b"
+				},
+				"west": {
+					"texture": "#b"
+				}
+			}
+		}
+	]
+}

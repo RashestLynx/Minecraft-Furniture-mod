@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:candle_sconce"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:candle"
+      }
+    ],
+    "pattern": [
+      "C",
+      "P"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:candle"
+      },
+      "P": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
+    "result": {
+      "item": "flintfall:candle_sconce",
+      "count": 2
+    }
+  }
+}

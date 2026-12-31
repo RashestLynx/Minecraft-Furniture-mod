@@ -1,0 +1,6 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "flintfall:item/storage_vessel"
+	}
+}

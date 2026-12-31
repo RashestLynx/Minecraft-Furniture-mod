@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:shelf"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "tag": "minecraft:wooden_slabs"
+      }
+    ],
+    "pattern": [
+      "SSS",
+      "   ",
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "tag": "minecraft:wooden_slabs"
+      }
+    },
+    "result": {
+      "item": "flintfall:shelf",
+      "count": 1
+    }
+  }
+}

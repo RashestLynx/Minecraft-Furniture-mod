@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "design=0,facing=north": {
+      "model": "living_seasons:block/cave_painting_mammoth"
+    },
+    "design=0,facing=east": {
+      "model": "living_seasons:block/cave_painting_mammoth",
+      "y": 90
+    },
+    "design=0,facing=south": {
+      "model": "living_seasons:block/cave_painting_mammoth",
+      "y": 180
+    },
+    "design=0,facing=west": {
+      "model": "living_seasons:block/cave_painting_mammoth",
+      "y": 270
+    },
+    "design=1,facing=north": {
+      "model": "living_seasons:block/cave_painting_deer"
+    },
+    "design=1,facing=east": {
+      "model": "living_seasons:block/cave_painting_deer",
+      "y": 90
+    },
+    "design=1,facing=south": {
+      "model": "living_seasons:block/cave_painting_deer",
+      "y": 180
+    },
+    "design=1,facing=west": {
+      "model": "living_seasons:block/cave_painting_deer",
+      "y": 270
+    },
+    "design=2,facing=north": {
+      "model": "living_seasons:block/cave_painting_hunter"
+    },
+    "design=2,facing=east": {
+      "model": "living_seasons:block/cave_painting_hunter",
+      "y": 90
+    },
+    "design=2,facing=south": {
+      "model": "living_seasons:block/cave_painting_hunter",
+      "y": 180
+    },
+    "design=2,facing=west": {
+      "model": "living_seasons:block/cave_painting_hunter",
+      "y": 270
+    },
+    "design=3,facing=north": {
+      "model": "living_seasons:block/cave_painting_hand"
+    },
+    "design=3,facing=east": {
+      "model": "living_seasons:block/cave_painting_hand",
+      "y": 90
+    },
+    "design=3,facing=south": {
+      "model": "living_seasons:block/cave_painting_hand",
+      "y": 180
+    },
+    "design=3,facing=west": {
+      "model": "living_seasons:block/cave_painting_hand",
+      "y": 270
+    },
+    "design=4,facing=north": {
+      "model": "living_seasons:block/cave_painting_sun"
+    },
+    "design=4,facing=east": {
+      "model": "living_seasons:block/cave_painting_sun",
+      "y": 90
+    },
+    "design=4,facing=south": {
+      "model": "living_seasons:block/cave_painting_sun",
+      "y": 180
+    },
+    "design=4,facing=west": {
+      "model": "living_seasons:block/cave_painting_sun",
+      "y": 270
+    },
+    "design=5,facing=north": {
+      "model": "living_seasons:block/cave_painting_wolf"
+    },
+    "design=5,facing=east": {
+      "model": "living_seasons:block/cave_painting_wolf",
+      "y": 90
+    },
+    "design=5,facing=south": {
+      "model": "living_seasons:block/cave_painting_wolf",
+      "y": 180
+    },
+    "design=5,facing=west": {
+      "model": "living_seasons:block/cave_painting_wolf",
+      "y": 270
+    },
+    "design=6,facing=north": {
+      "model": "living_seasons:block/cave_painting_fish"
+    },
+    "design=6,facing=east": {
+      "model": "living_seasons:block/cave_painting_fish",
+      "y": 90
+    },
+    "design=6,facing=south": {
+      "model": "living_seasons:block/cave_painting_fish",
+      "y": 180
+    },
+    "design=6,facing=west": {
+      "model": "living_seasons:block/cave_painting_fish",
+      "y": 270
+    },
+    "design=7,facing=north": {
+      "model": "living_seasons:block/cave_painting_fire"
+    },
+    "design=7,facing=east": {
+      "model": "living_seasons:block/cave_painting_fire",
+      "y": 90
+    },
+    "design=7,facing=south": {
+      "model": "living_seasons:block/cave_painting_fire",
+      "y": 180
+    },
+    "design=7,facing=west": {
+      "model": "living_seasons:block/cave_painting_fire",
+      "y": 270
+    }
+  }
+}

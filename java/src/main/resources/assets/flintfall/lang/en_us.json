@@ -1,0 +1,17 @@
+{
+  "block.flintfall.brass_chandelier": "Brass Chandelier",
+  "block.flintfall.antler_chandelier": "Antler Chandelier",
+  "block.flintfall.candle_sconce": "Candle Sconce",
+  "block.flintfall.glass_lamp": "Glass Lamp",
+  "block.flintfall.brass_lantern": "Brass Lantern",
+  "block.flintfall.oil_lamp": "Oil Lamp",
+  "block.flintfall.shelf": "Shelf",
+  "block.flintfall.tool_rack": "Tool Rack",
+  "block.flintfall.trunk": "Trunk",
+  "block.flintfall.crate": "Crate",
+  "block.flintfall.reed_basket": "Reed Basket",
+  "block.flintfall.storage_vessel": "Storage Vessel",
+  "msg.flintfall.tools_only": "Only tools and weapons fit here",
+  "msg.flintfall.crate": "%s: %s/%s",
+  "msg.flintfall.crate_empty": "Empty: holds 32 stacks of one item"
+}

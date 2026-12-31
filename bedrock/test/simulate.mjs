@@ -12,7 +12,7 @@ cpSync(join(pack, "scripts"), join(dir, "scripts"), { recursive: true });
 writeFileSync(join(dir, "package.json"), '{"type":"module"}');
 mkdirSync(join(dir, "node_modules/@minecraft/server"), { recursive: true });
 writeFileSync(join(dir, "node_modules/@minecraft/server/package.json"), '{"type":"module","exports":"./index.js"}');
-writeFileSync(join(dir, "node_modules/@minecraft/server/index.js"), "export const { world, system, ItemStack, BlockPermutation } = globalThis.mc;");
+writeFileSync(join(dir, "node_modules/@minecraft/server/index.js"), "export const { world, system, ItemStack, BlockPermutation, BlockTypes } = globalThis.mc;");
 mkdirSync(join(dir, "node_modules/@minecraft/server-ui"), { recursive: true });
 writeFileSync(join(dir, "node_modules/@minecraft/server-ui/package.json"), '{"type":"module","exports":"./index.js"}');
 writeFileSync(join(dir, "node_modules/@minecraft/server-ui/index.js"), "export class ActionFormData {}");
@@ -24,12 +24,16 @@ const entities = Object.fromEntries(list("entities").map((f) => JSON.parse(readF
 const entityProps = Object.fromEntries(list("entities").map((f) => JSON.parse(readFileSync(join(pack, "entities", f)))["minecraft:entity"].description).map((d) => [d.identifier, d.properties]));
 const signal = () => { const all = []; return { subscribe: (f) => all.push(f), fire: (e) => all.forEach((f) => f(e)) }; };
 const signals = () => new Proxy({}, { get: (t, k) => (t[k] ??= signal()) });
-const components = {}, props = new Map(), intervals = [], timeouts = [];
+const components = {}, itemParts = {}, props = new Map(), intervals = [], timeouts = [];
 class ItemStack {
   constructor(typeId, amount = 1) { Object.assign(this, { typeId, amount, lore: [] }); }
   getLore() { return [...this.lore]; }
   setLore(l) { this.lore = [...l]; }
-  clone() { const s = new ItemStack(this.typeId, this.amount); s.lore = [...this.lore]; return s; }
+  get maxAmount() { return /sword|pickaxe|potion/.test(this.typeId) ? 1 : 64; }
+  get localizationKey() { return this.typeId; }
+  isStackableWith(s) { return this.maxAmount > 1 && s.typeId === this.typeId && s.nameTag === this.nameTag; }
+  getComponent(n) { if (n === "minecraft:durability" && this.typeId === "ls:cave_paint") { const s = this; return { maxDurability: 16, get damage() { return s.worn ?? 0; }, set damage(v) { s.worn = v; } }; } return n === "minecraft:durability" && /sword|pickaxe/.test(this.typeId) ? { damage: 0 } : undefined; }
+  clone() { const s = new ItemStack(this.typeId, this.amount); s.lore = [...this.lore]; s.nameTag = this.nameTag; s.worn = this.worn; return s; }
 }
 class Perm {
   constructor(id, states) { this.type = { id }; this.states = states; }
@@ -62,6 +66,13 @@ class Box {
   constructor(size) { this.size = size; this.s = Array(size); }
   getItem(i) { return this.s[i]?.clone(); }
   clearAll() { this.s.fill(undefined); }
+  addItem(s) {
+    let left = s.amount;
+    for (let i = 0; i < this.size && left; i++) if (this.s[i]?.isStackableWith(s)) { const n = Math.min(left, s.maxAmount - this.s[i].amount); this.s[i].amount += n; left -= n; }
+    for (let i = 0; i < this.size && left; i++) if (!this.s[i]) { this.s[i] = s.clone(); this.s[i].amount = Math.min(left, s.maxAmount); left -= this.s[i].amount; }
+    if (!left) return undefined;
+    const over = s.clone(); over.amount = left; return over;
+  }
   setItem(i, s) { if (i < 0 || i >= this.size) throw new Error("slot " + i); this.s[i] = s?.clone(); }
 }
 let live = [], serial = 0, dropped = [], sounds = [];
@@ -76,10 +87,12 @@ class Entity {
   setDynamicProperty(k, v) { this.props[k] = v; }
   setProperty(k, v) { const p = entityProps[this.typeId]?.[k]; if (!p || (p.range ? v < p.range[0] || v > p.range[1] : typeof v !== "boolean")) throw new Error(`${this.typeId} has no ${k} = ${v}`); (this.look ??= {})[k] = v; }
   setRotation(r) { this.rotation = r; }
+  teleport(l) { this.location = { ...l }; }
+  runCommand(c) { this.ran = c; }
   remove() { this.isValid = false; live = live.filter((e) => e !== this); for (const r of this.riders) r.riding = undefined; }
 }
 const dim = {
-  id: "minecraft:overworld", heightRange: { min: -64, max: 320 }, getBlock: (p) => new Block(p), playSound: (s) => sounds.push(s),
+  id: "minecraft:overworld", heightRange: { min: -64, max: 320 }, getBlock: (p) => new Block(p), playSound: (s) => sounds.push(s), runCommand: (c) => { const [, x, y, z] = c.match(/^setblock (\S+) (\S+) (\S+) air destroy$/), b = new Block({ x: +x, y: +y, z: +z }); dropped.push([new ItemStack(b.typeId), b]); b.setType("minecraft:air"); },
   spawnEntity: (t, l) => { const e = new Entity(t, l); live.push(e); return e; },
   spawnItem: (s, l) => dropped.push([s.clone(), l]),
   getEntities: ({ type, location: l, maxDistance: d = 1e9 }) => live.filter((e) => e.typeId === type && (!l || Math.hypot(e.location.x - l.x, e.location.y - l.y, e.location.z - l.z) <= d)),
@@ -87,10 +100,10 @@ const dim = {
 const player = { id: "p", typeId: "minecraft:player", isValid: true, dimension: dim, location: { x: 0.5, y: 0, z: -2 }, rot: { x: 0, y: 0 }, mode: "Survival",
   getRotation() { return this.rot; }, getGameMode() { return this.mode; }, getBlockFromViewDirection() { return this.aim && { block: new Block(this.aim) }; }, hand: undefined,
   getComponent(n) { return n === "minecraft:riding" ? this.riding : n === "minecraft:equippable" ? { getEquipment: () => this.hand, getEquipmentSlot: () => ({ get amount() { return player.hand.amount; }, set amount(v) { player.hand.amount = v; }, setItem: (i) => (player.hand = i) }) } : undefined; } };
-const world = { beforeEvents: signals(), afterEvents: signals(), getAllPlayers: () => [player], getDimension: () => dim, getDynamicProperty: (k) => props.get(k), setDynamicProperty: (k, v) => props.set(k, v) };
+const world = { beforeEvents: signals(), afterEvents: signals(), getDynamicPropertyIds: () => [...props.keys()], getAllPlayers: () => [player], getDimension: () => dim, getDynamicProperty: (k) => props.get(k), setDynamicProperty: (k, v) => props.set(k, v) };
 const said = [];
-const system = { currentTick: 0, beforeEvents: signals(), afterEvents: { scriptEventReceive: signal() }, sendScriptEvent: (id, text) => said.push([id, text]), runInterval: (f) => intervals.push(f), runTimeout: (f, t = 1) => timeouts.push([system.currentTick + Math.max(t, 1), f]) };
-globalThis.mc = { world, system, ItemStack, BlockPermutation: { resolve: (id, st) => new Perm(id, { ...st }) } };
+const system = { currentTick: 0, beforeEvents: signals(), afterEvents: { scriptEventReceive: signal() }, sendScriptEvent: (id, text) => said.push([id, text]), runInterval: (f) => intervals.push(f), run: (f) => timeouts.push([system.currentTick + 1, f]), runTimeout: (f, t = 1) => timeouts.push([system.currentTick + Math.max(t, 1), f]) };
+globalThis.mc = { world, system, ItemStack, BlockTypes: { get: (id) => (blocks[id] || /cobblestone|dirt|stone|torch/.test(id) ? { id } : undefined) }, BlockPermutation: { resolve: (id, st) => new Perm(id, { ...st }) } };
 let failed = 0, warned = 0;
 console.warn = (m) => { warned++; console.log("WARN " + m); };
 const ok = (yes, claim, seen = "") => { if (!yes) failed++; console.log(`${yes ? "ok  " : "FAIL"} ${claim}  (${typeof seen === "string" ? seen : JSON.stringify(seen)})`); };
@@ -118,7 +131,7 @@ const clear = () => { grid.clear(); live = []; dropped = []; };
 const got = () => Object.fromEntries(dropped.map(([s]) => [s.typeId, s.amount]));
 
 await import(pathToFileURL(join(dir, "scripts/main.js")));
-system.beforeEvents.startup.fire({ blockComponentRegistry: { registerCustomComponent: (n, c) => (components[n] = c) } });
+system.beforeEvents.startup.fire({ blockComponentRegistry: { registerCustomComponent: (n, c) => (components[n] = c) }, itemComponentRegistry: { registerCustomComponent: (n, c) => (itemParts[n] = c) } });
 world.afterEvents.worldLoad.fire({});
 
 const O = { x: 0, y: 0, z: 0 }, S = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] }, R = Object.keys(S), turn = (f, n) => R[(R.indexOf(f) + n + 4) % 4], step = (f) => ({ x: S[f][0], y: 0, z: S[f][1] });
@@ -225,6 +238,54 @@ clear(); place("ls:freezer", O, "north"); place("ls:freezer", { x: 1, y: 0, z: 0
   clear(); place("ls:heater", { x: 9, y: 0, z: 0 }); system.afterEvents.scriptEventReceive.fire({ id: "ls:heaters", message: '[["19,0,0",48000]]' }); ok(said.at(-1)[0] === "ls:heaters_taken", "it takes over the coal of old heaters");
   grid.set("19,0,0", new Perm("ls:heater", { "ls:lit": false, "ls:side": 0, "minecraft:cardinal_direction": "north" })); tend({ x: 19, y: 0, z: 0 }); ok(own({ x: 19, y: 0, z: 0 }, "lit") && /40 minutes/.test(bar), "and they burn on", bar);
   system.afterEvents.scriptEventReceive.fire({ id: "ls:winter", message: "3" }); player.getComponent = get;
+}
+// ---------------------------------------------------------------- shelves, crates and lights from the Stone Age Mod
+{
+  const bag = new Box(36), get = player.getComponent, shows = () => live.filter((e) => e.typeId === "flintfall:show"), stores = () => live.filter((e) => e.typeId === "lf:home_store"); let bar;
+  Object.assign(player, { selectedSlotIndex: 0, isSneaking: false, onScreenDisplay: { setActionBar: (t) => (bar = t) }, getComponent(n) { return n === "minecraft:inventory" ? { container: bag } : get.call(this, n); } });
+  const hand = (s) => { bag.clearAll(); bag.setItem(0, s); }, use = (at = { x: 0.5, y: 0.5, z: 0.5 }) => { const e = { player, block: new Block(O), itemStack: bag.getItem(0), faceLocation: { ...at, y: 1 - at.y } /* upside down, as in the real game */, isFirstEvent: true, cancel: false }; world.beforeEvents.playerInteractWithBlock.fire(e); go(2); return e.cancel; };
+  const smash = (p) => { const block = new Block(p), was = block.permutation; block.setType("minecraft:air"); world.afterEvents.playerBreakBlock.fire({ player, block, brokenBlockPermutation: was }); };
+  const count = (id) => bag.s.filter((s) => s?.typeId === id).reduce((n, s) => n + s.amount, 0);
+  for (const f of R) {
+    clear(); place("flintfall:shelf", O, f); const [fx, fz] = S[f], spot = (right, up) => ({ x: 0.5 + (right ? fz : -fz) * 0.3, y: up ? 0.8 : 0.2, z: 0.5 + (right ? -fx : fx) * 0.3 });
+    const things = ["minecraft:apple", "minecraft:potion", "minecraft:bread", "minecraft:carrot"]; things.forEach((id, i) => { const s = new ItemStack(id, i === 1 ? 1 : 5); s.nameTag = "mine " + i; hand(s); use(spot(i % 2, i > 1)); });
+    ok(!bag.getItem(0) && shows().length === 4 && things.every((id, i) => stores()[0].box.s[i].typeId === id), `a shelf facing ${f} shows four things where they were put`, shows().map((e) => e.ran.split(" ").at(-1)));
+    const [a, b] = shows().map((e) => e.location); ok((b.x - a.x) * fz - (b.z - a.z) * fx > 0.4 && shows().every((e) => (e.location.x - 0.5) * fx + (e.location.z - 0.5) * fz < 0), "left is left, and they stand on the shelf", [a, b]);
+    use(spot(1, 0)); ok(bag.getItem(0)?.typeId === "minecraft:potion" && bag.getItem(0).nameTag === "mine 1" && shows().length === 3, "a click takes it back as it was", bag.getItem(0)?.nameTag);
+    smash(O); ok(!live.length && got()["minecraft:apple"] === 5 && dropped.length === 3, "taken down, the rest falls out", got());
+  }
+  clear(); place("flintfall:tool_rack", O); hand(new ItemStack("minecraft:apple", 3)); use(); ok(bag.getItem(0)?.amount === 3 && !live.length, "a tool rack takes no apples", bar); hand(new ItemStack("minecraft:iron_sword")); use(); ok(!bag.getItem(0) && shows().length === 1, "but a sword");
+  new Block(O).setType("minecraft:air"); go(20); ok(!live.length && got()["minecraft:iron_sword"] === 1, "blown up, it drops the sword");
+  clear(); place("flintfall:crate", O); for (let i = 0; i < 33; i++) { hand(new ItemStack("minecraft:cobblestone", 64)); use(); }
+  ok(bag.getItem(0)?.amount === 64 && bar.rawtext[1].text === ": 2048/2048", "a crate holds 32 stacks and no more", bar); hand(new ItemStack("minecraft:dirt", 5)); use(); ok(bag.getItem(0).amount === 5, "of one kind");
+  hand(undefined); use(); const stack = count("minecraft:cobblestone"); player.isSneaking = true; hand(undefined); use(); ok(stack === 64 && count("minecraft:cobblestone") === 1 && bar.rawtext[1].text === ": 1983/2048", "an empty hand takes a stack, a sneaking one a single piece", bar.rawtext[1].text);
+  hand(new ItemStack("minecraft:cobblestone", 9)); ok(!use(), "sneaking, you can build against it"); player.isSneaking = false; smash(O); ok(!live.length && dropped.reduce((n, [s]) => n + s.amount, 0) === 1983, "and it all falls out", dropped.length + " piles");
+  for (const [id, size] of [["trunk", 54], ["reed_basket", 9], ["storage_vessel", 27]]) {
+    clear(); place("flintfall:" + id, O); const e = live[0]; touch(e); e.box.setItem(size - 1, new ItemStack("minecraft:apple", 7)); leave(); for (let i = 0; i < 3; i++) hit(e);
+    ok(e.box.size === size && type(O) === "minecraft:air" && !live.length && got()["minecraft:apple"] === 7 && got()["flintfall:" + id] === 1, `a ${id} opens, keeps ${size} slots and comes down whole`, got());
+  }
+  { // The storage pot: like the vessel, but its lid comes off.
+    clear(); place("lf:storage_pot", O, "east"); const e = live[0]; touch(e); const off = state(O, "open"); e.box.setItem(26, new ItemStack("minecraft:apple", 7)); leave(); const on = !state(O, "open"); for (let i = 0; i < 3; i++) hit(e);
+    ok(off && on && e.typeId === "lf:pot_store" && type(O) === "minecraft:air" && !live.length && got()["minecraft:apple"] === 7 && got()["lf:storage_pot"] === 1, "a storage pot loses its lid, gets it back and comes down whole", got());
+  }
+  const stone = new Perm("minecraft:stone", {});
+  { // Cave paint
+    const paints = (p, face) => itemParts["lf:paints"].onUseOn({ source: player, block: new Block(p), blockFace: face }), worn = () => bag.getItem(0)?.worn ?? 0, all = new Set();
+    const SIDES = { North: { x: 0, y: 0, z: -1 }, East: { x: 1, y: 0, z: 0 }, South: { x: 0, y: 0, z: 1 }, West: { x: -1, y: 0, z: 0 } };
+    for (const [face, p] of Object.entries(SIDES)) {
+      clear(); grid.set(key(O), stone); hand(new ItemStack("ls:cave_paint")); paints(O, face); const there = type(p); for (let i = 0; i < 8; i++) { all.add(new Block(p).permutation.getState("ls:design")); paints(p, face); }
+      const kept = type(p), used = worn(); smash(O); ok(there === "ls:cave_painting" && kept === there && used === 9 && type(p) === "minecraft:air" && !dropped.length, `a painting on the ${face} side stays until its wall goes`, used);
+    }
+    ok(all.size === 8, "there are eight to go through", [...all]);
+    clear(); grid.set(key(O), stone); hand(new ItemStack("ls:cave_paint")); paints(O, "Up"); grid.set("1,0,0", stone); paints(O, "East"); ok(grid.size === 2 && worn() === 0 && type({ x: 1, y: 0, z: 0 }) === "minecraft:stone", "not on a floor, and nothing is painted over");
+    clear(); grid.set(key(O), new Perm("minecraft:oak_fence", {})); paints(O, "East"); ok(grid.size === 1, "nor on a fence");
+    clear(); grid.set(key(O), stone); hand(new ItemStack("ls:cave_paint")); paints(O, "East"); for (let i = 0; i < 15; i++) paints(SIDES.East, "East"); ok(!bag.getItem(0), "the paint lasts sixteen times");
+  }
+  for (const [id, on] of [["brass_chandelier", { x: 0, y: 1, z: 0 }], ["antler_chandelier", { x: 0, y: 1, z: 0 }], ["glass_lamp", { x: 0, y: -1, z: 0 }], ["candle_sconce", { x: 0, y: 0, z: 1 }]]) {
+    clear(); place("flintfall:" + id, O); const alone = type(O); clear(); grid.set(key(on), stone); place("flintfall:" + id, O); const there = type(O); smash(on);
+    ok(alone === "minecraft:air" && there === "flintfall:" + id && type(O) === "minecraft:air" && got()["flintfall:" + id] === 1, `a ${id} needs something to hold it, and falls without`);
+  }
+  player.getComponent = get;
 }
 ok(!warned, "no warnings");
 console.log(failed ? `${failed} FAILED` : "all ok"); process.exitCode = failed ? 1 : 0;

@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:reed_basket"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:sugar_cane"
+      }
+    ],
+    "pattern": [
+      "R R",
+      "RRR"
+    ],
+    "key": {
+      "R": {
+        "item": "minecraft:sugar_cane"
+      }
+    },
+    "result": {
+      "item": "flintfall:reed_basket",
+      "count": 1
+    }
+  }
+}

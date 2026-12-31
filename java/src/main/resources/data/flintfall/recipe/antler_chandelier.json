@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:candle",
+    "S": "minecraft:string",
+    "B": "minecraft:bone"
+  },
+  "pattern": [
+    "CSC",
+    "BBB",
+    "C C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "flintfall:antler_chandelier"
+  }
+}

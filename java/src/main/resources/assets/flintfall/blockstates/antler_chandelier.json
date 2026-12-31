@@ -1,0 +1,20 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "flintfall:block/antler_chandelier",
+			"y": 0
+		},
+		"facing=east": {
+			"model": "flintfall:block/antler_chandelier",
+			"y": 90
+		},
+		"facing=south": {
+			"model": "flintfall:block/antler_chandelier",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "flintfall:block/antler_chandelier",
+			"y": 270
+		}
+	}
+}

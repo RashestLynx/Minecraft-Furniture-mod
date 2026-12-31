@@ -1,0 +1,203 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ls:cave_painting",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "ls:side": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ls:design": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.lf.cave_painting",
+      "minecraft:display_name": "tile.ls:cave_painting.name",
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          7
+        ],
+        "size": [
+          16,
+          16,
+          1
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:loot": "loot_tables/blocks/ls_none.json",
+      "minecraft:tick": {
+        "interval_range": [
+          30,
+          50
+        ],
+        "looping": true
+      },
+      "lf:painting": {},
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ls_cave_painting_mammoth",
+          "render_method": "alpha_test",
+          "ambient_occlusion": false
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ls:side') == 1",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:side') == 2",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:side') == 3",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:design') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_cave_painting_mammoth",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:design') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_cave_painting_deer",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:design') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_cave_painting_hunter",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:design') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_cave_painting_hand",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:design') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_cave_painting_sun",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:design') == 5",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_cave_painting_wolf",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:design') == 6",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_cave_painting_fish",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ls:design') == 7",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ls_cave_painting_fire",
+              "render_method": "alpha_test",
+              "ambient_occlusion": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}

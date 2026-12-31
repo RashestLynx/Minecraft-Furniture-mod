@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:cave_paint_2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "C",
+      "K",
+      "B"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:coal"
+      },
+      "K": {
+        "item": "minecraft:clay_ball"
+      },
+      "B": {
+        "item": "minecraft:bowl"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:bowl"
+      }
+    ],
+    "result": {
+      "item": "ls:cave_paint",
+      "count": 1
+    }
+  }
+}

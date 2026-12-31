@@ -10,9 +10,11 @@
     ],
     "fabric-gametest": [
       "dev.livingfurniture.test.FurnitureTest",
-      "dev.livingfurniture.test.ColdTest"
+      "dev.livingfurniture.test.ColdTest",
+      "dev.livingfurniture.test.HomeTest"
     ],
     "fabric-client-gametest": [
+      "dev.livingfurniture.test.HomePictures",
       "dev.livingfurniture.test.RoomTest"
     ]
   },

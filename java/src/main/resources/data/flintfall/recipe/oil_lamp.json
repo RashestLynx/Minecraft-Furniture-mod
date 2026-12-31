@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "minecraft:torch",
+    "B": "minecraft:brick"
+  },
+  "pattern": [
+    "T ",
+    "BB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "flintfall:oil_lamp"
+  }
+}

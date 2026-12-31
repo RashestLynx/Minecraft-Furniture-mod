@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:antler_chandelier"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:bone"
+      }
+    ],
+    "pattern": [
+      "CSC",
+      "BBB",
+      "C C"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:candle"
+      },
+      "S": {
+        "item": "minecraft:string"
+      },
+      "B": {
+        "item": "minecraft:bone"
+      }
+    },
+    "result": {
+      "item": "flintfall:antler_chandelier",
+      "count": 1
+    }
+  }
+}

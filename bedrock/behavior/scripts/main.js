@@ -10,10 +10,11 @@ import * as Overlap from "./overlap.js";
 import * as Cooling from "./cooling.js";
 import * as Fridge from "./fridge.js";
 import * as Heater from "./heater.js";
+import * as Home from "./home.js";
 import { read } from "./cookbook.js";
 
-system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  for (const part of [Seats, Joins, Lights, Glow, Storage, Taps, Tall, Fridge, Heater]) part.register(blockComponentRegistry);
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry }) => {
+  for (const part of [Seats, Joins, Lights, Glow, Storage, Taps, Tall, Fridge, Heater, Home]) part.register(blockComponentRegistry, itemComponentRegistry);
 });
 
 function every(run) {
@@ -32,6 +33,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   every(Cooling.tick);
   every(Seats.tick);
   every(Fridge.tickDoors);
+  every(Home.tick);
   system.runInterval(Heater.saveHeaters, 200);
 });
 system.beforeEvents.shutdown.subscribe(() => Heater.saveHeaters());
@@ -42,16 +44,18 @@ world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
   Storage.placed(block);
   Fridge.placed(block);
   Heater.placedHeater(block);
+  Home.placed(block);
 });
 world.afterEvents.playerBreakBlock.subscribe(({ player, block, brokenBlockPermutation }) => {
   Storage.broken(player, block, brokenBlockPermutation);
   Fridge.broken(player, block, brokenBlockPermutation);
   Lights.ceilingGone(block);
+  Home.broken(block, brokenBlockPermutation);
   const coal = Heater.brokenHeater(block, brokenBlockPermutation);
   if (coal > 0) block.dimension.spawnItem(new ItemStack("minecraft:coal", coal), block.center());
 });
 world.beforeEvents.playerInteractWithBlock.subscribe((e) => {
-  if (Heater.tend(e)) e.cancel = true;
+  if (Heater.tend(e) || Home.clicked(e)) e.cancel = true;
 });
 world.afterEvents.playerInteractWithBlock.subscribe(({ block }) => {
   Storage.usedBlock(block);

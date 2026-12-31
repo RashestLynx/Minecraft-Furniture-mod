@@ -1,0 +1,57 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:storage_vessel",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:storage_vessel.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.8
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.2
+      },
+      "flintfall:thing": {},
+      "minecraft:geometry": "geometry.ff.storage_vessel",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_fired_clay",
+          "render_method": "opaque"
+        },
+        "t": {
+          "texture": "ffb_fired_clay",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          15,
+          12
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          15,
+          12
+        ]
+      },
+      "minecraft:light_dampening": 0
+    }
+  }
+}

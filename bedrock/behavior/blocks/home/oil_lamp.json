@@ -1,0 +1,68 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:oil_lamp",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:oil_lamp.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.2
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.3
+      },
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:geometry": "geometry.ff.oil_lamp",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "campfire_fire",
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        },
+        "f": {
+          "texture": "campfire_fire",
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        },
+        "t": {
+          "texture": "ffb_fired_clay",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -4
+        ],
+        "size": [
+          10,
+          4,
+          8
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -6,
+          0,
+          -4
+        ],
+        "size": [
+          10,
+          4,
+          8
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 12
+    }
+  }
+}

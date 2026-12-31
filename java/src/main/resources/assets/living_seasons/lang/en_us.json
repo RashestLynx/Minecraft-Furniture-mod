@@ -6,5 +6,7 @@
   "living_seasons.heater.on": "On. Fuel for about %s more minutes",
   "living_seasons.heater.off": "Off. Fuel for about %s minutes",
   "living_seasons.heater.empty": "Empty. Fill it with coal or charcoal",
-  "living_seasons.heater.full": "No more fits. Fuel for about %s minutes"
+  "living_seasons.heater.full": "No more fits. Fuel for about %s minutes",
+  "block.living_seasons.cave_painting": "Cave Painting",
+  "item.living_seasons.cave_paint": "Cave Paint"
 }

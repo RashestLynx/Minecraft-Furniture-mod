@@ -11,5 +11,6 @@ public class LivingFurnitureClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModBlocks.SEAT, NoopRenderer::new);
 		ColdDoors.register();
 		ColdBoxDoors.register();
+		ShownItems.register();
 	}
 }

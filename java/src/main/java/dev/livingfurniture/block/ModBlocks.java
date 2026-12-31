@@ -118,6 +118,7 @@ public class ModBlocks {
 		List<Block> all = new ArrayList<>(NIGHTSTANDS);
 		all.addAll(CASES);
 		all.add(TRASH_CAN);
+		all.add(dev.livingfurniture.home.Home.STORAGE_POT);
 		all.add(FRIDGE);
 		all.add(FREEZER);
 		return all.toArray(Block[]::new);
@@ -143,6 +144,9 @@ public class ModBlocks {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, LivingFurniture.id("furniture"), FabricItemGroup.builder().title(Component.translatable("itemGroup.living_furniture"))
 			.icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(LivingFurniture.id("red_couch")))).displayItems((params, out) -> {
 				ALL.stream().filter(b -> !retired(b)).forEach(out::accept);
+				dev.livingfurniture.home.Home.ALL.forEach(out::accept);
+				out.accept(dev.livingfurniture.home.Home.RAW_POT);
+				out.accept(dev.livingfurniture.home.CavePainting.PAINT);
 				out.accept(dev.livingfurniture.cold.Cold.FRIDGE);
 				out.accept(dev.livingfurniture.cold.Cold.FREEZER);
 				out.accept(dev.livingfurniture.cold.Cold.HEATER);

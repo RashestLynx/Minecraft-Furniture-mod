@@ -2,6 +2,7 @@ package dev.livingfurniture;
 
 import dev.livingfurniture.block.ModBlocks;
 import dev.livingfurniture.cold.Cold;
+import dev.livingfurniture.home.Home;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 
@@ -14,6 +15,7 @@ public class LivingFurniture implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		Home.init();
 		ModBlocks.init();
 		Cold.init();
 	}

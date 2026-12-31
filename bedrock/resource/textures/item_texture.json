@@ -145,6 +145,15 @@
     },
     "lf_cookbook": {
       "textures": "textures/items/lf_cookbook"
+    },
+    "ff_brass_lantern": {
+      "textures": "textures/items/flint/brass_lantern"
+    },
+    "lf_raw_storage_pot": {
+      "textures": "textures/items/lf_raw_storage_pot"
+    },
+    "ls_cave_paint": {
+      "textures": "textures/items/ls_cave_paint"
     }
   }
 }

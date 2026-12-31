@@ -12,6 +12,10 @@ const WOODS = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangro
 /** The one-block kinds that are not cold, and the helper of each. */
 const HOME = { "lf:stove": "lf:stove_store", "lf:trash_can": "lf:trash_can_store" };
 for (const kind of ["nightstand", "desk", "dresser", "bookcase", "kitchen_counter", "wall_cabinet"]) for (const w of WOODS) HOME[`lf:${w}_${kind}`] = `lf:${kind}_store`;
+/** From the Stone Age Mod, with their names from there. They have no lid that shows. */
+for (const n of ["trunk", "reed_basket", "storage_vessel"]) HOME[`flintfall:${n}`] = `flintfall:${n}_store`;
+/** Also from there, but by a name of ours: Living Seasons turns what it once called ls:storage_pot into a barrel. */
+HOME["lf:storage_pot"] = "lf:pot_store";
 /** Everything that holds things, and how many times slower food ages in it. */
 const SLOWER = { [FRIDGE]: 12, [FREEZER]: 30, ...Object.fromEntries(Object.keys(HOME).map((id) => [id, 1])) };
 const HELPER = { "lf:fridge_store": FRIDGE, "lf:freezer_store": FREEZER, "lf:large_freezer_store_x": FREEZER, "lf:large_freezer_store_z": FREEZER };
@@ -19,7 +23,7 @@ const PLAIN = new Set(Object.values(HOME)), TRASH = "lf:trash_can_store";
 /** Whether this helper belongs to this kind of block. All nightstands share one kind of helper, and so on. */
 const belongs = (entity, id) => (PLAIN.has(entity.typeId) ? HOME[id] === entity.typeId : HELPER[entity.typeId] === id);
 const isHelper = (entity) => PLAIN.has(entity.typeId) || entity.typeId in HELPER;
-const isWood = (entity) => PLAIN.has(entity.typeId) && !/stove|trash/.test(entity.typeId);
+const isWood = (entity) => PLAIN.has(entity.typeId) && !/stove|trash|vessel|pot_/.test(entity.typeId);
 const TOP = "lf:top", OPEN = "lf:open", SIDE = "lf:side", FACING = "minecraft:cardinal_direction";
 /** For each way a freezer can face, where the other half of a left one is. A right one has it on the other side. */
 const LEFT = 1, RIGHT = 2, BESIDE = { north: [1, 0], east: [0, 1], south: [-1, 0], west: [0, -1] };
@@ -170,7 +174,7 @@ function move(from, start, to, first) {
 /** Opening: the block loses its door at once and the helper swings it. Shutting: the block gets it back when it has swung to. */
 function door(dim, all, open) {
   const low = at(dim, all[0]), id = low?.typeId, key = spot(dim, all), was = closing.has(key), cold = SLOWER[id] > 1;
-  if (!SLOWER[id] || (!open && (was || low.permutation.getState(OPEN) !== true))) return;
+  if (!SLOWER[id] || (!open && (was || low.permutation.getState(OPEN) === false))) return;
   if (open) closing.delete(key);
   pose(find(dim, id, all), low.permutation, open);
   if (open || !cold) {
@@ -184,6 +188,7 @@ function door(dim, all, open) {
       setOpen(dim, all, false);
     }, SWING);
   }
+  if (id === "lf:storage_pot") return dim.playSound("block.decorated_pot.insert", middle(all[0]), { volume: 0.7, pitch: open ? 1 : 0.8 });
   const word = open ? "open" : "close";
   dim.playSound(cold ? `${word}.iron_door` : `block.barrel.${word}`, middle(all[0]), { volume: 0.35, pitch: 1.4 });
 }
@@ -193,6 +198,10 @@ function setOpen(dim, all, open) {
   for (const p of all) {
     const b = at(dim, p);
     if (!SLOWER[b?.typeId] || b.permutation.getState(OPEN) === open) continue;
+    if (b.permutation.getState(OPEN) === undefined) {
+      moved = true;
+      continue;
+    }
     b.setPermutation(b.permutation.withState(OPEN, open));
     moved = true;
   }

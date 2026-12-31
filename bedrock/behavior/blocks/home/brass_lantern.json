@@ -1,0 +1,115 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "flintfall:brass_lantern",
+      "menu_category": {
+        "category": "none"
+      },
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:block_face"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.flintfall:brass_lantern.name",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 2.0
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 3,
+        "item_specific_speeds": [
+          {
+            "item": {
+              "tags": "q.any_tag('minecraft:is_pickaxe')"
+            },
+            "destroy_speed": 0.6
+          }
+        ]
+      },
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:geometry": "geometry.ff.template_lantern",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ffb_brass_lantern",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -3,
+          0,
+          -3
+        ],
+        "size": [
+          6,
+          9,
+          6
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -3,
+          0,
+          -3
+        ],
+        "size": [
+          6,
+          9,
+          6
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 15
+    },
+    "permutations": [
+      {
+        "condition": "(q.block_state('minecraft:block_face') == 'down')",
+        "components": {
+          "minecraft:geometry": "geometry.ff.template_hanging_lantern",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ffb_brass_lantern",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'down'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -3,
+              1,
+              -3
+            ],
+            "size": [
+              6,
+              9,
+              6
+            ]
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -3,
+              1,
+              -3
+            ],
+            "size": [
+              6,
+              9,
+              6
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

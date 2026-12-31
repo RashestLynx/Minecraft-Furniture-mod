@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "flintfall:oil_lamp"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:brick"
+      }
+    ],
+    "pattern": [
+      "T ",
+      "BB"
+    ],
+    "key": {
+      "T": {
+        "item": "minecraft:torch"
+      },
+      "B": {
+        "item": "minecraft:brick"
+      }
+    },
+    "result": {
+      "item": "flintfall:oil_lamp",
+      "count": 1
+    }
+  }
+}

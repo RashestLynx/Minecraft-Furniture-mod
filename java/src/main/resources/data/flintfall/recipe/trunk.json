@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#minecraft:planks",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "PCP",
+    "P P",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "flintfall:trunk"
+  }
+}

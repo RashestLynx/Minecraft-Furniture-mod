@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"hanging=false": {
+			"model": "flintfall:block/brass_lantern"
+		},
+		"hanging=true": {
+			"model": "flintfall:block/brass_lantern_hanging"
+		}
+	}
+}

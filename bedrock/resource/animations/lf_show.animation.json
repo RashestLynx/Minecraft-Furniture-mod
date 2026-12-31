@@ -1,0 +1,18 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ff.show": {
+      "loop": true,
+      "bones": {
+        "hold": {
+          "scale": "q.property('flintfall:size')",
+          "rotation": [
+            "q.property('flintfall:flat') == 1 ? -77 : (q.property('flintfall:flat') == 2 ? -45 : 0)",
+            "q.property('flintfall:flat') == 1 ? -18 : (q.property('flintfall:flat') == 2 ? -90 : 0)",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

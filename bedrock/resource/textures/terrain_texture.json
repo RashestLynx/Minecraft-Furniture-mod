@@ -297,6 +297,78 @@
     },
     "lf_polished_andesite": {
       "textures": "textures/blocks/stone_andesite_smooth"
+    },
+    "ffb_antler": {
+      "textures": "textures/blocks/flint/antler"
+    },
+    "ffb_basket": {
+      "textures": "textures/blocks/flint/basket"
+    },
+    "ffb_brass_lantern": {
+      "textures": "textures/blocks/flint/brass_lantern"
+    },
+    "ffb_brass_metal": {
+      "textures": "textures/blocks/flint/brass_metal"
+    },
+    "ffb_copper_metal": {
+      "textures": "textures/blocks/flint/copper_metal"
+    },
+    "ffb_crate": {
+      "textures": "textures/blocks/flint/crate"
+    },
+    "ffb_engine_glow": {
+      "textures": "textures/blocks/flint/engine_glow"
+    },
+    "ffb_fired_clay": {
+      "textures": "textures/blocks/flint/fired_clay"
+    },
+    "ffv_dark_oak_planks": {
+      "textures": "textures/blocks/planks_big_oak"
+    },
+    "ffv_glass": {
+      "textures": "textures/blocks/glass"
+    },
+    "ffv_spruce_planks": {
+      "textures": "textures/blocks/planks_spruce"
+    },
+    "ffv_stripped_oak_log": {
+      "textures": "textures/blocks/stripped_oak_log"
+    },
+    "ffv_white_wool": {
+      "textures": "textures/blocks/wool_colored_white"
+    },
+    "lf_pot_clay": {
+      "textures": "textures/blocks/lf_pot_clay"
+    },
+    "lf_pot_side": {
+      "textures": "textures/blocks/lf_pot_side"
+    },
+    "lf_pot_dark": {
+      "textures": "textures/blocks/lf_pot_dark"
+    },
+    "ls_cave_painting_mammoth": {
+      "textures": "textures/blocks/ls_cave_painting_mammoth"
+    },
+    "ls_cave_painting_deer": {
+      "textures": "textures/blocks/ls_cave_painting_deer"
+    },
+    "ls_cave_painting_hunter": {
+      "textures": "textures/blocks/ls_cave_painting_hunter"
+    },
+    "ls_cave_painting_hand": {
+      "textures": "textures/blocks/ls_cave_painting_hand"
+    },
+    "ls_cave_painting_sun": {
+      "textures": "textures/blocks/ls_cave_painting_sun"
+    },
+    "ls_cave_painting_wolf": {
+      "textures": "textures/blocks/ls_cave_painting_wolf"
+    },
+    "ls_cave_painting_fish": {
+      "textures": "textures/blocks/ls_cave_painting_fish"
+    },
+    "ls_cave_painting_fire": {
+      "textures": "textures/blocks/ls_cave_painting_fire"
     }
   }
 }

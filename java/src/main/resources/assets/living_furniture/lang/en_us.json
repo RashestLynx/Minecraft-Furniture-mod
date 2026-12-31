@@ -218,5 +218,7 @@
   "item.living_furniture.chocolate_donut": "Chocolate Donut",
   "item.living_furniture.pumpkin_bread": "Pumpkin Bread",
   "item.living_furniture.chicken_sandwich": "Chicken Sandwich",
-  "item.living_furniture.ham_sandwich": "Ham Sandwich"
+  "item.living_furniture.ham_sandwich": "Ham Sandwich",
+  "block.living_furniture.storage_pot": "Storage Pot",
+  "item.living_furniture.raw_storage_pot": "Unfired Pot"
 }

@@ -1,0 +1,141 @@
+{
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"t": "flintfall:block/fired_clay",
+		"particle": "flintfall:block/fired_clay",
+		"w": "flintfall:block/white",
+		"f": "minecraft:block/campfire_fire"
+	},
+	"elements": [
+		{
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				11,
+				1,
+				11
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				4,
+				1,
+				4
+			],
+			"to": [
+				12,
+				3,
+				12
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				12,
+				2,
+				7
+			],
+			"to": [
+				14,
+				3,
+				9
+			],
+			"faces": {
+				"up": {
+					"texture": "#t"
+				},
+				"down": {
+					"texture": "#t"
+				},
+				"north": {
+					"texture": "#t"
+				},
+				"south": {
+					"texture": "#t"
+				},
+				"east": {
+					"texture": "#t"
+				},
+				"west": {
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				11,
+				3,
+				8
+			],
+			"to": [
+				15,
+				8,
+				8
+			],
+			"shade": false,
+			"faces": {
+				"north": {
+					"texture": "#f",
+					"uv": [
+						4,
+						4,
+						12,
+						16
+					]
+				},
+				"south": {
+					"texture": "#f",
+					"uv": [
+						4,
+						4,
+						12,
+						16
+					]
+				}
+			}
+		}
+	]
+}
