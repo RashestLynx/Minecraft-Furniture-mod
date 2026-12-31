@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:patio_table"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:bamboo"
+      }
+    ],
+    "pattern": [
+      "BBB",
+      "B B",
+      "B B"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bamboo"
+      }
+    },
+    "result": {
+      "item": "lf:patio_table",
+      "count": 2
+    }
+  }
+}

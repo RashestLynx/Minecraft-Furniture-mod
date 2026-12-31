@@ -10,6 +10,6 @@ export function read(player) {
 
 /** One dish, with all it needs: a long list doesn't fit on a button. */
 function page(player, [name, picture, needs]) {
-  new ActionFormData().title(name).body(`Put into a stove, with fuel:\n\n- ${needs.split(", ").join("\n- ")}\n`)
+  new ActionFormData().title(name).body(`Put into a stove or a grill, with fuel:\n\n- ${needs.split(", ").join("\n- ")}\n`)
     .button("Back to the list", picture).show(player).then((r) => { if (r.selection === 0) read(player); }).catch(() => {});
 }

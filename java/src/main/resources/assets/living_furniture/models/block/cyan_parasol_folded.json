@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/parasol_folded",
+  "textures": {
+    "particle": "minecraft:block/cyan_wool",
+    "metal": "living_furniture:block/room_white",
+    "stone": "minecraft:block/smooth_stone",
+    "wool": "minecraft:block/cyan_wool",
+    "white": "minecraft:block/white_wool"
+  }
+}

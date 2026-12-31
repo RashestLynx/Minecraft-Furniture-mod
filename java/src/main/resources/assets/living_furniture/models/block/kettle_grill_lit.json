@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/kettle_grill",
+  "textures": {
+    "particle": "living_furniture:block/room_b_red",
+    "metal": "living_furniture:block/fridge_handle",
+    "black": "living_furniture:block/room_black",
+    "hot": "living_furniture:block/room_hot",
+    "red": "living_furniture:block/room_b_red"
+  }
+}

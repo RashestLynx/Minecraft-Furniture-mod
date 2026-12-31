@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "half=lower,open=false": {
+      "model": "living_furniture:block/orange_parasol_lower"
+    },
+    "half=lower,open=true": {
+      "model": "living_furniture:block/orange_parasol_lower"
+    },
+    "half=upper,open=false": {
+      "model": "living_furniture:block/orange_parasol_folded"
+    },
+    "half=upper,open=true": {
+      "model": "living_furniture:block/orange_parasol_upper"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:cyan_parasol",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "lf:open": [
+          true,
+          false
+        ],
+        "lf:top": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.lf.parasol_lower",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_wool_cyan",
+          "render_method": "opaque"
+        },
+        "metal": {
+          "texture": "lf_room_white",
+          "render_method": "opaque"
+        },
+        "stone": {
+          "texture": "lf_smooth_stone",
+          "render_method": "opaque"
+        },
+        "wool": {
+          "texture": "lf_wool_cyan",
+          "render_method": "opaque"
+        },
+        "white": {
+          "texture": "lf_wool_white",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": {
+        "origin": [
+          -1.0,
+          0,
+          -1.0
+        ],
+        "size": [
+          2,
+          16,
+          2
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -4.0,
+          0,
+          -4.0
+        ],
+        "size": [
+          8,
+          16,
+          8
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1
+      },
+      "minecraft:destructible_by_explosion": false,
+      "lf:tall": {},
+      "lf:parasol": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('lf:top') == true && q.block_state('lf:open') == true",
+        "components": {
+          "minecraft:geometry": "geometry.lf.parasol_upper"
+        }
+      },
+      {
+        "condition": "q.block_state('lf:top') == true && q.block_state('lf:open') == false",
+        "components": {
+          "minecraft:geometry": "geometry.lf.parasol_folded"
+        }
+      }
+    ]
+  }
+}

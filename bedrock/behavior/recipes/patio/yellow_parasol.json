@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:yellow_parasol"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:yellow_wool"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      " S ",
+      " T "
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:yellow_wool"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "T": {
+        "item": "minecraft:stone"
+      }
+    },
+    "result": {
+      "item": "lf:yellow_parasol",
+      "count": 1
+    }
+  }
+}

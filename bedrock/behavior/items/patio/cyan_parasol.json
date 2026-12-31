@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lf:cyan_parasol",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lf_cyan_parasol",
+      "minecraft:display_name": {
+        "value": "tile.lf:cyan_parasol.name"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:block_placer": {
+        "block": "lf:cyan_parasol",
+        "replace_block_item": true
+      }
+    }
+  }
+}

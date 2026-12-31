@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:acacia_garden_chair"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:acacia_slab"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "PPP",
+      "S S"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:acacia_slab"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "lf:acacia_garden_chair",
+      "count": 2
+    }
+  }
+}

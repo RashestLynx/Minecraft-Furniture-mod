@@ -10,7 +10,7 @@ import { cook } from "./stove.js";
 const FRIDGE = "lf:fridge", FREEZER = "lf:freezer";
 const WOODS = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped"];
 /** The one-block kinds that are not cold, and the helper of each. */
-const HOME = { "lf:stove": "lf:stove_store", "lf:trash_can": "lf:trash_can_store" };
+const HOME = { "lf:stove": "lf:stove_store", "lf:kettle_grill": "lf:kettle_grill_store", "lf:grill": "lf:grill_store", "lf:trash_can": "lf:trash_can_store" };
 for (const kind of ["nightstand", "desk", "dresser", "bookcase", "kitchen_counter", "wall_cabinet"]) for (const w of WOODS) HOME[`lf:${w}_${kind}`] = `lf:${kind}_store`;
 /** From the Stone Age Mod, with their names from there. They have no lid that shows. */
 for (const n of ["trunk", "reed_basket", "storage_vessel"]) HOME[`flintfall:${n}`] = `flintfall:${n}_store`;
@@ -20,10 +20,11 @@ HOME["lf:storage_pot"] = "lf:pot_store";
 const SLOWER = { [FRIDGE]: 12, [FREEZER]: 30, ...Object.fromEntries(Object.keys(HOME).map((id) => [id, 1])) };
 const HELPER = { "lf:fridge_store": FRIDGE, "lf:freezer_store": FREEZER, "lf:large_freezer_store_x": FREEZER, "lf:large_freezer_store_z": FREEZER };
 const PLAIN = new Set(Object.values(HOME)), TRASH = "lf:trash_can_store";
+const COOKS = new Set(["lf:stove", "lf:kettle_grill", "lf:grill"]);
 /** Whether this helper belongs to this kind of block. All nightstands share one kind of helper, and so on. */
 const belongs = (entity, id) => (PLAIN.has(entity.typeId) ? HOME[id] === entity.typeId : HELPER[entity.typeId] === id);
 const isHelper = (entity) => PLAIN.has(entity.typeId) || entity.typeId in HELPER;
-const isWood = (entity) => PLAIN.has(entity.typeId) && !/stove|trash|vessel|pot_/.test(entity.typeId);
+const isWood = (entity) => PLAIN.has(entity.typeId) && !/stove|grill|trash|vessel|pot_/.test(entity.typeId);
 const TOP = "lf:top", OPEN = "lf:open", SIDE = "lf:side", FACING = "minecraft:cardinal_direction";
 /** For each way a freezer can face, where the other half of a left one is. A right one has it on the other side. */
 const LEFT = 1, RIGHT = 2, BESIDE = { north: [1, 0], east: [0, 1], south: [-1, 0], west: [0, -1] };
@@ -126,7 +127,7 @@ export function register(registry) {
     onTick({ block }) {
       // Left open with nobody at it: it falls shut.
       if (!block.permutation.getState(OPEN)) {
-        if (block.typeId === "lf:stove") cook(block, find(block.dimension, block.typeId, [cell(block)]));
+        if (COOKS.has(block.typeId)) cook(block, find(block.dimension, block.typeId, [cell(block)]));
         return;
       }
       const all = cells(block, block.permutation);

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "patio_chair",
+  "key": {
+    "B": "minecraft:bamboo",
+    "W": "minecraft:pink_wool"
+  },
+  "pattern": [
+    "B  ",
+    "BWB",
+    "B B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:pink_patio_chair"
+  }
+}

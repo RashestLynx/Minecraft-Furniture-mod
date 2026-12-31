@@ -154,6 +154,63 @@
     },
     "ls_cave_paint": {
       "textures": "textures/items/ls_cave_paint"
+    },
+    "lf_white_parasol": {
+      "textures": "textures/items/lf_white_parasol"
+    },
+    "lf_light_gray_parasol": {
+      "textures": "textures/items/lf_light_gray_parasol"
+    },
+    "lf_gray_parasol": {
+      "textures": "textures/items/lf_gray_parasol"
+    },
+    "lf_black_parasol": {
+      "textures": "textures/items/lf_black_parasol"
+    },
+    "lf_brown_parasol": {
+      "textures": "textures/items/lf_brown_parasol"
+    },
+    "lf_red_parasol": {
+      "textures": "textures/items/lf_red_parasol"
+    },
+    "lf_orange_parasol": {
+      "textures": "textures/items/lf_orange_parasol"
+    },
+    "lf_yellow_parasol": {
+      "textures": "textures/items/lf_yellow_parasol"
+    },
+    "lf_lime_parasol": {
+      "textures": "textures/items/lf_lime_parasol"
+    },
+    "lf_green_parasol": {
+      "textures": "textures/items/lf_green_parasol"
+    },
+    "lf_cyan_parasol": {
+      "textures": "textures/items/lf_cyan_parasol"
+    },
+    "lf_light_blue_parasol": {
+      "textures": "textures/items/lf_light_blue_parasol"
+    },
+    "lf_blue_parasol": {
+      "textures": "textures/items/lf_blue_parasol"
+    },
+    "lf_purple_parasol": {
+      "textures": "textures/items/lf_purple_parasol"
+    },
+    "lf_magenta_parasol": {
+      "textures": "textures/items/lf_magenta_parasol"
+    },
+    "lf_pink_parasol": {
+      "textures": "textures/items/lf_pink_parasol"
+    },
+    "lf_barbecue_ribs": {
+      "textures": "textures/items/lf_barbecue_ribs"
+    },
+    "lf_kebab": {
+      "textures": "textures/items/lf_kebab"
+    },
+    "lf_grilled_salmon": {
+      "textures": "textures/items/lf_grilled_salmon"
     }
   }
 }

@@ -36,6 +36,7 @@ public class ModBlocks {
 	public static final List<Block> ALL = new ArrayList<>();
 	private static final List<Block> NIGHTSTANDS = new ArrayList<>();
 	private static final Map<DyeColor, Block> ARMCHAIRS = new EnumMap<>(DyeColor.class);
+	private static final Map<DyeColor, Block> PATIO_CHAIRS = new EnumMap<>(DyeColor.class);
 	private static final List<Block> CASES = new ArrayList<>();
 	private static final Map<DyeColor, Block> COUCHES = new EnumMap<>(DyeColor.class);
 	private static final List<DyeColor> COLORS = List.of(DyeColor.WHITE, DyeColor.LIGHT_GRAY, DyeColor.GRAY, DyeColor.BLACK, DyeColor.BROWN, DyeColor.RED, DyeColor.ORANGE, DyeColor.YELLOW,
@@ -77,6 +78,24 @@ public class ModBlocks {
 	public static final Block BATHTUB = register("bathtub", p -> new RowBlock(p, 5, Shapes.or(Block.box(0, 0, 1, 16, 4, 15), Block.box(0, 4, 0, 16, 12, 2), Block.box(0, 4, 14, 16, 12, 16), Block.box(0, 4, 2, 16, 5, 14))), white());
 	public static final Block BATHROOM_SINK = register("bathroom_sink", p -> new SinkBlock(p, Shapes.or(Block.box(5, 0, 7, 11, 9, 14), Block.box(2, 9, 4, 14, 13, 16), Block.box(7, 13, 10.5, 9, 16, 15))), white());
 
+	public static final List<Block> PARASOLS = new ArrayList<>();
+
+	static {
+		VoxelShape garden = Shapes.or(Block.box(1, 0, 1.5, 15, 7, 14), Block.box(3, 6, 12, 13, 21, 14.5), Block.box(0, 10, 1, 4, 11, 14), Block.box(12, 10, 1, 16, 11, 14));
+		for (String w : WOODS) register(w + "_garden_chair", p -> new PlainSeatBlock(p, 7, garden), wood(w));
+		for (DyeColor c : COLORS) PATIO_CHAIRS.put(c, register(c.getName() + "_patio_chair", PatioChairBlock::new, wood("oak").mapColor(c)));
+	}
+
+	public static final Block PATIO_TABLE = register("patio_table", p -> new TableBlock(p, 14, 16, 2), wood("oak"));
+
+	static {
+		for (DyeColor c : COLORS) PARASOLS.add(register(c.getName() + "_parasol", ParasolBlock::new, Properties.of().mapColor(c).strength(1).sound(SoundType.WOOL).noOcclusion().pushReaction(PushReaction.DESTROY)));
+	}
+
+	public static final Block FIRE_PIT = register("fire_pit", FirePitBlock::new, Properties.of().mapColor(MapColor.STONE).strength(1.5F, 6).sound(SoundType.STONE).noOcclusion().lightLevel(s -> s.getValue(FirePitBlock.LIT) ? 15 : 0));
+	public static final Block KETTLE_GRILL = register("kettle_grill", p -> new GrillBlock(p, Block.box(3, 0, 3, 13, 16, 13)), metal(MapColor.COLOR_RED).lightLevel(s -> s.getValue(StoveBlock.LIT) ? 10 : 0).pushReaction(PushReaction.BLOCK));
+	public static final Block GRILL = register("grill", p -> new GrillBlock(p, Shapes.or(Block.box(3, 0, 3, 13, 17, 14), Block.box(0, 10, 4, 16, 11, 13))), metal(MapColor.METAL).lightLevel(s -> s.getValue(StoveBlock.LIT) ? 10 : 0).pushReaction(PushReaction.BLOCK));
+
 	/** Not in ALL: it has no item. */
 	public static final Block GLOW = Blocks.register(ResourceKey.create(Registries.BLOCK, LivingFurniture.id("glow")), GlowBlock::new,
 		Properties.of().replaceable().strength(-1, 3600000).noLootTable().noCollision().noOcclusion().lightLevel(s -> 15).pushReaction(PushReaction.DESTROY));
@@ -87,7 +106,7 @@ public class ModBlocks {
 	public static final BlockEntityType<StorageEntity> STORAGE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingFurniture.id("storage"),
 		FabricBlockEntityTypeBuilder.create(StorageEntity::new, stores()).build());
 
-	public static final BlockEntityType<StoveEntity> STOVES = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingFurniture.id("stove"), FabricBlockEntityTypeBuilder.create(StoveEntity::new, STOVE).build());
+	public static final BlockEntityType<StoveEntity> STOVES = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingFurniture.id("stove"), FabricBlockEntityTypeBuilder.create(StoveEntity::new, STOVE, KETTLE_GRILL, GRILL).build());
 
 	private static final ResourceKey<EntityType<?>> SEAT_KEY = ResourceKey.create(Registries.ENTITY_TYPE, LivingFurniture.id("seat"));
 	public static final EntityType<SeatEntity> SEAT = Registry.register(BuiltInRegistries.ENTITY_TYPE, SEAT_KEY,
@@ -99,6 +118,10 @@ public class ModBlocks {
 
 	public static Block armchair(DyeColor c) {
 		return ARMCHAIRS.get(c);
+	}
+
+	public static Block patioChair(DyeColor c) {
+		return PATIO_CHAIRS.get(c);
 	}
 
 	/** One of every wood that holds things. */

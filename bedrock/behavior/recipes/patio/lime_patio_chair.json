@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:lime_patio_chair"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:bamboo"
+      }
+    ],
+    "pattern": [
+      "B  ",
+      "BWB",
+      "B B"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bamboo"
+      },
+      "W": {
+        "item": "minecraft:lime_wool"
+      }
+    },
+    "result": {
+      "item": "lf:lime_patio_chair",
+      "count": 1
+    }
+  }
+}

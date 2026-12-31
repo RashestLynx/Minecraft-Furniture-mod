@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/fire_pit_lit",
+  "textures": {
+    "particle": "minecraft:block/cobblestone",
+    "stone": "minecraft:block/cobblestone",
+    "log": "minecraft:block/oak_log",
+    "ember": "living_furniture:block/room_hot",
+    "fire": "minecraft:block/campfire_fire"
+  }
+}

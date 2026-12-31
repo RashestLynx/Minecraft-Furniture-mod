@@ -16,6 +16,9 @@
     "living_furniture:tv",
     "living_furniture:stove",
     "flintfall:brass_lantern",
-    "living_furniture:storage_pot"
+    "living_furniture:storage_pot",
+    "living_furniture:fire_pit",
+    "living_furniture:kettle_grill",
+    "living_furniture:grill"
   ]
 }

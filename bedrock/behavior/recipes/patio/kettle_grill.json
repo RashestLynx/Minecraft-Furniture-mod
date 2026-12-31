@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:kettle_grill"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:iron_bars"
+      }
+    ],
+    "pattern": [
+      "BBB",
+      "IFI",
+      "I I"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:iron_bars"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "F": {
+        "item": "minecraft:campfire"
+      }
+    },
+    "result": {
+      "item": "lf:kettle_grill",
+      "count": 1
+    }
+  }
+}

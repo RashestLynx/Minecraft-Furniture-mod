@@ -11,11 +11,13 @@
     "fabric-gametest": [
       "dev.livingfurniture.test.FurnitureTest",
       "dev.livingfurniture.test.ColdTest",
-      "dev.livingfurniture.test.HomeTest"
+      "dev.livingfurniture.test.HomeTest",
+      "dev.livingfurniture.test.PatioTest"
     ],
     "fabric-client-gametest": [
       "dev.livingfurniture.test.HomePictures",
-      "dev.livingfurniture.test.RoomTest"
+      "dev.livingfurniture.test.RoomTest",
+      "dev.livingfurniture.test.PatioPictures"
     ]
   },
   "depends": {

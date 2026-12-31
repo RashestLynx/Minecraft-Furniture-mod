@@ -20,7 +20,16 @@ public class ArmchairBlock extends PlainSeatBlock {
 	private static final VoxelShape SHAPE = Shapes.or(Block.box(1, 0, 2, 15, 9, 15), Block.box(1, 6, 12, 15, 20, 15.5), Block.box(1, 6, 1.5, 3.5, 12, 12), Block.box(12.5, 6, 1.5, 15, 12, 12));
 
 	public ArmchairBlock(Properties props) {
-		super(props, 9, SHAPE);
+		this(props, 9, SHAPE);
+	}
+
+	protected ArmchairBlock(Properties props, double height, VoxelShape shape) {
+		super(props, height, shape);
+	}
+
+	/** The same in this color. */
+	protected Block in(DyeColor c) {
+		return ModBlocks.armchair(c);
 	}
 
 	@Override
@@ -31,7 +40,7 @@ public class ArmchairBlock extends PlainSeatBlock {
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState s, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (!(stack.getItem() instanceof DyeItem dye)) return super.useItemOn(stack, s, level, pos, player, hand, hit);
-		Block to = ModBlocks.armchair(dye.getDyeColor());
+		Block to = in(dye.getDyeColor());
 		if (s.is(to)) return InteractionResult.CONSUME;
 		if (!level.isClientSide()) {
 			level.setBlock(pos, to.withPropertiesOf(s), UPDATE_ALL);

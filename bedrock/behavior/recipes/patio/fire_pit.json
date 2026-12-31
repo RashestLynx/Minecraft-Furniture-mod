@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:fire_pit"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:campfire"
+      }
+    ],
+    "pattern": [
+      "CFC",
+      "CCC"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:cobblestone"
+      },
+      "F": {
+        "item": "minecraft:campfire"
+      }
+    },
+    "result": {
+      "item": "lf:fire_pit",
+      "count": 1
+    }
+  }
+}

@@ -369,6 +369,21 @@
     },
     "ls_cave_painting_fire": {
       "textures": "textures/blocks/ls_cave_painting_fire"
+    },
+    "lf_wicker": {
+      "textures": "textures/blocks/lf_wicker"
+    },
+    "lf_patio_top": {
+      "textures": "textures/blocks/lf_patio_top"
+    },
+    "lf_cobble": {
+      "textures": "textures/blocks/cobblestone"
+    },
+    "lf_oak_log": {
+      "textures": "textures/blocks/log_oak"
+    },
+    "lf_smooth_stone": {
+      "textures": "textures/blocks/stone_slab_top"
     }
   }
 }

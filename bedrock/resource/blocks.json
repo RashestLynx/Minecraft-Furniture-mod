@@ -624,5 +624,149 @@
   },
   "ls:cave_painting": {
     "sound": "stone"
+  },
+  "lf:oak_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:spruce_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:birch_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:jungle_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:acacia_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:dark_oak_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:mangrove_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:cherry_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:pale_oak_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:bamboo_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:crimson_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:warped_garden_chair": {
+    "sound": "wood"
+  },
+  "lf:white_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:light_gray_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:gray_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:black_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:brown_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:red_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:orange_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:yellow_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:lime_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:green_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:cyan_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:light_blue_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:blue_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:purple_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:magenta_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:pink_patio_chair": {
+    "sound": "wood"
+  },
+  "lf:patio_table": {
+    "sound": "wood"
+  },
+  "lf:fire_pit": {
+    "sound": "stone"
+  },
+  "lf:kettle_grill": {
+    "sound": "metal"
+  },
+  "lf:grill": {
+    "sound": "metal"
+  },
+  "lf:white_parasol": {
+    "sound": "cloth"
+  },
+  "lf:light_gray_parasol": {
+    "sound": "cloth"
+  },
+  "lf:gray_parasol": {
+    "sound": "cloth"
+  },
+  "lf:black_parasol": {
+    "sound": "cloth"
+  },
+  "lf:brown_parasol": {
+    "sound": "cloth"
+  },
+  "lf:red_parasol": {
+    "sound": "cloth"
+  },
+  "lf:orange_parasol": {
+    "sound": "cloth"
+  },
+  "lf:yellow_parasol": {
+    "sound": "cloth"
+  },
+  "lf:lime_parasol": {
+    "sound": "cloth"
+  },
+  "lf:green_parasol": {
+    "sound": "cloth"
+  },
+  "lf:cyan_parasol": {
+    "sound": "cloth"
+  },
+  "lf:light_blue_parasol": {
+    "sound": "cloth"
+  },
+  "lf:blue_parasol": {
+    "sound": "cloth"
+  },
+  "lf:purple_parasol": {
+    "sound": "cloth"
+  },
+  "lf:magenta_parasol": {
+    "sound": "cloth"
+  },
+  "lf:pink_parasol": {
+    "sound": "cloth"
   }
 }

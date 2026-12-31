@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lf:green_parasol",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "lf_green_parasol",
+      "minecraft:display_name": {
+        "value": "tile.lf:green_parasol.name"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:block_placer": {
+        "block": "lf:green_parasol",
+        "replace_block_item": true
+      }
+    }
+  }
+}

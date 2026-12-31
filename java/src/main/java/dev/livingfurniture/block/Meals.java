@@ -51,6 +51,9 @@ public class Meals {
 		meal("glow_berry_muffin", 8, 0.6F, new Need(1, Items.GLOW_BERRIES), new Need(1, Items.WHEAT), new Need(1, Items.EGG, Items.BLUE_EGG, Items.BROWN_EGG)),
 		meal("chocolate_donut", 8, 0.5F, new Need(1, Items.COCOA_BEANS), new Need(1, Items.WHEAT), new Need(1, Items.SUGAR)),
 		meal("pumpkin_bread", 11, 0.7F, new Need(1, Items.PUMPKIN), new Need(2, Items.WHEAT)),
+		meal("barbecue_ribs", 14, 0.9F, new Need(2, Items.PORKCHOP), new Need(1, Items.SUGAR)),
+		meal("kebab", 12, 0.9F, new Need(1, Items.MUTTON), new Need(1, Items.CARROT), new Need(1, Items.BEETROOT)),
+		meal("grilled_salmon", 11, 0.9F, new Need(1, Items.SALMON), new Need(1, Items.SWEET_BERRIES)),
 		meal("burger", 14, 0.9F, new Need(1, Items.BEEF), new Need(1, Items.BREAD)),
 		meal("chicken_sandwich", 12, 0.8F, new Need(1, Items.CHICKEN), new Need(1, Items.BREAD)),
 		meal("ham_sandwich", 13, 0.8F, new Need(1, Items.PORKCHOP), new Need(1, Items.BREAD)));

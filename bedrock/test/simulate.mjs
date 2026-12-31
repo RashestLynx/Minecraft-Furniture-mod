@@ -112,7 +112,7 @@ function go(n = 1) {
     system.currentTick++;
     for (const f of intervals) f();
     for (const t of timeouts.splice(0)) t[0] <= system.currentTick ? t[1]() : timeouts.push(t);
-    if (system.currentTick % 20 === 0) for (const [k, p] of [...grid]) if (/_stove$|:stove$|heater/.test(p.type.id) || p.states["lf:open"] || p.states["ls:open"]) { const [x, y, z] = k.split(",").map(Number); for (const [c, a] of parts(p.type.id)) c.onTick?.({ block: new Block({ x, y, z }), dimension: dim }, a); }
+    if (system.currentTick % 20 === 0) for (const [k, p] of [...grid]) if (/_stove$|:stove$|grill$|heater/.test(p.type.id) || p.states["lf:open"] || p.states["ls:open"]) { const [x, y, z] = k.split(",").map(Number); for (const [c, a] of parts(p.type.id)) c.onTick?.({ block: new Block({ x, y, z }), dimension: dim }, a); }
   }
 }
 function place(id, p, facing = "north") {
@@ -213,6 +213,23 @@ for (const [dish, needs] of MEALS) {
   clear(); place("lf:stove", O); const box = live[0].box; needs.forEach(([ids, n], i) => box.setItem(i, new ItemStack(ids[0], n))); box.setItem(20, new ItemStack("minecraft:charcoal"));
   go(140); ok(box.s.filter(Boolean).length === 1 && box.s.find(Boolean).typeId === dish, "the stove makes " + dish, box.s.filter(Boolean).map((s) => s.typeId));
 }
+
+// ---------------------------------------------------------------- the patio
+for (const id of ["lf:kettle_grill", "lf:grill"]) {
+  clear(); place(id, O); const e = live[0]; ok(e?.typeId === id + "_store", "placed " + id, e?.typeId); touch(e); ok(state(O, "open"), "its lid opens");
+  [["porkchop", 2], ["sugar", 1], ["charcoal", 1], ["beef", 1]].forEach(([n, k], i) => e.box.setItem(i, new ItemStack("minecraft:" + n, k))); go(60); ok(!state(O, "lit"), "an open one does not cook");
+  leave(); ok(!state(O, "open"), "and shuts"); go(40); ok(state(O, "lit"), "it burns"); go(240); const in_ = e.box.s.filter(Boolean).map((s) => s.typeId).sort();
+  ok(in_.join() === "lf:barbecue_ribs,minecraft:cooked_beef" && !state(O, "lit"), "ribs and a steak, then it goes out", in_);
+  for (let i = 0; i < 3; i++) hit(e); ok(type(O) === "minecraft:air" && !live.length && got()[id] === 1 && dropped.length === 3, "three hits take it down with what was inside", got());
+}
+{ clear(); const up = { x: 0, y: 1, z: 0 }; place("lf:red_parasol", O); ok(type(up) === "lf:red_parasol" && state(up, "top") && state(up, "open"), "a parasol is two blocks tall and open");
+  click(O); ok(!state(O, "open") && !state(up, "open"), "a click below folds it"); click(up); ok(state(O, "open") && state(up, "open"), "a click above opens it");
+  new Block(up).setType("minecraft:air"); ok(type(O) === "minecraft:air", "it goes as a whole"); place("lf:red_parasol", O); new Block(O).setType("minecraft:air"); ok(type(up) === "minecraft:air", "from below, too");
+  place("lf:floor_lamp", O); new Block(O).setType("minecraft:air"); ok(type(up) === "minecraft:air", "and so does a floor lamp"); grid.set("0,1,0", new Perm("minecraft:stone", {})); ok(!place("lf:red_parasol", O), "a parasol needs two blocks of room");
+  clear(); place("lf:fire_pit", O); click(O); ok(!state(O, "lit"), "a click puts the fire out"); click(O); ok(state(O, "lit"), "and lights it");
+  clear(); place("lf:patio_table", O); place("lf:patio_table", step("east")); ok(state(O, "east") && state(step("east"), "west"), "patio tables join");
+  clear(); place("lf:red_patio_chair", O, "west"); player.hand = new ItemStack("minecraft:light_blue_dye", 1); click(O); ok(type(O) === "lf:light_blue_patio_chair" && !player.hand && !player.riding && new Block(O).permutation.getState("minecraft:cardinal_direction") === "west", "a dye colors the cushion", type(O));
+  for (const id of ["lf:light_blue_patio_chair", "lf:oak_garden_chair"]) { clear(); place(id, O, "east"); click(O); ok(player.riding?.typeId === "lf:seat", "sits on " + id); player.riding.riders = []; player.riding = undefined; go(11); } }
 
 // ---------------------------------------------------------------- the newer fridge and freezer
 const own = (p, k) => new Block(p).permutation.getState("ls:" + k);

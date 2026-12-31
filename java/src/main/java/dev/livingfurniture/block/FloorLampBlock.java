@@ -28,12 +28,21 @@ public class FloorLampBlock extends Block {
 
 	public FloorLampBlock(Properties props) {
 		super(props);
-		registerDefaultState(defaultBlockState().setValue(LIT, true).setValue(HALF, DoubleBlockHalf.LOWER));
+		registerDefaultState(defaultBlockState().setValue(on(), true).setValue(HALF, DoubleBlockHalf.LOWER));
 	}
 
 	@Override
 	protected MapCodec<? extends Block> codec() {
 		return simpleCodec(FloorLampBlock::new);
+	}
+
+	/** What a click changes. */
+	protected BooleanProperty on() {
+		return LIT;
+	}
+
+	protected net.minecraft.sounds.SoundEvent click() {
+		return SoundEvents.LEVER_CLICK;
 	}
 
 	private static boolean top(BlockState s) {
@@ -47,12 +56,12 @@ public class FloorLampBlock extends Block {
 	@Override
 	protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		if (level.isClientSide()) return InteractionResult.SUCCESS;
-		boolean on = !s.getValue(LIT);
-		level.setBlock(pos, s.setValue(LIT, on), UPDATE_ALL);
+		boolean on = !s.getValue(on());
+		level.setBlock(pos, s.setValue(on(), on), UPDATE_ALL);
 		BlockPos other = top(s) ? pos.below() : pos.above();
 		BlockState o = level.getBlockState(other);
-		if (o.is(this)) level.setBlock(other, o.setValue(LIT, on), UPDATE_ALL);
-		level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3F, on ? 0.6F : 0.5F);
+		if (o.is(this)) level.setBlock(other, o.setValue(on(), on), UPDATE_ALL);
+		level.playSound(null, pos, click(), SoundSource.BLOCKS, 0.3F, on ? 0.6F : 0.5F);
 		return InteractionResult.SUCCESS;
 	}
 
@@ -87,6 +96,6 @@ public class FloorLampBlock extends Block {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-		b.add(LIT, HALF);
+		b.add(on(), HALF);
 	}
 }

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:gray_parasol"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:gray_wool"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      " S ",
+      " T "
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:gray_wool"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "T": {
+        "item": "minecraft:stone"
+      }
+    },
+    "result": {
+      "item": "lf:gray_parasol",
+      "count": 1
+    }
+  }
+}

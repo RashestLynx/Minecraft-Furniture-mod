@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "parasol",
+  "key": {
+    "W": "minecraft:yellow_wool",
+    "S": "minecraft:stick",
+    "T": "minecraft:stone"
+  },
+  "pattern": [
+    "WWW",
+    " S ",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:yellow_parasol"
+  }
+}

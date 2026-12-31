@@ -1,0 +1,11 @@
+{
+  "parent": "living_furniture:block/template/grill_open",
+  "textures": {
+    "particle": "living_furniture:block/room_steel",
+    "black": "living_furniture:block/room_black",
+    "hot": "living_furniture:block/room_grill",
+    "metal": "living_furniture:block/fridge_handle",
+    "steel": "living_furniture:block/room_steel",
+    "white": "living_furniture:block/room_white"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:orange_parasol"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:orange_wool"
+      }
+    ],
+    "pattern": [
+      "WWW",
+      " S ",
+      " T "
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:orange_wool"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "T": {
+        "item": "minecraft:stone"
+      }
+    },
+    "result": {
+      "item": "lf:orange_parasol",
+      "count": 1
+    }
+  }
+}

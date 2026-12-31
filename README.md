@@ -1,9 +1,9 @@
 # Living Furniture
 
-200 kinds of furniture, cave paintings, coal heaters, a fridge, a freezer and a stove that cooks 26 dishes. For Minecraft Java and Bedrock. It works by
+248 kinds of furniture for the house and the patio, cave paintings, coal heaters, a fridge, a freezer, and a stove and two grills that cook 29 dishes. For Minecraft Java and Bedrock. It works by
 itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season) and [Living Weapons](https://github.com/RashestLynx/Minecraft-Living-Weapons).
 
-**[Download](#download)** · [Install](#install) · [Furniture](#furniture) · [Lights, shelves and boxes](#lights-shelves-and-boxes) · [Heaters](#heaters) · [Fridge and freezer](#fridge-and-freezer) · [Cooking](#cooking) · [With Living Seasons](#with-living-seasons)
+**[Download](#download)** · [Install](#install) · [Furniture](#furniture) · [Patio and grills](#patio-and-grills) · [Lights, shelves and boxes](#lights-shelves-and-boxes) · [Heaters](#heaters) · [Fridge and freezer](#fridge-and-freezer) · [Cooking](#cooking) · [With Living Seasons](#with-living-seasons)
 
 [![Watch the Living Furniture video](https://i.ytimg.com/vi/pxiUlsjg5RQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=pxiUlsjg5RQ)
 
@@ -15,6 +15,8 @@ itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Liv
 |---|---|---|
 | **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | **[⬇ living-furniture-java.jar](../../raw/main/download/living-furniture-java.jar)** |
 | **Bedrock** | Bedrock 1.26.30 (also written 26.30) or newer | **[⬇ living-furniture-bedrock.mcaddon](../../raw/main/download/living-furniture-bedrock.mcaddon)** |
+
+New in 2.2.0: [patio furniture and grills](#patio-and-grills), and three dishes to go with them.
 
 New in 2.1.0: 13 [lights, shelves and boxes](#lights-shelves-and-boxes) and [cave paintings](#lights-shelves-and-boxes) from the Stone Age Mod.
 
@@ -86,6 +88,26 @@ Fridges and freezers from every older version of Living Furniture and Living Sea
 ![The same room at night](docs/furniture-night.jpg)
 
 ![A bathroom with a toilet, a sink and a bathtub](docs/bathroom.jpg)
+
+## Patio and grills
+
+![A patio: a table with chairs and a parasol, a row of grills, and garden chairs around a fire pit](docs/patio.jpg)
+
+- **Garden chairs** in all 12 kinds of wood, and wicker **patio chairs** with a cushion in 16 colors. Use a dye on a patio chair to recolor the cushion.
+- **Patio tables** next to each other join into one big table.
+- **Parasols** in 16 colors are two blocks tall. A click folds one up or opens it.
+- **The fire pit** gives light. A click puts it out or lights it. It burns nobody.
+- **The kettle grill and the grill** cook everything the [stove](#cooking) does, with the same fuel. The lid opens while you look inside.
+
+| | Top row | Middle row | Bottom row | Makes |
+|---|---|---|---|---|
+| Garden chair | slab, –, slab | slab, slab, slab | stick, –, stick | 2 |
+| Patio chair | bamboo, –, – | bamboo, wool, bamboo | bamboo, –, bamboo | 1 |
+| Patio table | bamboo, bamboo, bamboo | bamboo, –, bamboo | bamboo, –, bamboo | 2 |
+| Parasol | wool, wool, wool | –, stick, – | –, stone, – | 1 |
+| Fire pit | cobblestone, campfire, cobblestone | cobblestone ×3 | | 1 |
+| Kettle grill | iron bars ×3 | iron ingot, campfire, iron ingot | iron ingot, –, iron ingot | 1 |
+| Grill | iron ingot ×3 | iron bars, furnace, iron bars | iron ingot, –, iron ingot | 1 |
 
 ## Lights, shelves and boxes
 
@@ -173,22 +195,23 @@ On Bedrock, hit a fridge or freezer three times to take it down, and place the s
 
 ![A kitchen with a stove, a sink, counters and cabinets](docs/kitchen.jpg)
 
-Open the stove, put in the ingredients and some fuel, and close it. It cooks one dish every 5 seconds, until something runs out. Two
+Open the stove or a [grill](#patio-and-grills), put in the ingredients and some fuel, and close it. It cooks one dish every 5 seconds, until something runs out. Two
 eggs and a raw porkchop make bacon and eggs.
 
 - **Fuel:** one log cooks 2 dishes, coal or charcoal 8, a blaze rod 12, a dried kelp block 20 and a block of coal 80.
 - Raw meat, fish and potatoes that fit no dish are cooked on their own, as in a furnace.
-- When the stove is full, it waits until you take something out.
+- When it is full, it waits until you take something out.
 - Dishes fill you up more than their parts, and keep for 8 days in the Stone Age Mod, where food spoils.
 - **The cookbook** lists every dish. Craft it from a book and wheat.
 
-![The 26 dishes](docs/dishes.png)
+![The 29 dishes](docs/dishes.png)
 
 | Dish | What goes in | Dish | What goes in |
 |---|---|---|---|
-| Apple Pie | 2 apples, 1 wheat, 1 sugar | French Toast | 1 bread, 1 egg, 1 sugar |
-| Bacon and Eggs | 2 eggs, 1 raw porkchop | Glow Berry Muffin | 1 glow berries, 1 wheat, 1 egg |
-| Berry Muffin | 1 sweet berries, 1 wheat, 1 egg | Ham Sandwich | 1 raw porkchop, 1 bread |
+| Apple Pie | 2 apples, 1 wheat, 1 sugar | Glow Berry Muffin | 1 glow berries, 1 wheat, 1 egg |
+| Bacon and Eggs | 2 eggs, 1 raw porkchop | Grilled Salmon | 1 raw salmon, 1 sweet berries |
+| Barbecue Ribs | 2 raw porkchops, 1 sugar | Ham Sandwich | 1 raw porkchop, 1 bread |
+| Berry Muffin | 1 sweet berries, 1 wheat, 1 egg | Kebab | 1 raw mutton, 1 carrot, 1 beetroot |
 | Berry Pie | 2 sweet berries, 1 wheat, 1 sugar | Meat Pie | 1 raw beef, 1 potato, 1 wheat |
 | Brownies | 2 cocoa beans, 1 egg, 1 sugar | Omelet | 2 eggs, 1 brown mushroom |
 | Burger | 1 raw beef, 1 bread | Pancakes | 2 wheat, 1 egg, 1 sugar |
@@ -199,6 +222,7 @@ eggs and a raw porkchop make bacon and eggs.
 | Chocolate Cake | 2 cocoa beans, 2 wheat, 1 egg, 1 sugar | Shepherd's Pie | 1 raw mutton, 2 potatoes |
 | Chocolate Donut | 1 cocoa beans, 1 wheat, 1 sugar | Steak and Potatoes | 1 raw beef, 2 potatoes |
 | Fish and Chips | 1 raw cod, 2 potatoes | Venison Roast | 1 raw venison, 1 carrot, 1 sweet berries |
+| French Toast | 1 bread, 1 egg, 1 sugar |  |  |
 
 ## With Living Seasons
 
@@ -215,5 +239,6 @@ cd java
 
 `node bedrock/test/simulate.mjs` tries the Bedrock scripts, and `python3 tools/package.py` fills [`download`](download).
 `tools/generate.py` made the furniture of version 1.3.0. It is kept to look things up in, and does not run anymore, because it would delete everything newer.
+`tools/patio.py` makes the patio furniture and the grills, and leaves everything else alone.
 
 This is an unofficial fan mod, not made or approved by Mojang or Microsoft.

@@ -1,0 +1,10 @@
+{
+  "parent": "living_furniture:block/template/parasol_upper",
+  "textures": {
+    "particle": "minecraft:block/white_wool",
+    "metal": "living_furniture:block/room_white",
+    "stone": "minecraft:block/smooth_stone",
+    "wool": "minecraft:block/white_wool",
+    "white": "minecraft:block/white_wool"
+  }
+}

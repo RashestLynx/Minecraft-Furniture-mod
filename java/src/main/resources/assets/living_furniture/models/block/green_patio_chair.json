@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/patio_chair",
+  "textures": {
+    "particle": "living_furniture:block/wicker",
+    "metal": "living_furniture:block/fridge_handle",
+    "wicker": "living_furniture:block/wicker",
+    "wool": "minecraft:block/green_wool"
+  }
+}

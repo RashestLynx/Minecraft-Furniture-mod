@@ -23,13 +23,16 @@ export const MEALS = [
   ["lf:glow_berry_muffin", [[["minecraft:glow_berries"], 1], [["minecraft:wheat"], 1], [["minecraft:egg", "minecraft:blue_egg", "minecraft:brown_egg"], 1]]],
   ["lf:chocolate_donut", [[["minecraft:cocoa_beans"], 1], [["minecraft:wheat"], 1], [["minecraft:sugar"], 1]]],
   ["lf:pumpkin_bread", [[["minecraft:pumpkin"], 1], [["minecraft:wheat"], 2]]],
+  ["lf:barbecue_ribs", [[["minecraft:porkchop"], 2], [["minecraft:sugar"], 1]]],
+  ["lf:kebab", [[["minecraft:mutton"], 1], [["minecraft:carrot"], 1], [["minecraft:beetroot"], 1]]],
+  ["lf:grilled_salmon", [[["minecraft:salmon"], 1], [["minecraft:sweet_berries"], 1]]],
   ["lf:burger", [[["minecraft:beef"], 1], [["minecraft:bread"], 1]]],
   ["lf:chicken_sandwich", [[["minecraft:chicken"], 1], [["minecraft:bread"], 1]]],
   ["lf:ham_sandwich", [[["minecraft:porkchop"], 1], [["minecraft:bread"], 1]]],
 ];
 
 /** The pages of the cookbook: name, picture, what goes in. */
-export const HOW = "Put everything in a stove with fuel: coal, charcoal, logs, blaze rods or dried kelp blocks. Close it, and it cooks.";
+export const HOW = "Put everything in a stove or a grill with fuel: coal, charcoal, logs, blaze rods or dried kelp blocks. Close it, and it cooks.";
 export const PAGES = [
   [
     "Apple Pie",
@@ -40,6 +43,11 @@ export const PAGES = [
     "Bacon and Eggs",
     "textures/items/lf_bacon_and_eggs",
     "2 eggs, 1 raw porkchop"
+  ],
+  [
+    "Barbecue Ribs",
+    "textures/items/lf_barbecue_ribs",
+    "2 raw porkchops, 1 sugar"
   ],
   [
     "Berry Muffin",
@@ -107,9 +115,19 @@ export const PAGES = [
     "1 glow berries, 1 wheat, 1 egg"
   ],
   [
+    "Grilled Salmon",
+    "textures/items/lf_grilled_salmon",
+    "1 raw salmon, 1 sweet berries"
+  ],
+  [
     "Ham Sandwich",
     "textures/items/lf_ham_sandwich",
     "1 raw porkchop, 1 bread"
+  ],
+  [
+    "Kebab",
+    "textures/items/lf_kebab",
+    "1 raw mutton, 1 carrot, 1 beetroot"
   ],
   [
     "Meat Pie",
