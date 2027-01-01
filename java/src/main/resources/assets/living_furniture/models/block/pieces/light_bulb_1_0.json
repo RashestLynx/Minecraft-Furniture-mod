@@ -1,0 +1,7 @@
+{
+  "parent": "living_furniture:block/template/pieces/light_bulb_1_0",
+  "textures": {
+    "particle": "living_furniture:block/bulb",
+    "on": "living_furniture:block/bulb_lit"
+  }
+}

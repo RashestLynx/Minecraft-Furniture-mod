@@ -26,6 +26,7 @@ import java.util.List;
 class Plays {
 	private static final int[] WHITE_KEYS = {0, 2, 4, 5, 7, 9, 11};
 	private static final List<ResourceKey<JukeboxSong>> RECORDS = List.of(JukeboxSongs.CAT, JukeboxSongs.BLOCKS, JukeboxSongs.CHIRP, JukeboxSongs.FAR, JukeboxSongs.MALL);
+	private static final List<ResourceKey<JukeboxSong>> STATIONS = List.of(JukeboxSongs.CAT, JukeboxSongs.BLOCKS, JukeboxSongs.STAL, JukeboxSongs.MELLOHI, JukeboxSongs.OTHERSIDE);
 	private static final List<Item> SNACKS = List.of(Items.COOKIE, Items.APPLE, Items.BAKED_POTATO, Items.PUMPKIN_PIE, Items.DRIED_KELP, Items.HONEY_BOTTLE, Items.SWEET_BERRIES, Items.GOLDEN_CARROT);
 
 	/** The note under the finger: two octaves, the low ones to the left of whoever sits there. x runs from 0 to 2 along the piano. */
@@ -35,12 +36,20 @@ class Plays {
 	}
 
 	static void record(Level level, BlockPos pos, boolean on) {
-		if (!on) {
-			level.levelEvent(LevelEvent.SOUND_STOP_JUKEBOX_SONG, pos, 0);
-			return;
-		}
+		if (on) play(level, pos, RECORDS.get(level.getRandom().nextInt(RECORDS.size())));
+		else level.levelEvent(LevelEvent.SOUND_STOP_JUKEBOX_SONG, pos, 0);
+	}
+
+	/** Station 1 to 5, or 0 for off. The game itself tells what is playing. */
+	static void radio(Level level, BlockPos pos, int station, Player player) {
+		level.levelEvent(LevelEvent.SOUND_STOP_JUKEBOX_SONG, pos, 0);
+		if (station > 0) play(level, pos, STATIONS.get(station - 1));
+		else player.displayClientMessage(Component.literal("Radio off"), true);
+	}
+
+	private static void play(Level level, BlockPos pos, ResourceKey<JukeboxSong> song) {
 		Registry<JukeboxSong> all = level.registryAccess().lookupOrThrow(Registries.JUKEBOX_SONG);
-		level.levelEvent(null, LevelEvent.SOUND_PLAY_JUKEBOX_SONG, pos, all.getId(all.getValue(RECORDS.get(level.getRandom().nextInt(RECORDS.size())))));
+		level.levelEvent(null, LevelEvent.SOUND_PLAY_JUKEBOX_SONG, pos, all.getId(all.getValue(song)));
 	}
 
 	static void dart(Level level, BlockPos pos, Player player) {

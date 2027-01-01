@@ -1,0 +1,77 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "lf:light_bulb",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "lf:lit": [
+          true,
+          false
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.lf.light_bulb_0",
+        "bone_visibility": {
+          "p1": "q.block_state('lf:lit') == true",
+          "p2": "q.block_state('lf:lit') == false"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "lf_bulb",
+          "render_method": "opaque"
+        },
+        "dark": {
+          "texture": "lf_room_black",
+          "render_method": "opaque"
+        },
+        "gold": {
+          "texture": "lfv_gold_block",
+          "render_method": "opaque"
+        },
+        "off": {
+          "texture": "lf_bulb",
+          "render_method": "opaque"
+        },
+        "on": {
+          "texture": "lf_bulb_lit",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -3,
+          3,
+          -3
+        ],
+        "size": [
+          6,
+          13,
+          6
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.3
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "lf:piece": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('lf:lit') == true",
+        "components": {
+          "minecraft:light_emission": 15
+        }
+      }
+    ]
+  }
+}

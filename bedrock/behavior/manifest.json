@@ -4,7 +4,7 @@
     "name": "Living Furniture",
     "description": "A whole house of furniture: couches, tables, lamps, a kitchen that cooks, a bathroom, heaters, a fridge and a freezer. Works alone or next to Living Seasons. Needs the Living Furniture resources.",
     "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0001",
-    "version": [2, 3, 0],
+    "version": [2, 4, 0],
     "min_engine_version": [
       1,
       26,
@@ -15,20 +15,20 @@
     {
       "type": "data",
       "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0002",
-      "version": [2, 3, 0]
+      "version": [2, 4, 0]
     },
     {
       "type": "script",
       "language": "javascript",
       "entry": "scripts/main.js",
       "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0003",
-      "version": [2, 3, 0]
+      "version": [2, 4, 0]
     }
   ],
   "dependencies": [
     {
       "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0004",
-      "version": [2, 3, 0]
+      "version": [2, 4, 0]
     },
     {
       "module_name": "@minecraft/server",

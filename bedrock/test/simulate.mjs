@@ -331,7 +331,7 @@ clear(); place("ls:freezer", O, "north"); place("ls:freezer", { x: 1, y: 0, z: 0
       for (let c = 1; c <= times; c++) { click(at(spots(id).at(-1))); const now = spots(id).map((p) => new Block(at(p)).permutation.getState(s)); if (new Set(now).size !== 1 || (now[0] === was) !== (c === times)) bad.push(`${id} after click ${c}: ${now}`); } }
     player.isSneaking = false;
   }
-  ok(!bad.length && n === 566, "all decorations go down, change and come up whole", bad.length ? bad.slice(0, 12) : `${n} blocks, ${clicks} kinds to click`);
+  ok(!bad.length && n === 568, "all decorations go down, change and come up whole", bad.length ? bad.slice(0, 12) : `${n} blocks, ${clicks} kinds to click`);
   clear(); for (const [x, y] of [[0, 1], [1, 1], [0, 0], [1, 0]]) place(x ? "lf:blue_curtain" : "lf:red_curtain", { x, y, z: 0 });
   const st = (x, y) => ["left", "right", "up", "open"].map((s) => +state({ x, y, z: 0 }, s)).join(""), before = [st(0, 0), st(1, 0), st(0, 1), st(1, 1)]; click({ x: 1, y: 0, z: 0 });
   ok(before.join() === "0110,1010,0100,1000" && [st(0, 0), st(1, 1)].join() === "0111,1001", "curtains hang together and open together", before);

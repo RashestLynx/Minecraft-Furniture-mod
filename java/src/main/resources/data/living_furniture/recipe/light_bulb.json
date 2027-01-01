@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "light_bulb",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass",
+    "D": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    " I ",
+    "GDG",
+    " G "
+  ],
+  "result": {
+    "count": 4,
+    "id": "living_furniture:light_bulb"
+  }
+}

@@ -4,7 +4,7 @@
     "name": "Living Furniture Resources",
     "description": "Textures, models and sounds for Living Furniture.",
     "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0004",
-    "version": [2, 3, 0],
+    "version": [2, 4, 0],
     "min_engine_version": [
       1,
       26,
@@ -15,13 +15,13 @@
     {
       "type": "resources",
       "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0005",
-      "version": [2, 3, 0]
+      "version": [2, 4, 0]
     }
   ],
   "dependencies": [
     {
       "uuid": "b7d3a9e2-51c4-4f0b-8a67-2e9f6c0d0001",
-      "version": [2, 3, 0]
+      "version": [2, 4, 0]
     }
   ]
 }

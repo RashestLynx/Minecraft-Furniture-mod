@@ -1,6 +1,6 @@
 # Decorations
 
-All 566 blocks of 77 kinds, new in 2.3.0. [Back to the readme](../README.md)
+All 568 blocks of 79 kinds. [Back to the readme](../README.md)
 
 ![One of every kind](decorations.png)
 
@@ -53,6 +53,8 @@ Recipes are read row by row; – is an empty place. "Dye" and "wool" without a c
 | Tv Stand | 12 woods | 27 slots. Joins | slab, slab, slab / planks, chest, planks | 1 |
 | Ceiling Fan | 12 woods | A click turns on its light and it spins | slab, iron ingot, slab / –, glowstone dust, – / slab, iron ingot, slab | 1 |
 | Globe |  |  | –, paper, – / gold nugget, paper, gold nugget / –, dark oak slab, – | 1 |
+| Radio |  | Five stations. A click changes to the next, after the last one it is off | –, –, iron ingot / spruce planks, note block, spruce planks / spruce planks, redstone, spruce planks | 1 |
+| Light Bulb |  | Hangs from the ceiling. A click turns it off and on | –, iron ingot, – / glass, glowstone dust, glass / –, glass, – | 4 |
 
 ## Kitchen and bathroom
 

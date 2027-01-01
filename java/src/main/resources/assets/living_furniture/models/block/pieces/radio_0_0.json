@@ -1,0 +1,9 @@
+{
+  "parent": "living_furniture:block/template/pieces/radio_0_0",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "cloth": "living_furniture:block/speaker",
+    "metal": "living_furniture:block/fridge_handle",
+    "wood": "minecraft:block/spruce_planks"
+  }
+}

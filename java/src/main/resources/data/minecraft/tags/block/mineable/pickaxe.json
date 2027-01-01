@@ -106,6 +106,7 @@
     "living_furniture:traffic_cone",
     "living_furniture:fire_hydrant",
     "living_furniture:candelabra",
-    "living_furniture:menorah"
+    "living_furniture:menorah",
+    "living_furniture:light_bulb"
   ]
 }

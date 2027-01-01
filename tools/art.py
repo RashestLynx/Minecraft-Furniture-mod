@@ -94,6 +94,9 @@ im = ART['wicker'] = Image.new('RGB', (16, 16))
 for x, y in box(0, 0, 15, 15): over = (x // 2 + y // 2) % 2; px(im, [(x, y)], ('c9a366' if (y if over else x) % 2 == 0 else 'a98249') if over else ('a07a43' if x % 2 == 0 else '7d5c30'))
 im = ART['patio_top'] = surface('patio', '8b7a63', 'metal'); px(im, [p for y in (3, 7, 11, 15) for p in box(0, y, 15, y)], '574733'); px(im, [p for y in (0, 4, 8, 12) for p in box(0, y, 15, y)], 'a08d73')
 im = ART['leaf_snake'] = surface('snake', '4f7d3a', 'plain'); px(im, [(x, y) for y in (1, 2, 5, 9, 10, 13) for x in range(16) if x not in (0, 7, 8, 15) and (x + y) % 5], '2f5a2e'); px(im, [(x, y) for y in range(16) for x in (0, 7, 8, 15)], 'c2c566')
+im = ART['speaker'] = surface('speaker', '4a3a2c', 'plain'); px(im, [(x, y) for y in range(0, 16, 2) for x in range(y // 2 % 2, 16, 2)], '2a1f17'); px(im, [(x, y) for y in range(1, 16, 2) for x in range(y // 2 % 2, 16, 4)], '6b5640')
+ART['bulb'] = drawn('gggggg gwWWWg gwWffg gWWfWg gWWfWg gggggg', {'g': '9fb0ae', 'W': 'd2dfdc', 'w': 'f6fbfa', 'f': '7d5a34'}, 'c4d2cf')
+ART['bulb_lit'] = drawn('oyyyyo ywwwwy ywWWwy ywWWwy ywwwwy oyyyyo', {'o': 'f2b84a', 'y': 'ffd970', 'w': 'fff1ae', 'W': 'ffffff'}, 'ffe89a')
 im = ART['digits'] = Image.new('RGB', (16, 16), HEX('1f3d2a')); px(im, [(x, y) for x in range(4, 12) for y in (6, 7, 8) if x % 3 != 1 and not (y == 7 and x % 3 == 2)], '8dff9a')
 im = ART['candy'] = Image.new('RGB', (16, 16)); [px(im, [(x, y)], ('c0262c', 'c0262c', '96181f', '96181f', 'f4f4f4', 'f4f4f4', 'f4f4f4', 'd4d6da')[(x + y) % 8]) for x, y in box(0, 0, 15, 15)]
 im = ART['chess'] = Image.new('RGB', (16, 16)); [px(im, [(x, y)], (('e6d2a4', 'd6bf8e') if (x // 2 + y // 2) % 2 else ('7a4f2c', '684022'))[(x + y) % 2 and y % 2]) for x, y in box(0, 0, 15, 15)]

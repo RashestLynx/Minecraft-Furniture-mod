@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "lf:radio"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:noteblock"
+      }
+    ],
+    "pattern": [
+      "  I",
+      "PNP",
+      "PRP"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "P": {
+        "item": "minecraft:spruce_planks"
+      },
+      "N": {
+        "item": "minecraft:noteblock"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "result": {
+      "item": "lf:radio",
+      "count": 1
+    }
+  }
+}

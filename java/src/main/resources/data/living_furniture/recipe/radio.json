@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "radio",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:spruce_planks",
+    "N": "minecraft:note_block",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "  I",
+    "PNP",
+    "PRP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_furniture:radio"
+  }
+}

@@ -6733,6 +6733,49 @@
     "burn": true
   },
   {
+    "id": "radio",
+    "kind": "radio",
+    "face": true,
+    "pick": 6,
+    "solid": true,
+    "hits": [
+      [
+        1,
+        0,
+        4,
+        15,
+        12,
+        11
+      ]
+    ],
+    "sound": "wood",
+    "hard": 1.0,
+    "burn": true,
+    "play": "radio",
+    "click": "minecraft:block.lever.click"
+  },
+  {
+    "id": "light_bulb",
+    "kind": "light_bulb",
+    "mount": "ceiling",
+    "toggle": "lit",
+    "on": true,
+    "light": 15,
+    "hits": [
+      [
+        5,
+        3,
+        5,
+        11,
+        16,
+        11
+      ]
+    ],
+    "sound": "glass",
+    "hard": 0.3,
+    "click": "minecraft:block.lever.click"
+  },
+  {
     "id": "microwave",
     "kind": "microwave",
     "face": true,

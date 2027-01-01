@@ -110,6 +110,7 @@ function dyed(block, k, player) {
 
 const WHITE_KEYS = [0, 2, 4, 5, 7, 9, 11], RECORDS = ["cat", "blocks", "chirp", "far", "mall"];
 const SNACKS = ["cookie", "apple", "baked_potato", "pumpkin_pie", "dried_kelp", "honey_bottle", "sweet_berries", "golden_carrot"];
+const STATIONS = [["cat", "C418 - Cat"], ["blocks", "C418 - Blocks"], ["stal", "C418 - Stal"], ["mellohi", "C418 - Mellohi"], ["otherside", "Lena Raine - otherside"]];
 const any = (list) => list[Math.floor(Math.random() * list.length)];
 const PLAYS = {
   /** The note under the finger: two octaves, the low ones to the left of whoever sits there. */
@@ -136,8 +137,15 @@ const PLAYS = {
     block.dimension.playSound("random.click", block.center(), { volume: 0.7, pitch: 1.2 });
   },
 };
+const quiet = (block, songs) => songs.forEach((r) => block.dimension.runCommand(`execute positioned ${block.x} ${block.y} ${block.z} run stopsound @a[r=80] record.${r}`));
+/** Station 1 to 5, or 0 for off. */
+function radio(block, n, player) {
+  quiet(block, STATIONS.map(([id]) => id));
+  if (n) block.dimension.playSound(`record.${STATIONS[n - 1][0]}`, block.center(), { volume: 1 });
+  player?.onScreenDisplay.setActionBar(n ? `Now playing: ${STATIONS[n - 1][1]}` : "Radio off");
+}
 function record(block, on) {
-  for (const r of RECORDS) block.dimension.runCommand(`execute positioned ${block.x} ${block.y} ${block.z} run stopsound @a[r=80] record.${r}`);
+  quiet(block, RECORDS);
   if (on) block.dimension.playSound(`record.${any(RECORDS)}`, block.center(), { volume: 1 });
 }
 
@@ -167,6 +175,7 @@ export function register(registry) {
     },
     onBreak({ block, brokenBlockPermutation: perm }) {
       if (OF.get(perm.type.id)?.play === "record") record(block, false);
+      if (OF.get(perm.type.id)?.play === "radio" && perm.getState("lf:pick")) radio(block, 0);
       if (OF.get(perm.type.id)?.cells) for (const b of whole(block, perm)) b.setType("minecraft:air");
       around(block);
     },
@@ -183,6 +192,7 @@ export function register(registry) {
       const was = block.permutation.getState(s), to = k.toggle ? !was : (was + 1) % k.pick;
       for (const b of together(block, k)) b.setPermutation(b.permutation.withState(s, to));
       if (k.play === "record") record(block, to);
+      if (k.play === "radio") radio(block, to, player);
       dimension.playSound(k.click ?? "random.click", block.center(), { volume: 0.6, pitch: k.toggle ? (to ? 1.1 : 0.9) : 1 });
     },
   });

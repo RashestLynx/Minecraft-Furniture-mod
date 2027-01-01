@@ -111,7 +111,7 @@ public class PiecesTest {
 			if (r.isEmpty() || !(r.get().value() instanceof ShapedRecipe s) || !s.assemble(null, level.registryAccess()).is(b.asItem())) bad.add(id.getPath());
 		}
 		check(helper, bad.isEmpty(), "every decoration can be crafted", bad);
-		check(helper, Pieces.ALL.size() == 566, "there are 566", Pieces.ALL.size());
+		check(helper, Pieces.ALL.size() == 568, "there are 568", Pieces.ALL.size());
 		helper.succeed();
 	}
 
@@ -304,6 +304,30 @@ public class PiecesTest {
 			click(level, player, mid);
 			clear(level, mid);
 		}
+		helper.succeed();
+	}
+
+	/** Five stations and off; the bulb hangs from the ceiling and goes out. */
+	@GameTest
+	public void radioAndBulb(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos mid = room(helper, 110);
+		put(level, player, "radio", mid);
+		for (int n = 1; n <= 6; n++) {
+			check(helper, level.getBlockState(mid).toString().contains("pick=" + (n - 1)), "station " + (n - 1), level.getBlockState(mid));
+			click(level, player, mid);
+		}
+		check(helper, level.getBlockState(mid).toString().contains("pick=0"), "off again", level.getBlockState(mid));
+		clear(level, mid);
+		level.setBlock(mid.above(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+		put(level, player, "light_bulb", mid);
+		check(helper, level.getBlockState(mid).getLightEmission() == 15, "the bulb shines", level.getBlockState(mid));
+		click(level, player, mid);
+		check(helper, level.getBlockState(mid).getLightEmission() == 0, "and goes out", level.getBlockState(mid));
+		level.setBlock(mid.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+		check(helper, level.getBlockState(mid).isAir(), "it falls with its ceiling", level.getBlockState(mid));
+		clear(level, mid);
 		helper.succeed();
 	}
 

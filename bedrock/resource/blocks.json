@@ -2466,5 +2466,11 @@
   },
   "lf:candy_cane": {
     "sound": "glass"
+  },
+  "lf:radio": {
+    "sound": "wood"
+  },
+  "lf:light_bulb": {
+    "sound": "glass"
   }
 }

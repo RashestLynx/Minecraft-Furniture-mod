@@ -1,0 +1,8 @@
+{
+  "parent": "living_furniture:block/template/pieces/light_bulb_0_0",
+  "textures": {
+    "particle": "living_furniture:block/bulb",
+    "dark": "living_furniture:block/room_black",
+    "gold": "minecraft:block/gold_block"
+  }
+}

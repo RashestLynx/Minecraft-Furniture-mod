@@ -672,6 +672,15 @@
     },
     "lfv_smooth_stone": {
       "textures": "textures/blocks/stone_slab_top"
+    },
+    "lf_speaker": {
+      "textures": "textures/blocks/lf_speaker"
+    },
+    "lf_bulb": {
+      "textures": "textures/blocks/lf_bulb"
+    },
+    "lf_bulb_lit": {
+      "textures": "textures/blocks/lf_bulb_lit"
     }
   }
 }

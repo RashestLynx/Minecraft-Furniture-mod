@@ -16,6 +16,8 @@ itself, or next to [Living Seasons](https://github.com/RashestLynx/Minecraft-Liv
 | **Java** | Minecraft Java Edition 1.21.11 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) | **[⬇ living-furniture-java.jar](../../raw/main/download/living-furniture-java.jar)** |
 | **Bedrock** | Bedrock 1.26.30 (also written 26.30) or newer | **[⬇ living-furniture-bedrock.mcaddon](../../raw/main/download/living-furniture-bedrock.mcaddon)** |
 
+New in 2.4.0: a radio with five stations and a light bulb for the ceiling.
+
 New in 2.3.0: [566 decorations](#decorations) in eight sets, from curtains and beds to a fountain, a piano and a Christmas tree.
 
 New in 2.2.0: [patio furniture and grills](#patio-and-grills), and three dishes to go with them.
@@ -95,11 +97,11 @@ Fridges and freezers from every older version of Living Furniture and Living Sea
 
 ![One of every kind of decoration](docs/decorations.png)
 
-77 kinds in eight sets. Wooden ones come in all 12 woods, colorful ones in 16 colors. **[Every piece and its recipe](docs/decorations.md)**
+79 kinds in eight sets. Wooden ones come in all 12 woods, colorful ones in 16 colors. **[Every piece and its recipe](docs/decorations.md)**
 
 - **Cozy home:** curtains and blinds that open together, rugs that join, clocks that show the time, mirrors, picture frames, cushions, house plants and vases.
 - **Bedroom:** beds and bunk beds you can sleep in, wardrobes, vanities, cribs and a teddy bear.
-- **Living room:** fireplaces, grandfather clocks, a piano you can play, a record player, a fish tank, TV stands, ceiling fans and a globe.
+- **Living room:** fireplaces, grandfather clocks, a piano you can play, a record player, a radio, a fish tank, TV stands, ceiling fans, light bulbs and a globe.
 - **Kitchen and bathroom:** a microwave, toasters, a coffee maker, a range hood, kitchen islands, bar stools, a shower, towel racks, a washing machine and a dryer.
 - **Garden:** porch swings, hammocks, picnic tables, a bird bath, a fountain, gnomes, planters, string lights, mailboxes, hot tubs and a flamingo.
 - **Town and shops:** street lamps, park benches, shop and road signs, market stalls, shop shelves, a cash register, vending machines, traffic cones, barriers and a fire hydrant.

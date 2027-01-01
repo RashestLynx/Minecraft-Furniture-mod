@@ -27,6 +27,8 @@ export const KINDS = {
   "tv_stand": {"toggle": "open", "joins": "row", "store": true, "ids": ["oak_tv_stand", "spruce_tv_stand", "birch_tv_stand", "jungle_tv_stand", "acacia_tv_stand", "dark_oak_tv_stand", "mangrove_tv_stand", "cherry_tv_stand", "pale_oak_tv_stand", "bamboo_tv_stand", "crimson_tv_stand", "warped_tv_stand"]},
   "ceiling_fan": {"mount": "ceiling", "toggle": "lit", "click": "random.click", "ids": ["oak_ceiling_fan", "spruce_ceiling_fan", "birch_ceiling_fan", "jungle_ceiling_fan", "acacia_ceiling_fan", "dark_oak_ceiling_fan", "mangrove_ceiling_fan", "cherry_ceiling_fan", "pale_oak_ceiling_fan", "bamboo_ceiling_fan", "crimson_ceiling_fan", "warped_ceiling_fan"]},
   "globe": {"ids": ["globe"]},
+  "radio": {"pick": 6, "play": "radio", "click": "random.click", "ids": ["radio"]},
+  "light_bulb": {"mount": "ceiling", "toggle": "lit", "click": "random.click", "ids": ["light_bulb"]},
   "microwave": {"toggle": "lit", "click": "note.bell", "ids": ["microwave"]},
   "toaster": {"toggle": "open", "dye": true, "click": "random.click", "ids": ["white_toaster", "light_gray_toaster", "gray_toaster", "black_toaster", "brown_toaster", "red_toaster", "orange_toaster", "yellow_toaster", "lime_toaster", "green_toaster", "cyan_toaster", "light_blue_toaster", "blue_toaster", "purple_toaster", "magenta_toaster", "pink_toaster"]},
   "coffee_maker": {"toggle": "lit", "click": "random.potion.brewed", "ids": ["coffee_maker"]},

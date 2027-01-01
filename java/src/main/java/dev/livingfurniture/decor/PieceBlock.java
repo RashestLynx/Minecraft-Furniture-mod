@@ -258,7 +258,7 @@ public class PieceBlock extends SeatBlock {
 			if (player instanceof ServerPlayer p) Beds.sleep(p, first(s, pos).offset(spec.offset(spec.sleep[partOf(s)], facing(s))), s);
 			return InteractionResult.SUCCESS;
 		}
-		if (spec.play != null && !spec.play.equals("record")) {
+		if (spec.play != null && !spec.play.equals("record") && !spec.play.equals("radio")) {
 			if (!level.isClientSide()) switch (spec.play) {
 				case "piano" -> Plays.piano(level, pos, along(s, pos, hit));
 				case "dart" -> Plays.dart(level, pos, player);
@@ -280,6 +280,7 @@ public class PieceBlock extends SeatBlock {
 		} else {
 			int n = (s.getValue(pick(spec)) + 1) % spec.pick;
 			for (BlockPos p : together(s, level, pos)) level.setBlock(p, level.getBlockState(p).setValue(pick(spec), n), UPDATE_CLIENTS);
+			if (spec.play != null) Plays.radio(level, pos, n, player);
 			sound(level, pos, spec.click, 0.6F, 1);
 		}
 		return InteractionResult.SUCCESS;
@@ -308,10 +309,10 @@ public class PieceBlock extends SeatBlock {
 		return sitDown(level, first(s, pos).offset(spec.offset(part, facing(s))), player, spec.sits[part][0] / 16, f);
 	}
 
-	/** A record stops with its player. */
+	/** Music stops with what plays it. */
 	@Override
 	protected void affectNeighborsAfterRemoval(BlockState s, ServerLevel level, BlockPos pos, boolean moved) {
-		if ("record".equals(spec.play)) Plays.record(level, pos, false);
+		if ("record".equals(spec.play) || "radio".equals(spec.play)) Plays.record(level, pos, false);
 	}
 
 	private static void sound(Level level, BlockPos pos, String id, float volume, float pitch) {

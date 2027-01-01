@@ -838,5 +838,7 @@
   "block.living_furniture.pink_present": "Pink Present",
   "block.living_furniture.candelabra": "Candelabra",
   "block.living_furniture.menorah": "Menorah",
-  "block.living_furniture.candy_cane": "Candy Cane"
+  "block.living_furniture.candy_cane": "Candy Cane",
+  "block.living_furniture.radio": "Radio",
+  "block.living_furniture.light_bulb": "Light Bulb"
 }
