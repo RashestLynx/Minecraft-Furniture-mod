@@ -24,7 +24,7 @@ New in 2.2.0: [patio furniture and grills](#patio-and-grills), and three dishes 
 
 New in 2.1.0: 13 [lights, shelves and boxes](#lights-shelves-and-boxes) and [cave paintings](#lights-shelves-and-boxes) from the Stone Age Mod.
 
-The old version 1.3.0 is still in [`download`](download).
+The older versions, 1.3.0 and 2.0.0 to 2.3.0, are still in [`download`](download).
 
 ## Install
 
